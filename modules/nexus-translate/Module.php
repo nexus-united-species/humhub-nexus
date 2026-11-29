@@ -218,6 +218,14 @@ class Module extends \humhub\components\Module
             // nicht kreativ variieren.
             'generationConfig' => ['temperature' => 0.2],
         ];
+        // Gemini 3 "denkt" von sich aus vor jeder Antwort (gemessen 650-1.000 Denk-Tokens fuer vier Saetze).
+        // Fuer eine Uebersetzung bringt das nichts, kostet aber Zeit: 7-10 s statt 2-3 s bei gleichem
+        // Ergebnis (Messung 29.11.2026). Der "Translate"-Knopf hat nur 25 s -- daher die Reklamation.
+        // "minimal" lehnt gemini-3.7-flash ab (HTTP 400), "low" geht. Nur fuer Gemini-3-Modelle setzen,
+        // aeltere kennen thinkingLevel nicht.
+        if (str_starts_with($modell, 'gemini-3')) {
+            $anfrage['generationConfig']['thinkingConfig'] = ['thinkingLevel' => 'low'];
+        }
 
         return ["https://generativelanguage.googleapis.com/v1beta/models/{$modell}:generateContent?key={$apiKey}", json_encode($anfrage)];
     }
