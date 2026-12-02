@@ -101,7 +101,9 @@ $nexusText = $nexusTexte[$nexusSprache] ?? $nexusTexte['en']; // andere Sprachen
            "Mein Profil"/"Einstellungen" erst ab 1200px (sonst nur im Profil-Menue), unter 768px gar
            keine Direkt-Links (dort alles ueber das Profilbild, inkl. Hilfe). */
         #topbar-first .nav>.account .dropdown-toggle .user-title { display: none !important; }
-        @media (max-width: 1199px) {
+        /* Sieben Sprachen (02.12.2026): Leiste ~24px breiter, "DE" fiel am PC links heraus -- Knoepfe enger,
+           "Mein Profil"/"Einstellungen" erst ab 1280px (stehen auch im Profil-Menue). */
+        @media (max-width: 1279px) {
             .nexus-quick-links .nexus-ql-breit { display: none; }
         }
         @media (max-width: 767px) {
@@ -111,8 +113,8 @@ $nexusText = $nexusTexte[$nexusSprache] ?? $nexusTexte['en']; // andere Sprachen
            Spracheinstellung nicht. Eine Zeile Knoepfe, die aktuelle Sprache in Gold. */
         /* Abstand und Trennstrich zu "Mein Profil" (Josh, 07.10.2026): ES stand direkt daneben --
            Ein Mitglied traf beim Klick auf "Mein Profil" offenbar ES und hatte das Portal auf Spanisch. */
-        .nexus-sprache { display: inline; margin: 0 12px 0 0; padding-right: 10px; border-right: 1px solid rgba(255, 255, 255, .35); }
-        .nexus-sprache button { background: none; border: 0; padding: 0 4px; color: #fff; font-size: 12px; cursor: pointer; opacity: .75; }
+        .nexus-sprache { display: inline; margin: 0 6px 0 0; padding-right: 6px; border-right: 1px solid rgba(255, 255, 255, .35); }
+        .nexus-sprache button { background: none; border: 0; padding: 0 3px; color: #fff; font-size: 12px; cursor: pointer; opacity: .75; }
         .nexus-sprache button:hover { opacity: 1; text-decoration: underline; }
         .nexus-sprache button.aktiv { color: #D4AF37; font-weight: 700; opacity: 1; cursor: default; text-decoration: none; }
         /* Auf dem Handy war die Kopfzeile mit dem Umschalter zu breit und legte sich ueber
