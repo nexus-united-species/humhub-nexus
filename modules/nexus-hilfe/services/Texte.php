@@ -4,7 +4,7 @@ namespace nexus\modules\hilfe\services;
 
 use Yii;
 
-/** Texte der Hilfe-Seite in DE/EN/ES/RU/FR/NL (feste Texte, wie in den anderen N.E.X.U.S.-Modulen). */
+/** Texte der Hilfe-Seite in DE/EN/ES/RU/FR/NL/EL (feste Texte, wie in den anderen N.E.X.U.S.-Modulen). */
 class Texte
 {
     public const THEMEN = ['konto', 'fehler', 'frage', 'sonstiges', 'nova'];
@@ -195,6 +195,37 @@ class Texte
             'fehler_viele' => 'Je hebt net al meerdere vragen verstuurd. Wacht even, we nemen contact met je op.',
             'fehler_allgemein' => 'Dat is helaas niet gelukt. Probeer het zo nog een keer.',
             'bestaetigung' => "Hallo %s, je vraag #%d is aangekomen bij het supportteam. Iemand van het team neemt binnen 24 uur contact met je op.\n\nJe N.E.X.U.S.-supportteam",
+        ],
+        'el' => [
+            'titel' => 'Βοήθεια & υποστήριξη',
+            'intro' => 'Εδώ βρίσκεις γρήγορα απαντήσεις – κι αν όχι, σε βοηθά η ομάδα υποστήριξής μας.',
+            'anleitungen' => 'Οδηγοί',
+            'anleitungen_text' => 'Οδηγοί βήμα προς βήμα για τα πιο σημαντικά πράγματα στην πύλη:',
+            'nova' => 'Ρώτα τη Nova',
+            'nova_text' => 'Η Nova είναι η βοηθός τεχνητής νοημοσύνης μας και απαντά σε ερωτήσεις για το N.E.X.U.S. και την πύλη – όλο το εικοσιτετράωρο. Αν η Nova δεν μπορεί να βοηθήσει, προωθεί την ερώτησή σου στην ομάδα υποστήριξης.',
+            'nova_knopf' => 'Γράψε μήνυμα στη Nova',
+            'formular' => 'Αίτημα προς την ομάδα υποστήριξης',
+            'formular_text' => 'Περίγραψε σύντομα περί τίνος πρόκειται. Ένας άνθρωπος από την ομάδα υποστήριξης θα επικοινωνήσει μαζί σου μέσα σε 24 ώρες.',
+            'formular_gast' => 'Δεν μπορείς να μπεις στην πύλη; Γράψε μας εδώ – θα σου απαντήσουμε με email μέσα σε 24 ώρες.',
+            'thema' => 'Περί τίνος πρόκειται;',
+            'themen' => ['konto' => 'Σύνδεση ή λογαριασμός', 'fehler' => 'Κάτι δεν λειτουργεί', 'frage' => 'Ερώτηση για το N.E.X.U.S.', 'sonstiges' => 'Άλλο', 'nova' => 'Προωθήθηκε από τη Nova'],
+            'beschreibung' => 'Το μήνυμά σου',
+            'beschreibung_hilfe' => 'Όσο πιο ακριβής είσαι, τόσο πιο γρήγορα μπορούμε να βοηθήσουμε: τι ήθελες να κάνεις και τι συνέβη;',
+            'bild' => 'Στιγμιότυπο οθόνης (προαιρετικά)',
+            'name' => 'Το όνομά σου',
+            'email' => 'Η διεύθυνση email σου (για την απάντησή μας)',
+            'senden' => 'Αποστολή αιτήματος',
+            'danke_titel' => 'Ευχαριστούμε – το αίτημά σου παραλήφθηκε',
+            'danke_text' => 'Το αίτημά σου έχει τον αριθμό #%d. Ένας άνθρωπος από την ομάδα υποστήριξης θα επικοινωνήσει μαζί σου μέσα σε 24 ώρες.',
+            'danke_nachricht' => 'Θα λάβεις την απάντησή μας ως μήνυμα στην πύλη (πάνω, στον φάκελο) και με email.',
+            'danke_gast' => 'Θα σου απαντήσουμε με email.',
+            'zurueck' => 'Πίσω στη βοήθεια',
+            'fehler_text' => 'Γράψε τουλάχιστον λίγες λέξεις, για να μπορέσουμε να βοηθήσουμε.',
+            'fehler_email' => 'Γράψε το όνομά σου και μια έγκυρη διεύθυνση email, για να μπορέσουμε να απαντήσουμε.',
+            'fehler_bild' => 'Η εικόνα είναι πολύ μεγάλη ή δεν είναι εικόνα (επιτρέπονται: JPG, PNG, WebP έως 10 MB).',
+            'fehler_viele' => 'Μόλις έστειλες ήδη αρκετά αιτήματα. Περίμενε λίγο, θα επικοινωνήσουμε μαζί σου.',
+            'fehler_allgemein' => 'Δυστυχώς δεν πέτυχε. Δοκίμασε ξανά σε λίγο.',
+            'bestaetigung' => "Γεια σου %s, το αίτημά σου #%d έφτασε στην ομάδα υποστήριξης. Ένας άνθρωπος από την ομάδα θα επικοινωνήσει μαζί σου μέσα σε 24 ώρες.\n\nΗ ομάδα υποστήριξης του N.E.X.U.S.",
         ],
     ];
 

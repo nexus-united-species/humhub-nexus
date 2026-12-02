@@ -40,7 +40,10 @@
               fehler: 'La réunion n’a pas pu s’ouvrir dans la fenêtre. Elle s’ouvre maintenant sur sa propre page.' },
         nl: { live: 'Nu live', beitreten: 'Deelnemen', ausblenden: 'Verbergen', gross: 'Groot', klein: 'Klein', vollbild: 'Volledig scherm', vollbildAus: 'Volledig scherm sluiten', ziehen: 'Houd hier vast en sleep om te verplaatsen',
               schliessen: 'Verlaten', schliessenFrage: 'De vergadering verlaten?', laedt: 'Vergadering wordt geladen …',
-              fehler: 'De vergadering kon niet in het venster worden geopend. Ze wordt nu op een eigen pagina geopend.' }
+              fehler: 'De vergadering kon niet in het venster worden geopend. Ze wordt nu op een eigen pagina geopend.' },
+        el: { live: 'Ζωντανά τώρα', beitreten: 'Συμμετοχή', ausblenden: 'Απόκρυψη', gross: 'Μεγάλο', klein: 'Μικρό', vollbild: 'Πλήρης οθόνη', vollbildAus: 'Έξοδος από πλήρη οθόνη', ziehen: 'Κράτα εδώ και σύρε για μετακίνηση',
+              schliessen: 'Αποχώρηση', schliessenFrage: 'Να αποχωρήσεις από τη συνάντηση;', laedt: 'Φόρτωση συνάντησης …',
+              fehler: 'Η συνάντηση δεν μπόρεσε να ανοίξει στο παράθυρο. Ανοίγει τώρα σε δική της σελίδα.' }
     };
     // Offene Tuer (Josh, 18.10.2026): "Menschen sehen, wenn ich am Rechner bin, und koennen einfach reinkommen"
     var TUER_TEXTE = {
@@ -85,7 +88,14 @@
               direkt: 'Iedereen komt direct binnen', warteraum: 'Ik laat iedereen afzonderlijk binnen (wachtkamer)', oeffnen: 'Deur openen', abbrechen: 'Annuleren',
               zuFrage: 'De deur sluiten? Je gespreksvenster gaat dan ook dicht.', verlassen: 'Het gesprek verlaten? Je deur gaat dan dicht.',
               abgelaufen: 'Je open deur is na %d uur vanzelf dichtgegaan.', fehlerTuer: 'De deur kon nu niet worden geopend. Probeer het nog eens.',
-              warteraumAn: 'De wachtkamer staat aan – wie aanklopt, verschijnt bij jou zodat je hem of haar kunt binnenlaten.' }
+              warteraumAn: 'De wachtkamer staat aan – wie aanklopt, verschijnt bij jou zodat je hem of haar kunt binnenlaten.' },
+        el: { offeneTuer: 'Ανοιχτή πόρτα', istDa: 'Ο/Η %s είναι εδώ τώρα', kommRein: 'έλα απλώς μέσα', klopfAn: 'χτύπα – θα σε αφήσουν να μπεις',
+              reinkommen: 'Είσοδος', anklopfen: 'Χτύπα την πόρτα', gespraechMit: 'Συζήτηση με %s', meineOffen: 'Η πόρτα σου είναι ανοιχτή', rein: 'Μέσα', tuerZu: 'Κλείσιμο πόρτας',
+              frageTitel: 'Ανοιχτή πόρτα', frageText: 'Όλα τα μέλη θα βλέπουν σε κάθε σελίδα ότι είσαι εδώ και θα μπορούν να έρθουν σε σένα με ένα κλικ. Η πόρτα κλείνει μόνη της όταν κλείσεις το πρόγραμμα περιήγησης, το αργότερο μετά από %d ώρες.',
+              direkt: 'Όλοι μπαίνουν απευθείας', warteraum: 'Αφήνω τον καθένα να μπει ξεχωριστά (αίθουσα αναμονής)', oeffnen: 'Άνοιγμα πόρτας', abbrechen: 'Ακύρωση',
+              zuFrage: 'Να κλείσει η πόρτα; Θα κλείσει και το παράθυρο της συζήτησής σου.', verlassen: 'Να αποχωρήσεις από τη συζήτηση; Η πόρτα σου θα κλείσει.',
+              abgelaufen: 'Η ανοιχτή πόρτα σου έκλεισε μόνη της μετά από %d ώρες.', fehlerTuer: 'Η πόρτα δεν μπόρεσε να ανοίξει αυτή τη στιγμή. Δοκίμασε ξανά.',
+              warteraumAn: 'Η αίθουσα αναμονής είναι ενεργή – όποιος χτυπά εμφανίζεται σε σένα για να τον αφήσεις να μπει.' }
     };
     var sprache = (document.documentElement.lang || 'de').toLowerCase().split('-')[0];
     var T = TEXTE[sprache] || TEXTE.en;

@@ -20,7 +20,8 @@
         es: { alle: 'Todo', thema: 'Tema', verwalten: 'Gestionar temas', leiste: 'Temas de este círculo' },
         ru: { alle: 'Все', thema: 'Тема', verwalten: 'Управление темами', leiste: 'Темы этого круга' },
         fr: { alle: 'Tous', thema: 'Thème', verwalten: 'Gérer les thèmes', leiste: 'Thèmes de ce cercle' },
-        nl: { alle: 'Alle', thema: 'Onderwerp', verwalten: 'Onderwerpen beheren', leiste: 'Onderwerpen van deze kring' }
+        nl: { alle: 'Alle', thema: 'Onderwerp', verwalten: 'Onderwerpen beheren', leiste: 'Onderwerpen van deze kring' },
+        el: { alle: 'Όλα', thema: 'Θέμα', verwalten: 'Διαχείριση θεμάτων', leiste: 'Θέματα αυτού του κύκλου' }
     };
     var sprache = (document.documentElement.lang || 'de').toLowerCase().split('-')[0];
     var T = TEXTE[sprache] || TEXTE.en;

@@ -10,6 +10,7 @@ $nexusNichtAntworten = [
     'nl' => "!!! BEANTWOORD DEZE E-MAIL ALSJEBLIEFT NIET !!!
 Deze e-mail is automatisch verstuurd. Een antwoord per e-mail
 komt bij niemand aan. Antwoord direct in je N.E.X.U.S.-portaal:",
+    'el' => "!!! ΠΑΡΑΚΑΛΟΥΜΕ ΜΗΝ ΑΠΑΝΤΗΣΕΙΣ ΣΕ ΑΥΤΟ ΤΟ EMAIL !!!\nΑυτό το email στάλθηκε αυτόματα. Μια απάντηση μέσω email\nδεν φτάνει σε κανέναν. Απάντησε απευθείας στην πύλη N.E.X.U.S.:",
 ];
 $nexusSprache = strtolower(explode('-', (string)Yii::$app->language)[0]);
 ?>

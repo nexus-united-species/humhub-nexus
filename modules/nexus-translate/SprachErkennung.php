@@ -17,7 +17,7 @@ use Yii;
  */
 class SprachErkennung
 {
-    public const SPRACHEN = ['de', 'en', 'es', 'ru', 'fr', 'nl'];
+    public const SPRACHEN = ['de', 'en', 'es', 'ru', 'fr', 'nl', 'el'];
 
     private const WOERTER = [
         'de' => ['der', 'die', 'das', 'und', 'ist', 'nicht', 'mit', 'ich', 'wir', 'sie', 'ein', 'eine', 'auch', 'auf',
@@ -52,6 +52,12 @@ class SprachErkennung
             'om', 'te', 'kring', 'gemeenschap', 'hallo', 'welkom', 'iets', 'alles', 'samen', 'echt', 'wil', 'willen',
             'mensen', 'iemand', 'meer', 'dus', 'want', 'toch', 'even', 'eens', 'hun', 'hem', 'haar', 'mij', 'jou', 'uit',
             'aan', 'door', 'tot', 'tegen', 'zonder', 'tussen', 'zoeken', 'helpen', 'weten', 'denk', 'vind'],
+        // Griechisch (seit 02.12.2026). Eigene Schrift, keine Ueberschneidung mit den anderen Listen.
+        'el' => ['και', 'το', 'η', 'ο', 'οι', 'τα', 'του', 'της', 'των', 'να', 'σε', 'με', 'για', 'από', 'είναι', 'δεν',
+            'θα', 'που', 'αυτό', 'αυτή', 'ένα', 'μια', 'στο', 'στη', 'στην', 'στον', 'στα', 'τον', 'την', 'τις', 'τους', 'εμείς',
+            'εσύ', 'μας', 'σας', 'μου', 'σου', 'ευχαριστώ', 'γεια', 'ναι', 'όχι', 'πολύ', 'καλά', 'καλό', 'εδώ', 'τώρα',
+            'αλλά', 'ή', 'όπως', 'πώς', 'τι', 'έχω', 'έχει', 'έχουμε', 'μπορώ', 'μπορεί', 'θέλω', 'όλα', 'όλοι', 'κύκλος',
+            'κοινότητα', 'επίσης', 'μόνο', 'ήδη', 'γιατί', 'όταν', 'αν', 'ότι', 'πιο', 'κάτι'],
     ];
 
     /** Erkennt de/en/es oder liefert null, wenn es nicht eindeutig ist. */
@@ -102,12 +108,13 @@ class SprachErkennung
     public static function beschriftung(string $von): array
     {
         $namen = [
-            'de' => ['de' => 'Deutsch', 'en' => 'Englisch', 'es' => 'Spanisch', 'ru' => 'Russisch', 'fr' => 'Französisch', 'nl' => 'Niederländisch'],
-            'en' => ['de' => 'German', 'en' => 'English', 'es' => 'Spanish', 'ru' => 'Russian', 'fr' => 'French', 'nl' => 'Dutch'],
-            'es' => ['de' => 'alemán', 'en' => 'inglés', 'es' => 'español', 'ru' => 'ruso', 'fr' => 'francés', 'nl' => 'neerlandés'],
-            'ru' => ['de' => 'немецкого', 'en' => 'английского', 'es' => 'испанского', 'ru' => 'русского', 'fr' => 'французского', 'nl' => 'нидерландского'],
-            'fr' => ['de' => 'de l’allemand', 'en' => 'de l’anglais', 'es' => 'de l’espagnol', 'ru' => 'du russe', 'fr' => 'du français', 'nl' => 'du néerlandais'],
-            'nl' => ['de' => 'het Duits', 'en' => 'het Engels', 'es' => 'het Spaans', 'ru' => 'het Russisch', 'fr' => 'het Frans', 'nl' => 'het Nederlands'],
+            'de' => ['de' => 'Deutsch', 'en' => 'Englisch', 'es' => 'Spanisch', 'ru' => 'Russisch', 'fr' => 'Französisch', 'nl' => 'Niederländisch', 'el' => 'Griechisch'],
+            'en' => ['de' => 'German', 'en' => 'English', 'es' => 'Spanish', 'ru' => 'Russian', 'fr' => 'French', 'nl' => 'Dutch', 'el' => 'Greek'],
+            'es' => ['de' => 'alemán', 'en' => 'inglés', 'es' => 'español', 'ru' => 'ruso', 'fr' => 'francés', 'nl' => 'neerlandés', 'el' => 'griego'],
+            'ru' => ['de' => 'немецкого', 'en' => 'английского', 'es' => 'испанского', 'ru' => 'русского', 'fr' => 'французского', 'nl' => 'нидерландского', 'el' => 'греческого'],
+            'fr' => ['de' => 'de l’allemand', 'en' => 'de l’anglais', 'es' => 'de l’espagnol', 'ru' => 'du russe', 'fr' => 'du français', 'nl' => 'du néerlandais', 'el' => 'du grec'],
+            'nl' => ['de' => 'het Duits', 'en' => 'het Engels', 'es' => 'het Spaans', 'ru' => 'het Russisch', 'fr' => 'het Frans', 'nl' => 'het Nederlands', 'el' => 'het Grieks'],
+            'el' => ['de' => 'τα γερμανικά', 'en' => 'τα αγγλικά', 'es' => 'τα ισπανικά', 'ru' => 'τα ρωσικά', 'fr' => 'τα γαλλικά', 'nl' => 'τα ολλανδικά', 'el' => 'τα ελληνικά'],
         ];
         $texte = [
             'de' => ['hinweis' => 'Automatisch übersetzt aus dem %s', 'original' => 'Original anzeigen', 'uebersetzung' => 'Übersetzung anzeigen'],
@@ -116,6 +123,7 @@ class SprachErkennung
             'ru' => ['hinweis' => 'Автоматический перевод с %s языка', 'original' => 'Показать оригинал', 'uebersetzung' => 'Показать перевод'],
             'fr' => ['hinweis' => 'Traduit automatiquement %s', 'original' => 'Afficher l’original', 'uebersetzung' => 'Afficher la traduction'],
             'nl' => ['hinweis' => 'Automatisch vertaald uit %s', 'original' => 'Origineel tonen', 'uebersetzung' => 'Vertaling tonen'],
+            'el' => ['hinweis' => 'Αυτόματη μετάφραση από %s', 'original' => 'Εμφάνιση πρωτοτύπου', 'uebersetzung' => 'Εμφάνιση μετάφρασης'],
         ];
         $leser = self::leser() ?? 'de';
         $t = $texte[$leser];

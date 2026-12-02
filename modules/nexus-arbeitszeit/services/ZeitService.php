@@ -82,7 +82,8 @@ class ZeitService
              'es' => "✅ Tus horas de trabajo fueron aprobadas: **%s h** el %s – %s.\n\n¡Gracias por tu trabajo para N.E.X.U.S.! 💛",
              'ru' => "✅ Ваши рабочие часы подтверждены: **%s ч** за %s – %s.\n\nСпасибо за ваш вклад в N.E.X.U.S.! 💛",
              'fr' => "✅ Tes heures de travail ont été validées : **%s h** le %s – %s.\n\nMerci pour ton engagement pour N.E.X.U.S. ! 💛",
-             'nl' => "✅ Je werkuren zijn goedgekeurd: **%s uur** op %s – %s.\n\nBedankt voor je inzet voor N.E.X.U.S.! 💛"][$sprache],
+             'nl' => "✅ Je werkuren zijn goedgekeurd: **%s uur** op %s – %s.\n\nBedankt voor je inzet voor N.E.X.U.S.! 💛",
+             'el' => "✅ Οι ώρες εργασίας σου εγκρίθηκαν: **%s ώρ.** στις %s – %s.\n\nΕυχαριστούμε για τη δουλειά σου για το N.E.X.U.S.! 💛"][$sprache],
             $eintrag->stundenText(), self::datumText($eintrag->datum), self::kurz($eintrag->beschreibung)
         ));
     }
@@ -98,7 +99,8 @@ class ZeitService
              'es' => "💬 %4\$s tiene una consulta sobre tu entrada **%1\$s h** del %2\$s (%3\$s)",
              'ru' => "💬 %4\$s задал(а) вопрос по вашей записи **%1\$s ч** за %2\$s (%3\$s)",
              'fr' => "💬 %4\$s a une question sur ton entrée **%1\$s h** du %2\$s (%3\$s)",
-             'nl' => "💬 %4\$s heeft een vraag over je invoer **%1\$s uur** op %2\$s (%3\$s)"][$sprache],
+             'nl' => "💬 %4\$s heeft een vraag over je invoer **%1\$s uur** op %2\$s (%3\$s)",
+             'el' => "💬 Ο/Η %4\$s έχει μια ερώτηση για την καταχώρισή σου **%1\$s ώρ.** στις %2\$s (%3\$s)"][$sprache],
             $eintrag->stundenText(), self::datumText($eintrag->datum), self::kurz($eintrag->beschreibung), $admin->displayName
         );
         $text .= $grund !== '' ? ":\n\n> " . $grund : '.';
@@ -107,7 +109,8 @@ class ZeitService
                   'es' => "\n\nLo mejor es que escribas un mensaje breve a " . $admin->displayName . '.',
                   'ru' => "\n\nЛучше всего написать " . $admin->displayName . ' короткое сообщение.',
                   'fr' => "\n\nLe mieux est d’écrire un court message à " . $admin->displayName . '.',
-                  'nl' => "\n\nStuur " . $admin->displayName . ' het beste even een kort bericht.'][$sprache];
+                  'nl' => "\n\nStuur " . $admin->displayName . ' het beste even een kort bericht.',
+                  'el' => "\n\nΚαλύτερα στείλε στον/στην " . $admin->displayName . ' ένα σύντομο μήνυμα.'][$sprache];
         Benachrichtigung::senden($eintrag->user_id, Benachrichtigung::TITEL_MITGLIED, $text, [['person' => (int)$admin->id]]);
     }
 
@@ -161,7 +164,7 @@ class ZeitService
     public static function spracheVon(?User $user): string
     {
         $code = strtolower(explode('-', (string)($user->language ?? 'de'))[0]);
-        return in_array($code, ['de', 'en', 'es', 'ru', 'fr', 'nl'], true) ? $code : 'de';
+        return in_array($code, ['de', 'en', 'es', 'ru', 'fr', 'nl', 'el'], true) ? $code : 'de';
     }
 
     public static function datumText(string $datum): string

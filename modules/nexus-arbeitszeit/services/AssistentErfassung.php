@@ -21,9 +21,9 @@ use Yii;
  */
 class AssistentErfassung
 {
-    private const ZEITANGABE = '/\d+(?:[.,]\d+)?\s*(?:h\b|std\b|std\.|stunde|stunden|hours?\b|hrs?\b|horas?\b)|halbe[n]?\s+stunde|dreiviertel\s*stunde|viertelstunde|half\s+an\s+hour|an\s+hour\b|media\s+hora|una\s+hora|eine\s+stunde|\d+(?:[.,]\d+)?\s*(?:ч\b|час(?:а|ов)?\b)|полчаса|пол\s+часа|час\s+работ|\d+(?:[.,]\d+)?\s*(?:heures?\b)|demi[-\s]heure|une\s+heure|un\s+quart\s+d.heure|\d+(?:[.,]\d+)?\s*(?:uur\b|uren\b)|half\s+uur|halfuur|een\s+uur\b|kwartier/iu';
-    private const UEBERSICHT = '/\b(meine\s+(arbeits)?stunden|my\s+(working\s+)?hours|mis\s+horas|мои\s+(рабочие\s+)?часы|mes\s+heures|mijn\s+(werk)?uren)\b/iu';
-    private const ABBRUCH = '/^\s*(abbrechen|nein|stopp|cancel|no|cancelar|отмена|отменить|нет|стоп|annuler|non|annuleren|nee|stoppen)\s*[.!]?\s*$/iu';
+    private const ZEITANGABE = '/\d+(?:[.,]\d+)?\s*(?:h\b|std\b|std\.|stunde|stunden|hours?\b|hrs?\b|horas?\b)|halbe[n]?\s+stunde|dreiviertel\s*stunde|viertelstunde|half\s+an\s+hour|an\s+hour\b|media\s+hora|una\s+hora|eine\s+stunde|\d+(?:[.,]\d+)?\s*(?:ч\b|час(?:а|ов)?\b)|полчаса|пол\s+часа|час\s+работ|\d+(?:[.,]\d+)?\s*(?:heures?\b)|demi[-\s]heure|une\s+heure|un\s+quart\s+d.heure|\d+(?:[.,]\d+)?\s*(?:uur\b|uren\b)|half\s+uur|halfuur|een\s+uur\b|kwartier|\d+(?:[.,]\d+)?\s*(?:[ωώ]ρ(?:α|ες|ών|ων)?\b)|μισ[ήη]\s+[ωώ]ρα|μ[ιί]α\s+[ωώ]ρα|[έε]να\s+τ[έε]ταρτο/iu';
+    private const UEBERSICHT = '/\b(meine\s+(arbeits)?stunden|my\s+(working\s+)?hours|mis\s+horas|мои\s+(рабочие\s+)?часы|mes\s+heures|mijn\s+(werk)?uren|[ωώ]ρες\s+(εργασ[ίι]ας\s+)?μου)\b/iu';
+    private const ABBRUCH = '/^\s*(abbrechen|nein|stopp|cancel|no|cancelar|отмена|отменить|нет|стоп|annuler|non|annuleren|nee|stoppen|ακ[υύ]ρωση|[άα]κυρο|[όο]χι|στοπ)\s*[.!]?\s*$/iu';
     private const ENTWURF_GUELTIG_STUNDEN = 48;
 
     public static function verarbeiten(User $user, string $text): ?string
@@ -96,7 +96,7 @@ class AssistentErfassung
         if (preg_match('/^\s*(\d{1,2})\s*[.)]?\s*$/u', $text, $m) && isset($ids[(int)$m[1] - 1])) {
             return $ids[(int)$m[1] - 1];
         }
-        $norm = fn(string $s) => preg_replace('/\b(circle|c[ií]rculo|круг|cercle|kring)\b/u', 'kreis', mb_strtolower($s));
+        $norm = fn(string $s) => preg_replace('/\b(circle|c[ií]rculo|круг|cercle|kring|κ[υύ]κλο[ςυ]?)\b/u', 'kreis', mb_strtolower($s));
         $antwort = $norm($text);
         if (preg_match('/kreis\s*(\d+)/u', $antwort, $m)) {
             foreach ($kreise as $id => $name) {
@@ -268,6 +268,25 @@ class AssistentErfassung
         ];
         if ($sprache === 'nl' && isset($nl[$schluessel])) {
             return $nl[$schluessel];
+        }
+        // Griechisch (seit 02.12.2026)
+        $el = [
+            'eingetragen' => "✅ Καταχωρίστηκε: **%s ώρ.** στις %s – %s\n> %s",
+            'danach' => 'Ένας διαχειριστής θα το εγκρίνει και μετά θα λάβεις μήνυμα. Η επισκόπησή σου:',
+            'welcher_kreis' => "Ευχαριστώ! Καταχωρίζω **%s ώρ.** στις %s:\n> %s\n\nΓια ποιον κύκλο ήταν;",
+            'nummer' => 'Απάντησε απλώς με τον **αριθμό** (π.χ. «3») – ή με «ακύρωση».',
+            'nicht_erkannt' => 'Δυστυχώς δεν αναγνώρισα τον κύκλο.',
+            'abgebrochen' => 'Εντάξει, δεν καταχώρισα τίποτα.',
+            'unklar' => 'Δυστυχώς δεν μπόρεσα να το καταχωρίσω:',
+            'beispiel' => 'Γράψ’ το για παράδειγμα έτσι: «Σήμερα δούλεψα 2 ώρες στο ενημερωτικό δελτίο για τον Κύκλο 7.»',
+            'uebersicht' => "⏱ Οι ώρες εργασίας σου:\n• εγκεκριμένες συνολικά: **%s ώρ.**\n• από αυτές αυτόν τον μήνα: **%s ώρ.**\n• αναμένουν έγκριση: **%s ώρ.**",
+            'fehler_stunden' => 'τις ώρες (από 0,25 έως 16)',
+            'fehler_datum' => 'τη μέρα (όχι στο μέλλον)',
+            'fehler_text' => 'τι έκανες',
+            'fehler_kreis' => 'τον κύκλο (πρέπει να είσαι μέλος του)',
+        ];
+        if ($sprache === 'el' && isset($el[$schluessel])) {
+            return $el[$schluessel];
         }
         return $t[$schluessel][$sprache] ?? $t[$schluessel]['de'] ?? $schluessel;
     }

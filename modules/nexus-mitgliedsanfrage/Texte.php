@@ -4,7 +4,7 @@ namespace nexus\modules\mitgliedsanfrage;
 
 use Yii;
 
-/** Texte der Einladungsseite (DE/EN/ES) */
+/** Texte der Einladungsseite (DE/EN/ES/RU/FR/NL/EL) */
 class Texte
 {
     private const TEXTE = [
@@ -103,6 +103,22 @@ class Texte
             'ungueltig' => 'Deze uitnodigingslink is niet meer geldig. Vraag de persoon die je heeft uitgenodigd om een nieuwe link.',
             'email_falsch' => 'Vul een geldig e-mailadres in.',
             'zu_oft' => 'Te veel pogingen. Probeer het later nog eens.',
+        ],
+        'el' => [
+            'titel' => 'Είσαι προσκεκλημένος/η!',
+            'eingeladen' => 'Έχεις προσκληθεί στον Κύκλο «{kreis}».',
+            'erklaerung' => 'Γράψε εδώ τη διεύθυνση email σου. Μετά δημιουργείς τον λογαριασμό σου – μόλις τον επιβεβαιώσεις μέσω email, μπαίνεις αυτόματα στον Κύκλο, όποια συσκευή κι αν χρησιμοποιήσεις για να ανοίξεις το email.',
+            'email' => 'Η διεύθυνση email σου',
+            'weiter' => 'Συνέχεια',
+            'schon_konto' => 'Έχω ήδη λογαριασμό – σύνδεση',
+            'bereit_titel' => 'Σχεδόν έτοιμο!',
+            'bereit' => 'Δημιούργησε τώρα τον λογαριασμό σου. Σημαντικό: χρησιμοποίησε ακριβώς αυτή τη διεύθυνση email:',
+            'konto_anlegen' => 'Δημιουργία λογαριασμού',
+            'konto_da' => 'Υπάρχει ήδη λογαριασμός με αυτή τη διεύθυνση email. Απλώς συνδέσου – μετά θα είσαι στον Κύκλο «{kreis}».',
+            'anmelden' => 'Σύνδεση',
+            'ungueltig' => 'Αυτός ο σύνδεσμος πρόσκλησης δεν ισχύει πια. Ζήτησε από το άτομο που σε προσκάλεσε έναν νέο σύνδεσμο.',
+            'email_falsch' => 'Γράψε μια έγκυρη διεύθυνση email.',
+            'zu_oft' => 'Πάρα πολλές προσπάθειες. Δοκίμασε ξανά αργότερα.',
         ],
     ];
 

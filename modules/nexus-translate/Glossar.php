@@ -18,20 +18,20 @@ class Glossar
 {
     public const VERSION = 1;
 
-    public const NAMEN = ['de' => 'German', 'en' => 'English', 'es' => 'Spanish', 'ru' => 'Russian', 'fr' => 'French', 'nl' => 'Dutch'];
+    public const NAMEN = ['de' => 'German', 'en' => 'English', 'es' => 'Spanish', 'ru' => 'Russian', 'fr' => 'French', 'nl' => 'Dutch', 'el' => 'Greek'];
 
     /** Feste Entsprechungen, je Zeile derselbe Begriff in allen Sprachen. */
     public const BEGRIFFE = [
-        ['de' => 'Kreis', 'en' => 'Circle', 'es' => 'Círculo', 'ru' => 'Круг', 'fr' => 'Cercle', 'nl' => 'Kring'],
-        ['de' => 'Kreise', 'en' => 'Circles', 'es' => 'Círculos', 'ru' => 'Круги', 'fr' => 'Cercles', 'nl' => 'Kringen'],
-        ['de' => 'Bauplan', 'en' => 'Blueprint', 'es' => 'Plano', 'ru' => 'Генеральный план', 'fr' => 'Plan directeur', 'nl' => 'Blauwdruk'],
-        ['de' => 'Menschheitsfamilie', 'en' => 'Human Family', 'es' => 'Familia Humana', 'ru' => 'Человеческая семья', 'fr' => 'Famille humaine', 'nl' => 'Menselijke familie'],
-        ['de' => 'Gemeinschaft', 'en' => 'community', 'es' => 'comunidad', 'ru' => 'сообщество', 'fr' => 'communauté', 'nl' => 'gemeenschap'],
-        ['de' => 'Gemeinschaften', 'en' => 'communities', 'es' => 'comunidades', 'ru' => 'сообщества', 'fr' => 'communautés', 'nl' => 'gemeenschappen'],
-        ['de' => 'Unterstützer', 'en' => 'Supporters', 'es' => 'Colaboradores', 'ru' => 'Сторонники', 'fr' => 'Contributeurs', 'nl' => 'Supporters'],
-        ['de' => 'Entwicklungsrat', 'en' => 'Development Council', 'es' => 'Consejo de Desarrollo', 'ru' => 'Совет по развитию', 'fr' => 'Conseil de développement', 'nl' => 'Ontwikkelingsraad'],
-        ['de' => 'Hauptgruppe', 'en' => 'Main Group', 'es' => 'Grupo principal', 'ru' => 'Основная группа', 'fr' => 'Groupe principal', 'nl' => 'Hoofdgroep'],
-        ['de' => 'Ortsgruppe', 'en' => 'local group', 'es' => 'grupo local', 'ru' => 'местная группа', 'fr' => 'groupe local', 'nl' => 'lokale groep'],
+        ['de' => 'Kreis', 'en' => 'Circle', 'es' => 'Círculo', 'ru' => 'Круг', 'fr' => 'Cercle', 'nl' => 'Kring', 'el' => 'Κύκλος'],
+        ['de' => 'Kreise', 'en' => 'Circles', 'es' => 'Círculos', 'ru' => 'Круги', 'fr' => 'Cercles', 'nl' => 'Kringen', 'el' => 'Κύκλοι'],
+        ['de' => 'Bauplan', 'en' => 'Blueprint', 'es' => 'Plano', 'ru' => 'Генеральный план', 'fr' => 'Plan directeur', 'nl' => 'Blauwdruk', 'el' => 'Σχεδιάγραμμα'],
+        ['de' => 'Menschheitsfamilie', 'en' => 'Human Family', 'es' => 'Familia Humana', 'ru' => 'Человеческая семья', 'fr' => 'Famille humaine', 'nl' => 'Menselijke familie', 'el' => 'Ανθρώπινη οικογένεια'],
+        ['de' => 'Gemeinschaft', 'en' => 'community', 'es' => 'comunidad', 'ru' => 'сообщество', 'fr' => 'communauté', 'nl' => 'gemeenschap', 'el' => 'κοινότητα'],
+        ['de' => 'Gemeinschaften', 'en' => 'communities', 'es' => 'comunidades', 'ru' => 'сообщества', 'fr' => 'communautés', 'nl' => 'gemeenschappen', 'el' => 'κοινότητες'],
+        ['de' => 'Unterstützer', 'en' => 'Supporters', 'es' => 'Colaboradores', 'ru' => 'Сторонники', 'fr' => 'Contributeurs', 'nl' => 'Supporters', 'el' => 'Υποστηρικτές'],
+        ['de' => 'Entwicklungsrat', 'en' => 'Development Council', 'es' => 'Consejo de Desarrollo', 'ru' => 'Совет по развитию', 'fr' => 'Conseil de développement', 'nl' => 'Ontwikkelingsraad', 'el' => 'Συμβούλιο Ανάπτυξης'],
+        ['de' => 'Hauptgruppe', 'en' => 'Main Group', 'es' => 'Grupo principal', 'ru' => 'Основная группа', 'fr' => 'Groupe principal', 'nl' => 'Hoofdgroep', 'el' => 'Κύρια ομάδα'],
+        ['de' => 'Ortsgruppe', 'en' => 'local group', 'es' => 'grupo local', 'ru' => 'местная группа', 'fr' => 'groupe local', 'nl' => 'lokale groep', 'el' => 'τοπική ομάδα'],
     ];
 
     /** Eigennamen, die in keiner Sprache uebersetzt werden. */

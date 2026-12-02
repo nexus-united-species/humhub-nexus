@@ -160,10 +160,46 @@ class Texte
         'kein_kreis' => 'Je bent nog geen lid van een kring. Word eerst lid van een kring, daarna kun je uren invoeren.',
     ];
 
+    /** Griechisch (seit 02.12.2026): eigene Tabelle, die anderen Sprachen bleiben unberührt. */
+    private const EL = [
+        'titel' => 'Οι ώρες εργασίας μου',
+        'einleitung' => 'Έκανες κάτι για το N.E.X.U.S.; Γράψε εδώ πόση ώρα και τι έκανες – είτε γράψιμο κειμένων, έρευνα, οργάνωση ή προγραμματισμό. Ένας διαχειριστής ελέγχει την καταχώριση και την εγκρίνει.',
+        'tipp' => '💡 Ακόμα πιο εύκολα: στείλε στον βοηθό ένα προσωπικό μήνυμα, π.χ. «Σήμερα δούλεψα 2 ώρες στο ενημερωτικό δελτίο για τον Κύκλο 7» – θα το καταχωρίσει για σένα.',
+        'freigegeben_gesamt' => 'Εγκεκριμένες συνολικά',
+        'diesen_monat' => 'Εγκεκριμένες αυτόν τον μήνα',
+        'wartet' => 'Αναμένουν έγκριση',
+        'std' => 'ώρ.',
+        'neu' => 'Καταχώριση νέων ωρών',
+        'stunden' => 'Πόσες ώρες;',
+        'stunden_hilfe' => 'π.χ. 2 ή 1,5 (γίνονται και μισές ώρες)',
+        'datum' => 'Ποια μέρα;',
+        'kreis' => 'Για ποιον κύκλο;',
+        'kreis_waehlen' => '– διάλεξε κύκλο –',
+        'taetigkeit' => 'Τι έκανες;',
+        'taetigkeit_hilfe' => 'Μία ή δύο προτάσεις αρκούν, π.χ. «Έγραψα το ενημερωτικό δελτίο για τον Οκτώβριο».',
+        'speichern' => 'Καταχώριση',
+        'gespeichert' => 'Ευχαριστούμε! Οι ώρες σου καταχωρίστηκαν και περιμένουν έγκριση.',
+        'fehler' => 'Έλεγξε τα στοιχεία σου:',
+        'fehler_stunden' => 'Ώρες: γράψε έναν αριθμό από 0,25 έως 16.',
+        'fehler_datum' => 'Μέρα: γράψε μια ημερομηνία, όχι στο μέλλον.',
+        'fehler_kreis' => 'Κύκλος: διάλεξε έναν από τους κύκλους σου.',
+        'fehler_text' => 'Δραστηριότητα: περίγραψέ την σύντομα (έως 500 χαρακτήρες).',
+        'meine_eintraege' => 'Οι καταχωρίσεις μου',
+        'keine' => 'Δεν έχεις καταχωρίσει τίποτα ακόμα – ξεκίνα τώρα!',
+        'st_offen' => '⏳ αναμένει έγκριση',
+        'st_freigegeben' => '✅ εγκρίθηκε',
+        'st_ruecksprache' => '💬 χρειάζεται συνεννόηση',
+        'loeschen' => 'Διαγραφή',
+        'loeschen_frage' => 'Να διαγραφεί πραγματικά αυτή η καταχώριση;',
+        'geloescht' => 'Η καταχώριση διαγράφηκε.',
+        'freigabe_link' => 'Έγκριση ωρών',
+        'kein_kreis' => 'Δεν είσαι ακόμα μέλος κάποιου κύκλου. Γίνε πρώτα μέλος ενός κύκλου και μετά μπορείς να καταχωρίσεις ώρες.',
+    ];
+
     public static function sprache(): string
     {
         $code = strtolower(explode('-', (string)Yii::$app->language)[0]);
-        return in_array($code, ['de', 'en', 'es', 'ru', 'fr', 'nl'], true) ? $code : 'en';
+        return in_array($code, ['de', 'en', 'es', 'ru', 'fr', 'nl', 'el'], true) ? $code : 'en';
     }
 
     public static function t(string $schluessel): string
@@ -180,6 +216,9 @@ class Texte
         }
         if (self::sprache() === 'nl' && isset(self::NL[$schluessel])) {
             return self::NL[$schluessel];
+        }
+        if (self::sprache() === 'el' && isset(self::EL[$schluessel])) {
+            return self::EL[$schluessel];
         }
         return $eintrag[self::sprache()] ?? $eintrag['en'];
     }

@@ -4,7 +4,7 @@ namespace nexus\modules\orientierung\services;
 
 use Yii;
 
-/** Oberflaechentexte (DE/EN/ES) */
+/** Oberflaechentexte (DE/EN/ES/RU/FR/NL/EL) */
 class Texte
 {
     private const TEXTE = [
@@ -85,6 +85,19 @@ class Texte
             'aeltere' => 'Oudere tonen',
             'neuere' => 'Nieuwere tonen',
             'keine' => 'Hier is nog niets te zien.',
+        ],
+        'el' => [
+            'menue' => 'Αναρτήσεις & σχόλια',
+            'titel_ich' => 'Οι αναρτήσεις & τα σχόλιά σου',
+            'titel' => 'Αναρτήσεις & σχόλια του/της {name}',
+            'einleitung' => 'Πρώτα τα νεότερα. Βλέπεις μόνο ό,τι έχεις δικαίωμα να διαβάσεις και αλλού.',
+            'beitrag' => 'Ανάρτηση',
+            'kommentar' => 'Σχόλιο',
+            'zu' => 'σε',
+            'profil' => 'Προφίλ του/της {name}',
+            'aeltere' => 'Εμφάνιση παλαιότερων',
+            'neuere' => 'Εμφάνιση νεότερων',
+            'keine' => 'Δεν υπάρχει ακόμη τίποτα εδώ.',
         ],
     ];
 

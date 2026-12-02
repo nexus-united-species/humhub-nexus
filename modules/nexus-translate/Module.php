@@ -13,7 +13,7 @@ class Module extends \humhub\components\Module
         'de' => 'German', 'en' => 'English', 'es' => 'Spanish',
         'fr' => 'French', 'it' => 'Italian', 'pt' => 'Portuguese',
         'nl' => 'Dutch', 'pl' => 'Polish', 'ru' => 'Russian',
-        'tr' => 'Turkish', 'ar' => 'Arabic', 'zh-CN' => 'Chinese',
+        'tr' => 'Turkish', 'el' => 'Greek', 'ar' => 'Arabic', 'zh-CN' => 'Chinese',
     ];
 
     /**

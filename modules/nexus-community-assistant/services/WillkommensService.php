@@ -124,6 +124,21 @@ class WillkommensService
             'fragen' => 'Heb je vragen? Antwoord dan gewoon op dit bericht – zo kom je bij Nova (AI-assistent), onze assistent voor vragen over N.E.X.U.S. en het portaal. Weet Nova het niet, dan gaat je vraag naar een mens uit het team.',
             'schluss' => "Fijn dat je er bent!\nJe welkomstteam",
         ],
+        'el' => [
+            'titel' => 'Καλώς ήρθες στο N.E.X.U.S. 🌱',
+            'hallo_neu' => 'Γεια σου %s, καλώς ήρθες στο N.E.X.U.S.! 🌱',
+            'hallo_nachgeholt' => 'Γεια σου %s, χαιρόμαστε που γράφτηκες στο N.E.X.U.S.! 🌱',
+            'ich' => 'Χαιρόμαστε που είσαι εδώ και θα σε βοηθήσουμε με χαρά να βρεις τον δρόμο σου.',
+            'ich_nachgeholt' => 'Ίσως δεν πρόλαβες ακόμα να ρίξεις μια ματιά – γι’ αυτό μερικές συμβουλές για να ξεκινήσεις.',
+            'vorbei' => 'Πέρνα όποτε θέλεις: %s',
+            'ohne_kreis' => 'Στην επισκόπηση των κύκλων θα βρεις όλους τους κύκλους εργασίας και τις κοινότητες – δες τι σου ταιριάζει: %s',
+            'schritte' => [1 => 'Ένα απλό πρώτο βήμα:', 2 => 'Δύο απλά πρώτα βήματα:', 3 => 'Τρία απλά πρώτα βήματα:'],
+            'vorstellen' => 'Συστήσου σύντομα στον κύκλο «Παρουσιάσεις» – δύο, τρεις προτάσεις αρκούν: %s',
+            'runde' => 'Έλα στη συνάντηση υποδοχής – κάθε Κυριακή στις 18:00 (ώρα Γερμανίας), 30 λεπτά, πολύ χαλαρά. Εδώ είναι ο σύνδεσμος: %s – και λίγο πριν εμφανίζεται στην πύλη το «Ζωντανά τώρα» με σύνδεσμο για να μπεις.',
+            'bild' => 'Ανέβασε μια φωτογραφία στο προφίλ σου – είναι πάντα ωραίο να μπορούμε να σε βλέπουμε και να σε αναγνωρίζουμε: %s',
+            'fragen' => 'Αν έχεις ερωτήσεις, απάντησε απλώς σε αυτό το μήνυμα – έτσι φτάνεις στη Nova (βοηθός ΤΝ), τη βοηθό μας για ερωτήσεις σχετικά με το N.E.X.U.S. και την πύλη. Αν η Nova δεν ξέρει, η ερώτησή σου πηγαίνει σε έναν άνθρωπο της ομάδας.',
+            'schluss' => "Χαιρόμαστε που είσαι εδώ!\nΗ ομάδα υποδοχής σου",
+        ],
     ];
 
     public function __construct(private readonly int $assistentId)
@@ -237,7 +252,7 @@ class WillkommensService
         foreach ($kreise as $kreis) {
             $liste[] = "- id {$kreis->id}: {$kreis->name} – " . trim(preg_replace('/\s+/', ' ', (string)$kreis->description));
         }
-        $sprachname = ['de' => 'Deutsch', 'en' => 'Englisch', 'es' => 'Spanisch', 'ru' => 'Russisch', 'fr' => 'Französisch', 'nl' => 'Niederländisch'][$sprache];
+        $sprachname = ['de' => 'Deutsch', 'en' => 'Englisch', 'es' => 'Spanisch', 'ru' => 'Russisch', 'fr' => 'Französisch', 'nl' => 'Niederländisch', 'el' => 'Griechisch'][$sprache];
         $prompt = "Ein neues Mitglied hat bei der Registrierung bei N.E.X.U.S. geschrieben:\n"
             . "- Was erhofft es sich: {$antworten['erwartung']}\n"
             . "- Fähigkeiten oder Beruf: {$antworten['faehigkeiten']}\n"

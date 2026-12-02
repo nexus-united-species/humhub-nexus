@@ -70,6 +70,8 @@ class Events
                 'antworten' => 'Répondre', 'antwortAuf' => 'Réponse à', 'abbrechen' => 'Annuler la réponse', 'geloescht' => 'Le message d’origine n’existe plus', 'eigene' => 'ton message'],
             'nl' => ['knopf' => 'Reageren', 'sie' => 'Jij', 'und' => 'en', 'weitere' => 'anderen', 'fehler' => 'De reactie kon niet worden opgeslagen.',
                 'antworten' => 'Antwoorden', 'antwortAuf' => 'Antwoord op', 'abbrechen' => 'Antwoord annuleren', 'geloescht' => 'Het oorspronkelijke bericht bestaat niet meer', 'eigene' => 'je bericht'],
+            'el' => ['knopf' => 'Αντίδραση', 'sie' => 'Εσύ', 'und' => 'και', 'weitere' => 'ακόμη', 'fehler' => 'Η αντίδραση δεν μπόρεσε να αποθηκευτεί.',
+                'antworten' => 'Απάντηση', 'antwortAuf' => 'Απάντηση σε', 'abbrechen' => 'Ακύρωση απάντησης', 'geloescht' => 'Το αρχικό μήνυμα δεν υπάρχει πια', 'eigene' => 'το μήνυμά σου'],
         ];
         return $alle[$sprache] ?? $alle['en'];
     }

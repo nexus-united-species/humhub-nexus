@@ -119,7 +119,25 @@
               keineKamera: 'Geen toegang tot camera of microfoon. Sta die toe in je browser (slotje naast het adres).',
               videoAngehaengt: 'Videobericht toegevoegd ✓', videoAbspielen: 'Videobericht afspelen',
               leer: 'De opname is leeg – de camera gaf geen beeld. Is hij geopend in een ander programma (bijv. een videogesprek)? Sluit dat en probeer het opnieuw.',
-              kameraWeg: 'De camera geeft geen beeld meer. Stop de opname en begin opnieuw.' }
+              kameraWeg: 'De camera geeft geen beeld meer. Stop de opname en begin opnieuw.' },
+        el: { knopf: 'Ηχογράφηση φωνητικού μηνύματος', stopp: 'Τέλος', abbrechen: 'Ακύρωση', anhaengen: 'Επισύναψη',
+              verwerfen: 'Απόρριψη', laeuft: 'Η ηχογράφηση συνεχίζεται', fertig: 'Άκουσε και επισύναψε:',
+              keinMikro: 'Δεν υπάρχει πρόσβαση στο μικρόφωνο. Επίτρεψέ τη στο πρόγραμμα περιήγησης (λουκέτο δίπλα στη διεύθυνση).',
+              nichtMoeglich: 'Αυτό το πρόγραμμα περιήγησης δεν μπορεί να ηχογραφήσει φωνητικά μηνύματα.',
+              uploadFehlt: 'Η επισύναψη απέτυχε – φόρτωσε ξανά τη σελίδα και δοκίμασε πάλι.',
+              schreibt: 'Δημιουργείται απομαγνητοφώνηση, μην το στείλεις ακόμη …',
+              hochladen: 'Ανέβασμα … περίμενε λίγο πριν το στείλεις.', hochgeladen: 'Ανέβηκε ✓ – μπορείς να το στείλεις τώρα.',
+              nochNichtFertig: 'Η ηχογράφηση ανεβαίνει ακόμη. Περίμενε μέχρι να εμφανιστεί «Ανέβηκε ✓» και μετά στείλε.',
+              ohneMitschrift: 'Χωρίς απομαγνητοφώνηση',
+              nichtsVerstanden: 'Δεν αναγνωρίστηκε ομιλία στην ηχογράφηση. Επισυνάφθηκε παρ’ όλα αυτά.',
+              mitschriftFehlt: 'Η απομαγνητοφώνηση δεν πέτυχε. Η ηχογράφηση επισυνάφθηκε παρ’ όλα αυτά.',
+              anhoeren: 'Ακρόαση', pause: 'Παύση', probeGehtNicht: 'Η ακρόαση δεν λειτουργεί σε αυτό το πρόγραμμα περιήγησης – μπορείς να επισυνάψεις την ηχογράφηση παρ’ όλα αυτά.',
+              videoKnopf: 'Βιντεοσκόπηση μηνύματος', videoBereit: 'Έτοιμο – έως 3 λεπτά', videoStart: 'Έναρξη εγγραφής',
+              kameraWechseln: 'Άλλη κάμερα', videoFertig: 'Εγγράφηκε:', neu: 'Νέα εγγραφή',
+              keineKamera: 'Δεν υπάρχει πρόσβαση στην κάμερα ή στο μικρόφωνο. Επίτρεψέ τη στο πρόγραμμα περιήγησης (λουκέτο δίπλα στη διεύθυνση).',
+              videoAngehaengt: 'Το βιντεομήνυμα επισυνάφθηκε ✓', videoAbspielen: 'Αναπαραγωγή βιντεομηνύματος',
+              leer: 'Η εγγραφή είναι κενή – η κάμερα δεν έδωσε εικόνα. Μήπως είναι ανοιχτή σε άλλο πρόγραμμα (π.χ. βιντεοκλήση); Κλείσ’ το και δοκίμασε ξανά.',
+              kameraWeg: 'Η κάμερα σταμάτησε να δίνει εικόνα. Σταμάτα την εγγραφή και ξεκίνα από την αρχή.' }
     };
     var sprache = (document.documentElement.lang || 'de').toLowerCase().split('-')[0];
     var T = TEXTE[sprache] || TEXTE.en;

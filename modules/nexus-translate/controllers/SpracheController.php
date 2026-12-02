@@ -16,7 +16,7 @@ use yii\web\BadRequestHttpException;
  */
 class SpracheController extends Controller
 {
-    public const ERLAUBT = ['de' => 'DE', 'en-US' => 'EN', 'es' => 'ES', 'ru' => 'RU', 'fr' => 'FR', 'nl' => 'NL'];
+    public const ERLAUBT = ['de' => 'DE', 'en-US' => 'EN', 'es' => 'ES', 'ru' => 'RU', 'fr' => 'FR', 'nl' => 'NL', 'el' => 'EL'];
 
     private const MELDUNG = [
         'de' => 'Sprache auf Deutsch umgestellt.',
@@ -25,6 +25,7 @@ class SpracheController extends Controller
         'ru' => 'Язык переключён на русский.',
         'fr' => 'Langue changée en français.',
         'nl' => 'Taal ingesteld op Nederlands.',
+        'el' => 'Η γλώσσα άλλαξε σε ελληνικά.',
     ];
     /** Hinweis in der bisherigen Sprache; %s = Kuerzel des Knopfs, der zurueckfuehrt. */
     private const ZURUECK = [
@@ -34,6 +35,7 @@ class SpracheController extends Controller
         'ru' => 'Случайно? Нажмите вверху на %s, чтобы вернуться к русскому языку.',
         'fr' => 'Par erreur ? Clique en haut sur %s pour revenir au français.',
         'nl' => 'Per ongeluk? Klik bovenaan op %s om terug te gaan naar het Nederlands.',
+        'el' => 'Κατά λάθος; Πάτησε επάνω στο %s για να επιστρέψεις στα ελληνικά.',
     ];
 
     private static function kurz(string $code): string

@@ -29,7 +29,7 @@ use Yii;
 class KreisUebersetzung
 {
     /** Zielsprachen. "de" nur fuer Kreise, die eindeutig nicht deutsch angelegt sind (eindeutigFremd). */
-    public const SPRACHEN = ['de' => 'German', 'en' => 'English', 'es' => 'Spanish', 'ru' => 'Russian', 'fr' => 'French', 'nl' => 'Dutch'];
+    public const SPRACHEN = ['de' => 'German', 'en' => 'English', 'es' => 'Spanish', 'ru' => 'Russian', 'fr' => 'French', 'nl' => 'Dutch', 'el' => 'Greek'];
 
     public const FELDER = ['name', 'description'];
 
@@ -52,9 +52,11 @@ class KreisUebersetzung
             . 'N.E.X.U.S., AETHER, OneApp, DAO, VITA, TERRA, AURA, Mesh. Keep dashes and numbering exactly as in the original.',
         'nl' => 'Always translate "Kreis" as "Kring" and "Kreise" as "Kringen", "Bauplan" as "Blauwdruk", "Unterstützer" as "Supporters". Keep these unchanged: '
             . 'N.E.X.U.S., AETHER, OneApp, DAO, VITA, TERRA, AURA, Mesh. Keep dashes and numbering exactly as in the original.',
+        'el' => 'Always translate "Kreis" as "Κύκλος" and "Kreise" as "Κύκλοι", "Bauplan" as "Σχεδιάγραμμα", "Unterstützer" as "Υποστηρικτές". Keep these unchanged (Latin letters): '
+            . 'N.E.X.U.S., AETHER, OneApp, DAO, VITA, TERRA, AURA, Mesh. Keep dashes and numbering exactly as in the original.',
     ];
 
-    /** Kurzcode der Sprache des angemeldeten Menschen (de, en, es, ru, fr, nl) oder null. */
+    /** Kurzcode der Sprache des angemeldeten Menschen (de, en, es, ru, fr, nl, el) oder null. */
     public static function leserSprache(): ?string
     {
         if (Yii::$app->user->isGuest) {

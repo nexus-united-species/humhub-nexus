@@ -65,6 +65,11 @@ $nexusNichtAntworten = [
         'text' => 'Deze e-mail is automatisch verstuurd. Een antwoord per e-mail komt bij niemand aan. Wil je reageren, doe dat dan direct in je N.E.X.U.S.-portaal:',
         'knopf' => 'Reageren in je N.E.X.U.S.-portaal',
     ],
+    'el' => [
+        'titel' => 'Παρακαλούμε ΜΗΝ απαντήσεις σε αυτό το email',
+        'text' => 'Αυτό το email στάλθηκε αυτόματα. Μια απάντηση μέσω email δεν φτάνει σε κανέναν. Αν θέλεις να απαντήσεις, κάν’ το απευθείας στην πύλη N.E.X.U.S.:',
+        'knopf' => 'Απάντηση στην πύλη N.E.X.U.S.',
+    ],
 ];
 $nexusSprache = strtolower(explode('-', (string)Yii::$app->language)[0]);
 $nexusHinweis = $nexusNichtAntworten[$nexusSprache] ?? $nexusNichtAntworten['en'];

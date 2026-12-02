@@ -5,7 +5,7 @@ namespace nexus\modules\kalender\services;
 use nexus\modules\kalender\Module;
 use Yii;
 
-/** Oberflaechentexte in Deutsch, Englisch, Spanisch, Russisch, Franzoesisch und Niederlaendisch; fehlt eine Sprache, gilt Englisch. */
+/** Oberflaechentexte in Deutsch, Englisch, Spanisch, Russisch, Franzoesisch, Niederlaendisch und Griechisch; fehlt eine Sprache, gilt Englisch. */
 class Texte
 {
     private const T = [
@@ -92,6 +92,20 @@ class Texte
             'teilen_hinweis' => 'Dit wordt je eigen bericht in deze kring. Alle ingelogde leden kunnen de kalender lezen.',
             'teilen_senden' => 'Delen',
             'teilen_fehler' => 'Het delen is niet gelukt.',
+        ],
+        'el' => [
+            'kalender' => 'Ημερολόγιο',
+            'ansehen' => 'Δες και ξεφύλλισε το ημερολόγιο',
+            'neuer_tab' => 'Άνοιγμα σε νέα καρτέλα',
+            'bestellen' => 'Παραγγελία',
+            'entwurf' => 'Αυτό είναι ακόμη προσχέδιο. Παρακαλούμε μην το προωθήσεις ακόμη.',
+            'fehlt' => 'Το ημερολόγιο δεν είναι διαθέσιμο αυτή τη στιγμή.',
+            'teilen' => 'Κοινοποίηση σε Κύκλο',
+            'teilen_kreis' => 'Σε ποιον Κύκλο;',
+            'teilen_satz' => 'Μια δική σου πρόταση (προαιρετικά)',
+            'teilen_hinweis' => 'Αυτό γίνεται δική σου ανάρτηση σε αυτόν τον Κύκλο. Όλα τα συνδεδεμένα μέλη μπορούν να διαβάσουν το ημερολόγιο.',
+            'teilen_senden' => 'Κοινοποίηση',
+            'teilen_fehler' => 'Η κοινοποίηση δεν ήταν δυνατή.',
         ],
     ];
 

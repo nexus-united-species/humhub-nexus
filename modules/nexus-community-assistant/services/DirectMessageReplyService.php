@@ -131,6 +131,8 @@ class DirectMessageReplyService
                 . "Je l’ai transmise à l’équipe d’assistance, une personne te répondra.\n\nNova (IA)",
             'nl' => "Sorry – door een technische storing kon ik je vraag zojuist niet beantwoorden. "
                 . "Ik heb hem doorgegeven aan het supportteam; een mens neemt contact met je op.\n\nNova (AI)",
+            'el' => "Συγγνώμη – λόγω τεχνικού προβλήματος δεν μπόρεσα να απαντήσω στην ερώτησή σου αυτή τη στιγμή. "
+                . "Την προώθησα στην ομάδα υποστήριξης· ένας άνθρωπος θα επικοινωνήσει μαζί σου.\n\nNova (ΤΝ)",
         ];
         $sprache = substr((string)($absender->language ?? 'de'), 0, 2);
         try {
