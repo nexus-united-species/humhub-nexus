@@ -628,6 +628,43 @@ class Texte
         ],
     ];
 
+    /**
+     * Gruppennamen der Kacheln stehen frei (deutsch) in der Datenbank. Bekannte Gruppen werden hier uebersetzt,
+     * "Entwicklungsrunde N" mit beliebiger Zahl. Unbekannte Gruppen bleiben deutsch -- neue Gruppe = hier ergaenzen.
+     */
+    private const GRUPPEN = [
+        'Dienste und Werkzeuge' => ['en' => 'Services & tools', 'es' => 'Servicios y herramientas', 'ru' => 'Сервисы и инструменты',
+            'fr' => 'Services et outils', 'nl' => 'Diensten en tools', 'el' => 'Υπηρεσίες και εργαλεία'],
+        'Gebühren, Verwaltung und rechtliche Vorsorge' => ['en' => 'Fees, administration & legal provisions',
+            'es' => 'Comisiones, administración y previsión legal', 'ru' => 'Комиссии, администрирование и правовой резерв',
+            'fr' => 'Frais, administration et prévoyance juridique', 'nl' => 'Kosten, administratie en juridische voorzieningen',
+            'el' => 'Τέλη, διαχείριση και νομική πρόβλεψη'],
+        'Entwicklungsrunde %d' => ['en' => 'Development round %d', 'es' => 'Ronda de desarrollo %d', 'ru' => 'Раунд разработки %d',
+            'fr' => 'Cycle de développement %d', 'nl' => 'Ontwikkelronde %d', 'el' => 'Γύρος ανάπτυξης %d'],
+    ];
+
+    /** Alle Sprachfassungen eines Gruppennamens (immer mit 'de'); unbekannte Gruppe = nur 'de'. */
+    public static function gruppeAlle(?string $name): array
+    {
+        if ($name === null || $name === '') {
+            return [];
+        }
+        if (isset(self::GRUPPEN[$name])) {
+            return ['de' => $name] + self::GRUPPEN[$name];
+        }
+        if (preg_match('/^Entwicklungsrunde (\d+)$/u', $name, $m)) {
+            return ['de' => $name] + array_map(fn($f) => sprintf($f, (int)$m[1]), self::GRUPPEN['Entwicklungsrunde %d']);
+        }
+        return ['de' => $name];
+    }
+
+    public static function gruppe(?string $name, ?string $sprache = null): string
+    {
+        $alle = self::gruppeAlle($name);
+        $s = substr($sprache ?: (string)Yii::$app->language, 0, 2);
+        return $alle[$s] ?? $alle['de'] ?? '';
+    }
+
     public static function t(string $schluessel, ?string $sprache = null): string
     {
         $s = substr($sprache ?: (string)Yii::$app->language, 0, 2);

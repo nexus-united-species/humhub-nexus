@@ -113,7 +113,7 @@ $summen = $stand->summen($monat);
                         ?>
                         <?php foreach ($bloecke as $schluessel => $liste) : ?>
                             <?php if ($schluessel[0] === 'g') : ?>
-                                <div class="nx-fin-gruppe"><h4><?= Html::encode($liste[0]->gruppe) ?> <small><?= Html::encode(Geld::zeigen(array_sum(array_map(fn($x) => $betragIn($teil, $x), $liste)), $teil === 'bezahlt')) ?></small></h4>
+                                <div class="nx-fin-gruppe"><h4><?= Html::encode(Texte::gruppe($liste[0]->gruppe)) ?> <small><?= Html::encode(Geld::zeigen(array_sum(array_map(fn($x) => $betragIn($teil, $x), $liste)), $teil === 'bezahlt')) ?></small></h4>
                             <?php endif; ?>
                             <?php foreach ($liste as $k) : ?>
                                 <?= $this->render('_kachel', ['k' => $k, 'stand' => $stand, 'monat' => $monat]) ?>

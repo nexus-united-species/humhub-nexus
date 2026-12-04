@@ -6,6 +6,7 @@ use humhub\components\Controller;
 use nexus\modules\finanzen\Module;
 use nexus\modules\finanzen\services\Geld;
 use nexus\modules\finanzen\services\Stand;
+use nexus\modules\finanzen\services\Texte;
 use Yii;
 use yii\web\MethodNotAllowedHttpException;
 use yii\web\Response;
@@ -50,6 +51,8 @@ class OeffentlichController extends Controller
                 $kacheln[] = [
                     'titel' => $k->titel,
                     'gruppe' => $k->gruppe,
+                    // Gruppenname in allen Sprachen ('de' immer dabei; unbekannte Gruppe = nur 'de')
+                    'gruppe_namen' => Texte::gruppeAlle($k->gruppe),
                     'beschreibung' => $k->beschreibung,
                     'art' => $k->art,
                     'betrag_cent' => (int)$k->betrag,
