@@ -113,5 +113,5 @@
     color: #14213d; background: #d8b13a; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(0, 0, 0, .2);
 }
 .nx-fin .nx-fin-cta-knopf:focus-visible { outline: 2px solid #14213d; outline-offset: 2px; }
-@media (max-width: 575px) { .nx-fin .nx-fin-cta-knopf { width: 100%; text-align: center; } }
+@media (max-width: 575px) { .nx-fin .nx-fin-cta-knopf { width: 100%; box-sizing: border-box; text-align: center; } }
 @media (prefers-reduced-motion: reduce) { .nx-fin .nx-fin-cta-knopf { transition: none; } }
