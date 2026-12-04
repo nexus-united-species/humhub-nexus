@@ -89,17 +89,17 @@ body:has(#nx-fin-balken:not([hidden])) #main-content { margin-top: 34px; }
     body:has(#nx-fin-balken:not([hidden])) #main-content { margin-top: 56px; }
     .nx-fin-balken .nx-fb-link {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 56px;
+        grid-template-columns: minmax(0, 1fr) 44px;
         grid-template-areas: "titel titel" "text spur";
         align-items: center;
         row-gap: 3px;
-        column-gap: 8px;
+        column-gap: 6px;
         padding: 5px 4px 5px 10px;
     }
     .nx-fin-balken .nx-fb-symbol, .nx-fin-balken .nx-fb-mehr, .nx-fin-balken .nx-fb-vor { display: none; }
     .nx-fin-balken .nx-fb-titel { grid-area: titel; justify-self: start; max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-size: 12px; padding: 1px 8px; }
     .nx-fin-balken .nx-fb-text { grid-area: text; }
-    .nx-fin-balken .nx-fb-spur { grid-area: spur; width: 56px; }
+    .nx-fin-balken .nx-fb-spur { grid-area: spur; width: 44px; }
 }
 @media (min-width: 768px) and (max-width: 1100px) {
     .nx-fin-balken .nx-fb-spur { flex-basis: 100px; }
