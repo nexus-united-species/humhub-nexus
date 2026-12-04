@@ -82,6 +82,13 @@ class OeffentlichController extends Controller
                 'bezahlt_monat_cent' => $summen['bezahlt_monat'],
                 'vorgestreckt_monat_cent' => $summen['vorgestreckt_monat'],
             ],
+            // Dieselben Zahlen wie der Spendenbalken im Portal -- fuer die Webseite (Mithelfen-Seite)
+            'balken' => (function () use ($monat): array {
+                $z = \nexus\modules\finanzen\services\Balken::zahlen($monat);
+                return ['monat' => $z['monat'], 'ziel_cent' => $z['ziel'], 'eingegangen_cent' => $z['eingegangen'], 'noch_cent' => $z['noch'],
+                    'prozent' => $z['prozent'], 'vormonat' => $z['vormonat'], 'vormonat_eingegangen_cent' => $z['vormonat_eingegangen'],
+                    'bereiche' => \nexus\modules\finanzen\services\Balken::BEREICHE];
+            })(),
             'entwicklungsdeckel_cent' => Module::instanz()->entwicklungsDeckel(),
             'bereiche' => $bereiche,
         ];

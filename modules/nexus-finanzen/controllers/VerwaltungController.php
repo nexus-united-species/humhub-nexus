@@ -14,6 +14,7 @@ use nexus\modules\finanzen\Module;
 use nexus\modules\finanzen\services\Buchung;
 use nexus\modules\finanzen\services\Geld;
 use nexus\modules\finanzen\services\Stand;
+use nexus\modules\finanzen\services\Stripe;
 use RuntimeException;
 use Yii;
 use yii\web\ForbiddenHttpException;
@@ -32,7 +33,7 @@ class VerwaltungController extends Controller
         return [
             [ControllerAccess::RULE_LOGGED_IN_ONLY],
             [ControllerAccess::RULE_POST => ['kachel-speichern', 'kachel-loeschen', 'eingang', 'eingang-loeschen', 'vorschlagen',
-                'bestaetigen', 'verwerfen', 'ausgabe', 'ausgabe-aendern', 'ausgabe-freigeben', 'ausgabe-loeschen', 'rueckblick', 'einstellungen-speichern']],
+                'bestaetigen', 'verwerfen', 'ausgabe', 'ausgabe-aendern', 'ausgabe-freigeben', 'ausgabe-loeschen', 'rueckblick', 'einstellungen-speichern', 'stripe-abgleichen']],
         ];
     }
 
@@ -229,7 +230,24 @@ class VerwaltungController extends Controller
             'deckel' => $m->entwicklungsDeckel(),
             'mithelfenUrl' => $m->mithelfenUrl(),
             'fuerAlle' => $m->fuerAlle(),
+            'balken' => $m->balkenAn(),
+            'stripeEnde' => Stripe::eingerichtet() ? substr(Stripe::schluessel(), -4) : '',
+            'stripeLetzter' => (string)$m->settings->get('stripeLetzterAbgleich', ''),
+            'stripeFehler' => (string)$m->settings->get('stripeFehler', ''),
         ]);
+    }
+
+    /** Von Hand: Stripe-Zahlungen der letzten 7 Tage abholen (sonst stuendlich automatisch). */
+    public function actionStripeAbgleichen()
+    {
+        try {
+            $e = Stripe::abgleichen(time() - Stripe::STUENDLICH_TAGE * 86400);
+            $text = sprintf('Stripe abgeglichen ✓ – neu gebucht: %d, schon vorhanden: %d, Ko-fi übersprungen: %d', count($e['neu']), $e['schon'], count($e['kofi']));
+        } catch (\Throwable $x) {
+            $text = 'Stripe-Abgleich fehlgeschlagen: ' . $x->getMessage();
+        }
+        Yii::$app->session->setFlash(self::FLASH, $text);
+        return $this->redirect(['index']);
     }
 
     public function actionEinstellungenSpeichern()
@@ -242,11 +260,24 @@ class VerwaltungController extends Controller
         $seiten = array_filter(array_map('trim', preg_split('/\s+/', (string)$r->post('webseiten'))), fn($u) => preg_match('#^https://[a-z0-9.-]+$#i', $u));
         $s->set('webseiten', implode("\n", $seiten));
         $s->set('fuerAlle', (string)$r->post('fuerAlle') === '1' ? '1' : '0');
+        $s->set('balken', (string)$r->post('balken') === '1' ? '1' : '0');
+        // Stripe-Schluessel: leer lassen = unveraendert; nur eingeschraenkte (rk_) oder geheime (sk_) Schluessel
+        $schluessel = trim((string)$r->post('stripeSchluessel'));
+        $stripeHinweis = '';
+        if ((string)$r->post('stripeEntfernen') === '1') {
+            $s->set('stripeSchluessel', '');
+        } elseif ($schluessel !== '') {
+            if (preg_match('/^(rk|sk)_(live|test)_[A-Za-z0-9]+$/', $schluessel)) {
+                $s->set('stripeSchluessel', $schluessel);
+            } else {
+                $stripeHinweis = ' – der Stripe-Schlüssel sieht nicht richtig aus (beginnt mit rk_live_…) und wurde nicht gespeichert';
+            }
+        }
         $url = trim((string)$r->post('mithelfenUrl'));
         $s->set('mithelfenUrl', preg_match('#^https://\S+$#i', $url) ? $url : '');
         $s->set('entwicklungsDeckel', (string)(Geld::lesen((string)$r->post('deckel')) ?? 0));
         $fehlend = array_diff($namen, $gueltig);
-        Yii::$app->session->setFlash(self::FLASH, 'Einstellungen gespeichert ✓' . ($fehlend ? ' – unbekannt und weggelassen: ' . implode(', ', $fehlend) : ''));
+        Yii::$app->session->setFlash(self::FLASH, 'Einstellungen gespeichert ✓' . ($fehlend ? ' – unbekannt und weggelassen: ' . implode(', ', $fehlend) : '') . $stripeHinweis);
         return $this->redirect(['index']);
     }
 

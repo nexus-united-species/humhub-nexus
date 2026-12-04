@@ -33,6 +33,9 @@ class Buchung
         if (!in_array($quelle, Eingang::QUELLEN, true) || $quelle === 'kofi') {
             throw new RuntimeException('Ko-fi-Zahlungen kommen automatisch – bitte eine andere Quelle wählen.');
         }
+        if ($quelle === 'stripe' && Stripe::eingerichtet()) {
+            throw new RuntimeException('Stripe-Zahlungen kommen automatisch (stündlicher Abgleich) – von Hand eingetragen zählten sie doppelt.');
+        }
         $datum = preg_match('/^\d{4}-\d{2}-\d{2}$/', $datum) ? $datum : date('Y-m-d');
         $kachel = $zweck ? Kachel::findOne($zweck) : null;
         if ($zweck && $kachel === null) {
@@ -66,11 +69,35 @@ class Buchung
         return $e;
     }
 
+    /**
+     * Aus dem Stripe-Abgleich (services/Stripe). Frei verfuegbar; dieselbe Stripe-Zahlung nur einmal (stripe_id).
+     */
+    public static function vonStripe(string $stripeId, string $datum, int $betrag, string $notiz): ?Eingang
+    {
+        if ($stripeId === '' || $betrag <= 0 || Eingang::find()->where(['stripe_id' => $stripeId])->exists()) {
+            return null;
+        }
+        return self::speichereEingang([
+            'datum' => $datum, 'betrag' => $betrag, 'waehrung' => 'EUR', 'quelle' => 'stripe',
+            'stripe_id' => $stripeId, 'notiz' => mb_substr($notiz, 0, 255),
+        ], null, null);
+    }
+
+    /** Hinweis an alle Finanzverantwortlichen (z. B. aus dem Stripe-Abgleich). */
+    public static function hinweisAnVerantwortliche(string $text): void
+    {
+        self::anVerantwortliche(null, $text . "
+" . self::link());
+    }
+
     public static function eingangLoeschen(User $ich, Eingang $e): void
     {
         self::pruefe($ich);
         if ($e->quelle === 'kofi') {
             throw new RuntimeException('Ko-fi-Eingänge kommen automatisch und werden nicht gelöscht.');
+        }
+        if ($e->stripe_id !== null && $e->stripe_id !== '') {
+            throw new RuntimeException('Stripe-Eingänge kommen automatisch; gelöscht käme die Zahlung beim nächsten Abgleich zurück.');
         }
         if ($e->zweck_kachel_id === null && (new Stand())->topf() - (int)$e->betrag < 0) {
             throw new RuntimeException('Dieses Geld ist schon verteilt – erst die Verteilung prüfen.');
@@ -80,6 +107,7 @@ class Buchung
             Zuweisung::deleteAll(['eingang_id' => $e->id]);
             $e->delete();
             $t->commit();
+            Balken::veraltet();
         } catch (Throwable $x) {
             $t->rollBack();
             throw $x;
@@ -99,6 +127,7 @@ class Buchung
                 ]))->save(false);
             }
             $t->commit();
+            Balken::veraltet();
             return $e;
         } catch (Throwable $x) {
             $t->rollBack();

@@ -73,6 +73,12 @@ class Module extends \humhub\components\Module
         return (string)$this->settings->get('fuerAlle', '0') === '1';
     }
 
+    /** Spendenbalken oben auf jeder Seite (Vorgabe: an; wirkt nur, wenn die Ampel fuer alle sichtbar ist). */
+    public function balkenAn(): bool
+    {
+        return (string)$this->settings->get('balken', '1') === '1';
+    }
+
     public function darfSehen(?User $mensch): bool
     {
         return $mensch !== null && ($this->fuerAlle() || $this->istVerantwortlich($mensch));

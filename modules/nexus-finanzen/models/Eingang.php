@@ -17,6 +17,7 @@ use humhub\components\ActiveRecord;
  * @property string|null $referenz
  * @property string|null $notiz
  * @property string|null $kofi_id
+ * @property string|null $stripe_id
  * @property int|null $erfasst_von
  * @property string $created_at
  */
