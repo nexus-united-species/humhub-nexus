@@ -19,7 +19,7 @@
 }
 .nx-fin-balken[hidden] { display: none; }
 /* Platz schaffen, damit der Balken keinen Inhalt verdeckt */
-body:has(#nx-fin-balken:not([hidden])) #main-content { margin-top: var(--nx-fb-hoehe, 34px); }
+body:has(#nx-fin-balken:not([hidden])) #main-content { margin-top: 34px; }
 
 .nx-fin-balken .nx-fb-link {
     flex: 1;
@@ -50,7 +50,6 @@ body:has(#nx-fin-balken:not([hidden])) #main-content { margin-top: var(--nx-fb-h
     font-weight: 600;
     white-space: nowrap;
 }
-.nx-fin-balken .nx-fb-kurz { display: none; }
 .nx-fin-balken .nx-fb-spur {
     flex: 0 0 160px;
     height: 8px;
@@ -82,15 +81,25 @@ body:has(#nx-fin-balken:not([hidden])) #main-content { margin-top: var(--nx-fb-h
 }
 .nx-fin-balken .nx-fb-zu:hover, .nx-fin-balken .nx-fb-zu:focus-visible { opacity: 1; }
 
-/* Handy: kurze Zeile, Balken schmaler, Zusatz und "Wofuer?" fallen weg (die ganze Zeile ist der Link) */
+/* Handy: zwei Zeilen, damit dieselben Angaben wie am Laptop Platz haben.
+   Zeile 1: wofuer (Marke), Zeile 2: Monat, Stand, was noch fehlt + Balken. Weg fallen nur Symbol, Vormonat und
+   "Mehr erfahren" (die ganze Leiste ist der Link). */
 @media (max-width: 767px) {
-    .nx-fin-balken .nx-fb-zusatz, .nx-fin-balken .nx-fb-mehr, .nx-fin-balken .nx-fb-lang { display: none; }
-    .nx-fin-balken .nx-fb-kurz { display: inline; }
-    .nx-fin-balken .nx-fb-titel.nx-fb-kurz { padding: 1px 6px; }
-    .nx-fin-balken .nx-fb-zahlen { white-space: nowrap; }
-    .nx-fin-balken .nx-fb-symbol { display: none; }
-    .nx-fin-balken .nx-fb-spur { flex: 1 1 40px; min-width: 30px; }
-    .nx-fin-balken .nx-fb-link { gap: 8px; padding-left: 10px; }
+    .nx-fin-balken { height: auto; min-height: 56px; }
+    body:has(#nx-fin-balken:not([hidden])) #main-content { margin-top: 56px; }
+    .nx-fin-balken .nx-fb-link {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 56px;
+        grid-template-areas: "titel titel" "text spur";
+        align-items: center;
+        row-gap: 3px;
+        column-gap: 8px;
+        padding: 5px 4px 5px 10px;
+    }
+    .nx-fin-balken .nx-fb-symbol, .nx-fin-balken .nx-fb-mehr, .nx-fin-balken .nx-fb-vor { display: none; }
+    .nx-fin-balken .nx-fb-titel { grid-area: titel; justify-self: start; max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-size: 12px; padding: 1px 8px; }
+    .nx-fin-balken .nx-fb-text { grid-area: text; }
+    .nx-fin-balken .nx-fb-spur { grid-area: spur; width: 56px; }
 }
 @media (min-width: 768px) and (max-width: 1100px) {
     .nx-fin-balken .nx-fb-spur { flex-basis: 100px; }
