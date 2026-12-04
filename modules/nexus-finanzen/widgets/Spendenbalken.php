@@ -25,15 +25,16 @@ class Spendenbalken extends Widget
             return '';
         }
         BalkenAsset::register($this->view);
-        $name = static fn(string $monat): string => self::gross(Yii::$app->formatter->asDate($monat . '-01', 'LLLL'));
-        $text = sprintf(Texte::t('balken_text'), $name($z['monat']), Geld::zeigen($z['eingegangen']), Geld::zeigen($z['ziel']));
+        $name = static fn(string $monat): string => self::monatsname($monat);
+        $euro = static fn(int $cent): string => Geld::zeigen((int)round($cent / 100) * 100); // im Balken ganze Euro
+        $text = sprintf(Texte::t('balken_text'), $name($z['monat']), $euro($z['eingegangen']), $euro($z['ziel']));
         $zusatz = [];
         if ($z['noch'] > 0) {
-            $zusatz[] = sprintf(Texte::t('balken_noch'), Geld::zeigen($z['noch']));
+            $zusatz[] = sprintf(Texte::t('balken_noch'), $euro($z['noch']));
         }
         // In der ersten Monatshaelfte den Vormonat dazu -- sonst saehe man Anfang des Monats nur einen leeren Balken
         if ((int)date('j') <= 15 && $z['vormonat_eingegangen'] > 0) {
-            $zusatz[] = sprintf(Texte::t('balken_vormonat'), $name($z['vormonat']), Geld::zeigen($z['vormonat_eingegangen']));
+            $zusatz[] = sprintf(Texte::t('balken_vormonat'), $name($z['vormonat']), $euro($z['vormonat_eingegangen']));
         }
         return Html::tag('div',
             Html::a(
@@ -52,8 +53,12 @@ class Spendenbalken extends Widget
         );
     }
 
-    private static function gross(string $text): string
+    /** Monatsname in der Sprache der Person ("Dezember", "december", "Δεκέμβριος"), gross geschrieben */
+    private static function monatsname(string $monat): string
     {
+        $f = new \IntlDateFormatter((string)Yii::$app->language, \IntlDateFormatter::NONE, \IntlDateFormatter::NONE,
+            'Europe/Berlin', null, 'LLLL');
+        $text = (string)$f->format(new \DateTime($monat . '-15 12:00:00', new \DateTimeZone('Europe/Berlin')));
         return mb_strtoupper(mb_substr($text, 0, 1)) . mb_substr($text, 1);
     }
 }
