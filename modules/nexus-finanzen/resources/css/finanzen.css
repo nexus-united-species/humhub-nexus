@@ -70,3 +70,48 @@
 .nx-fin .nx-fin-aendern summary { cursor: pointer; color: var(--nx-fin-leise); font-size: .85rem; }
 .nx-fin .nx-fin-tabelle { overflow-x: auto; }
 .nx-fin .nx-fin-tabelle td { vertical-align: top; }
+
+/* Aufruf "Jetzt mithelfen" oben auf der Ampel-Seite (04.12.2026) */
+.nx-fin .nx-fin-cta {
+    display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap;
+    margin: .4rem 0 1rem; padding: 1rem 1.2rem; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(201, 162, 39, .20), rgba(201, 162, 39, .07));
+    border: 1px solid rgba(201, 162, 39, .55);
+}
+.nx-fin .nx-fin-cta-text { flex: 1 1 320px; min-width: 0; }
+.nx-fin .nx-fin-cta h2 { font-size: 1.25rem; margin: 0 0 .35rem; }
+.nx-fin .nx-fin-cta p { margin: 0 0 .6rem; }
+.nx-fin .nx-fin-cta-spur { height: 10px; border-radius: 5px; background: rgba(127, 127, 127, .22); overflow: hidden; max-width: 460px; }
+.nx-fin .nx-fin-cta-fuellung { display: block; height: 100%; border-radius: 5px; background: #c9a227; }
+.nx-fin .nx-fin-w0 { width: 2%; }
+.nx-fin .nx-fin-w5 { width: 5%; }
+.nx-fin .nx-fin-w10 { width: 10%; }
+.nx-fin .nx-fin-w15 { width: 15%; }
+.nx-fin .nx-fin-w20 { width: 20%; }
+.nx-fin .nx-fin-w25 { width: 25%; }
+.nx-fin .nx-fin-w30 { width: 30%; }
+.nx-fin .nx-fin-w35 { width: 35%; }
+.nx-fin .nx-fin-w40 { width: 40%; }
+.nx-fin .nx-fin-w45 { width: 45%; }
+.nx-fin .nx-fin-w50 { width: 50%; }
+.nx-fin .nx-fin-w55 { width: 55%; }
+.nx-fin .nx-fin-w60 { width: 60%; }
+.nx-fin .nx-fin-w65 { width: 65%; }
+.nx-fin .nx-fin-w70 { width: 70%; }
+.nx-fin .nx-fin-w75 { width: 75%; }
+.nx-fin .nx-fin-w80 { width: 80%; }
+.nx-fin .nx-fin-w85 { width: 85%; }
+.nx-fin .nx-fin-w90 { width: 90%; }
+.nx-fin .nx-fin-w95 { width: 95%; }
+.nx-fin .nx-fin-w100 { width: 100%; }
+.nx-fin .nx-fin-cta-knopf {
+    flex: 0 0 auto; padding: .7rem 1.4rem; border-radius: 8px; font-size: 1.05rem; font-weight: 700;
+    background: #c9a227; color: #14213d; border: 0; box-shadow: 0 2px 6px rgba(0, 0, 0, .15);
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.nx-fin .nx-fin-cta-knopf:hover, .nx-fin .nx-fin-cta-knopf:focus-visible {
+    color: #14213d; background: #d8b13a; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(0, 0, 0, .2);
+}
+.nx-fin .nx-fin-cta-knopf:focus-visible { outline: 2px solid #14213d; outline-offset: 2px; }
+@media (max-width: 575px) { .nx-fin .nx-fin-cta-knopf { width: 100%; text-align: center; } }
+@media (prefers-reduced-motion: reduce) { .nx-fin .nx-fin-cta-knopf { transition: none; } }

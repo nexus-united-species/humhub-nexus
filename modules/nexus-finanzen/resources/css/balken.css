@@ -42,6 +42,15 @@ body:has(#nx-fin-balken:not([hidden])) #main-content { margin-top: var(--nx-fb-h
     text-overflow: ellipsis;
 }
 .nx-fin-balken .nx-fb-zusatz { opacity: .8; }
+.nx-fin-balken .nx-fb-titel {
+    flex: 0 0 auto;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: rgba(201, 162, 39, .22);
+    font-weight: 600;
+    white-space: nowrap;
+}
+.nx-fin-balken .nx-fb-kurz { display: none; }
 .nx-fin-balken .nx-fb-spur {
     flex: 0 0 160px;
     height: 8px;
@@ -75,12 +84,15 @@ body:has(#nx-fin-balken:not([hidden])) #main-content { margin-top: var(--nx-fb-h
 
 /* Handy: kurze Zeile, Balken schmaler, Zusatz und "Wofuer?" fallen weg (die ganze Zeile ist der Link) */
 @media (max-width: 767px) {
-    .nx-fin-balken .nx-fb-zusatz, .nx-fin-balken .nx-fb-mehr { display: none; }
+    .nx-fin-balken .nx-fb-zusatz, .nx-fin-balken .nx-fb-mehr, .nx-fin-balken .nx-fb-lang { display: none; }
+    .nx-fin-balken .nx-fb-kurz { display: inline; padding: 1px 6px; }
+    .nx-fin-balken .nx-fb-symbol { display: none; }
     .nx-fin-balken .nx-fb-spur { flex-basis: 70px; }
     .nx-fin-balken .nx-fb-link { gap: 8px; padding-left: 10px; }
 }
 @media (min-width: 768px) and (max-width: 1100px) {
     .nx-fin-balken .nx-fb-spur { flex-basis: 100px; }
+    .nx-fin-balken .nx-fb-zusatz { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
     .nx-fin-balken .nx-fb-fuellung { transition: none; }

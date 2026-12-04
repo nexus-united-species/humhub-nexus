@@ -30,6 +30,19 @@ $summen = $stand->summen($monat);
         </div>
         <?php if (!$fuerAlle) : ?><div class="nx-fin-hinweis"><?= Html::encode(Texte::t('nur_intern')) ?></div><?php endif; ?>
         <p><?= Html::encode(Texte::t('einleitung')) ?></p>
+        <?php if ($mithelfenUrl !== '') : /* Aufruf gleich oben (04.12.2026): aktueller Monat, unabhaengig vom gewaehlten */
+            $b = \nexus\modules\finanzen\services\Balken::zahlen();
+            $noch = Geld::zeigen((int)round($b['noch'] / 100) * 100); ?>
+            <div class="nx-fin-cta">
+                <div class="nx-fin-cta-text">
+                    <h2><?= Html::encode(Texte::t('cta_titel')) ?></h2>
+                    <p><?= Html::encode($b['noch'] > 0 ? sprintf(Texte::t('cta_text'), $noch) : Texte::t('cta_gedeckt')) ?></p>
+                    <div class="nx-fin-cta-spur" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?= (int)$b['prozent'] ?>"
+                         aria-label="<?= Html::encode(Texte::t('balken_aria')) ?>"><span class="nx-fin-cta-fuellung nx-fin-w<?= (int)(round($b['prozent'] / 5) * 5) ?>"></span></div>
+                </div>
+                <a class="btn nx-fin-cta-knopf" href="<?= Html::encode($mithelfenUrl) ?>" target="_blank" rel="noopener"><?= Html::encode(Texte::t('cta_knopf')) ?></a>
+            </div>
+        <?php endif; ?>
         <div class="nx-fin-hilfe">
             <strong><?= Html::encode(Texte::t('hilfe_titel')) ?></strong>
             <ul>
