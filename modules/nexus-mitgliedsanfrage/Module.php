@@ -33,6 +33,14 @@ class Module extends \humhub\components\Module
      */
     public $registrierenUrl = null;
 
+    /**
+     * @var string[]|null Anmelde-Klienten (Auth-Client-IDs, z. B. ['authentik']), bei denen eine noch offene
+     * Portal-Sitzung vor der Anmeldung beendet wird; null = alle. Ohne das haengt HumHub die neue Anmeldung
+     * an das gerade angemeldete Konto (gedacht zum "Verbinden" weiterer Konten) -- auf einem gemeinsam
+     * genutzten Geraet landet dann ein Mensch dauerhaft im Konto eines anderen. [] schaltet das aus.
+     */
+    public $sitzungBeendenFuer = null;
+
     public function getName()
     {
         return 'N.E.X.U.S. Mitgliedsanfrage';

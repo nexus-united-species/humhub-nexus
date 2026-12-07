@@ -135,6 +135,33 @@ class Events
     }
 
     /**
+     * Vor einer Anmeldung ueber den Identitaetsanbieter (/user/auth/external) eine noch offene Portal-Sitzung
+     * beenden. HumHub haengt sonst die Anmeldung an das gerade angemeldete Konto (AuthController::onAuthSuccess,
+     * "weiteres Konto verbinden"): Meldet sich auf einem gemeinsam genutzten Geraet ein zweiter Mensch an,
+     * landet er im Konto des ersten -- und seine Anmeldung bleibt dort haengen, auch auf anderen Geraeten.
+     * Abgemeldet wird ohne die Sitzung zu zerstoeren, damit der Ruecksprung vom Anbieter (state) gueltig bleibt.
+     */
+    public static function onFremdeSitzung($event): void
+    {
+        try {
+            if ($event->action->id !== 'external' || Yii::$app->user->isGuest) {
+                return;
+            }
+            $modul = Yii::$app->getModule('nexus-mitgliedsanfrage');
+            $klienten = $modul->sitzungBeendenFuer ?? null;
+            $klient = (string)Yii::$app->request->get('authclient', '');
+            if (is_array($klienten) && !in_array($klient, $klienten, true)) {
+                return;
+            }
+            Yii::info('Offene Sitzung von Konto ' . Yii::$app->user->id . ' vor Anmeldung ueber ' . $klient
+                . ' beendet', 'nexus-mitgliedsanfrage');
+            Yii::$app->user->logout(false);
+        } catch (Throwable $e) {
+            Yii::error('nexus-mitgliedsanfrage (fremde Sitzung): ' . $e->getMessage(), 'nexus-mitgliedsanfrage');
+        }
+    }
+
+    /**
      * Einladungslink eines Kreises fuer Gaeste auf unsere Einladungsseite umlenken (dort zuerst die
      * E-Mail-Adresse, siehe EinladungController). Angemeldete behandelt HumHub selbst.
      */
