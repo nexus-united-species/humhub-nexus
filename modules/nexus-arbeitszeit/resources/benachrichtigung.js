@@ -29,6 +29,36 @@
             }
             h.classList.add('nx-bn-fertig');
         });
+        zurErstenNeuen();
+    }
+
+    /*
+     * Oeffnet sich eine Benachrichtigung mit neuen Meldungen, steht die AELTESTE neue oben (der Server
+     * schreibt ihre Nummer an die Markierung). Das Nachrichten-Modul rollt nach dem Laden selbst ganz nach
+     * unten, teils verzoegert (Bilder) -- deshalb mehrmals kurz nacheinander, bis der Mensch selbst rollt.
+     */
+    function zurErstenNeuen() {
+        document.querySelectorAll('.nx-bn-unterhaltung[data-nx-bn-erste-neue]:not(.nx-bn-gesprungen)').forEach(function (m) {
+            m.classList.add('nx-bn-gesprungen');
+            var eintrag = document.querySelector('.mail-conversation-entry[data-entry-id="' + m.getAttribute('data-nx-bn-erste-neue') + '"]');
+            var behaelter = eintrag && eintrag.closest('.conversation-entry-container');
+            if (!behaelter) {
+                return;
+            }
+            eintrag.classList.add('nx-bn-erste-neue');
+            var selbstGerollt = false;
+            ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (art) {
+                behaelter.addEventListener(art, function () { selbstGerollt = true; }, { once: true, passive: true });
+            });
+            [150, 500, 1000, 1800, 3000].forEach(function (ms) {
+                setTimeout(function () {
+                    if (selbstGerollt || !document.body.contains(eintrag)) {
+                        return;
+                    }
+                    behaelter.scrollTop += eintrag.getBoundingClientRect().top - behaelter.getBoundingClientRect().top - 12;
+                }, ms);
+            });
+        });
     }
 
     new MutationObserver(function () {

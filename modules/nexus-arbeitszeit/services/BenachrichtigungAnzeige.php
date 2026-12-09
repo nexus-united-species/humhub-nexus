@@ -61,6 +61,45 @@ class BenachrichtigungAnzeige
      */
     private static ?\WeakMap $merker = null;
 
+    /** Je Anfrage: Unterhaltung => Lesezeitpunkt VOR dem Oeffnen (false = noch nie gelesen). */
+    private static ?\WeakMap $gelesenBis = null;
+
+    public static function merkeGelesenBis(int $nachrichtId): void
+    {
+        if ($nachrichtId <= 0 || !self::istBenachrichtigung($nachrichtId)) {
+            return;
+        }
+        self::$gelesenBis ??= new \WeakMap();
+        $anfrage = Yii::$app->request;
+        $liste = self::$gelesenBis[$anfrage] ?? [];
+        $liste[$nachrichtId] = Yii::$app->db->createCommand(
+            'SELECT last_viewed FROM user_message WHERE message_id = :m AND user_id = :u',
+            [':m' => $nachrichtId, ':u' => (int)Yii::$app->user->id]
+        )->queryScalar() ?: false;
+        self::$gelesenBis[$anfrage] = $liste;
+    }
+
+    /**
+     * Erste Nachricht, die seit dem letzten Lesen dazugekommen ist (null = nichts Neues). Damit oeffnet sich
+     * eine Benachrichtigung bei der aeltesten neuen Meldung statt ganz unten: Wer z. B. "Neue Mitglieder"
+     * oeffnet, liest von der ersten Neuanmeldung an nach unten (Wunsch der Admins, 09.12.2026).
+     */
+    private static function ersteNeue(int $nachrichtId): ?int
+    {
+        $liste = self::$gelesenBis[Yii::$app->request] ?? null;
+        if ($liste === null || !array_key_exists($nachrichtId, $liste)) {
+            return null;
+        }
+        $sql = 'SELECT MIN(id) FROM message_entry WHERE message_id = :m AND user_id <> :u';
+        $werte = [':m' => $nachrichtId, ':u' => (int)Yii::$app->user->id];
+        if ($liste[$nachrichtId] !== false) {
+            $sql .= ' AND created_at > :t';
+            $werte[':t'] = $liste[$nachrichtId];
+        }
+        $id = Yii::$app->db->createCommand($sql, $werte)->queryScalar();
+        return $id ? (int)$id : null;
+    }
+
     public static function istBenachrichtigung(int $nachrichtId): bool
     {
         self::$merker ??= new \WeakMap();
@@ -100,7 +139,7 @@ class BenachrichtigungAnzeige
             self::modalKnopf(self::t('nova'), Url::to(['/mail/mail/create', 'userGuid' => $nova->guid]))
             . ' ' . Html::tag('span', Html::encode(self::t('nova_wozu')), ['class' => 'nx-bn-klein']),
             ['class' => 'nx-bn-zeile']);
-        return Html::tag('span', '', ['class' => 'nx-bn-unterhaltung', 'hidden' => true])
+        return Html::tag('span', '', ['class' => 'nx-bn-unterhaltung', 'hidden' => true, 'data-nx-bn-erste-neue' => self::ersteNeue((int)$nachricht->id)])
             . Html::tag('div', Html::tag('p', Html::encode(self::t('hinweis'))) . $knopf, ['class' => 'nx-bn-hinweis']);
     }
 

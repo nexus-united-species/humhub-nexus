@@ -37,3 +37,8 @@
     white-space: normal;
     text-align: left;
 }
+
+/* Erste neue Meldung beim Oeffnen einer Benachrichtigung (siehe zurErstenNeuen in benachrichtigung.js) */
+.mail-conversation-entry.nx-bn-erste-neue .conversation-entry-content {
+    box-shadow: -3px 0 0 #c9a227;
+}

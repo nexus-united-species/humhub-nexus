@@ -66,6 +66,22 @@ class Events
         }
     }
 
+    /**
+     * Vor dem Oeffnen einer Unterhaltung (mail/show): merken, bis wann sie gelesen war. Das Nachrichten-Modul
+     * setzt den Lesezeitpunkt vor der Ausgabe auf "jetzt"; ohne diesen Merker wuesste die Anzeige nicht mehr,
+     * welche Nachrichten neu sind.
+     */
+    public static function onUnterhaltungOeffnen($event): void
+    {
+        try {
+            if ($event->action->id === 'show' && !Yii::$app->user->isGuest) {
+                BenachrichtigungAnzeige::merkeGelesenBis((int)Yii::$app->request->get('id'));
+            }
+        } catch (Throwable $e) {
+            Yii::error('nexus-arbeitszeit (gelesen bis): ' . $e->getMessage(), 'nexus-arbeitszeit');
+        }
+    }
+
     /** Hinweis statt Antwortfeld am Ende einer Benachrichtigungs-Unterhaltung */
     public static function onUnterhaltungGezeigt($event): void
     {
