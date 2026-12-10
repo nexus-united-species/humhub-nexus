@@ -25,6 +25,7 @@ return array (
   'Homepage (Non-members)' => 'Page d\'accueil (non co-créateurs)',
   'I want to become a member because...' => 'Je souhaite devenir co-créateur car…',
   'Join Policy' => 'Conditions de participation',
+  'Lower values move the widget further up in the sidebar. The "Space members" widget uses 30 by default.' => 'Des valeurs plus basses font remonter le widget dans la barre latérale. Le widget « Co-créateurs du cercle » utilise 30 par défaut.',
   'Member' => 'Co-créateur',
   'Member since' => 'Co-créateur depuis',
   'Members' => 'Co-créateurs',

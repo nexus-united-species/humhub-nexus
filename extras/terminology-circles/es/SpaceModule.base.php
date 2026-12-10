@@ -23,6 +23,7 @@ return array (
   'Hide Members' => 'Ocultar Cocreadores',
   'Homepage (Non-members)' => 'Página de inicio (no cocreadores)',
   'I want to become a member because...' => 'Quiero ser cocreador porque...',
+  'Lower values move the widget further up in the sidebar. The "Space members" widget uses 30 by default.' => 'Los valores más bajos suben el widget en la barra lateral. El widget «Cocreadores del círculo» usa 30 por defecto.',
   'Member' => 'Cocreador',
   'Member since' => 'Cocreador desde',
   'Members' => 'Cocreadores',
@@ -47,6 +48,7 @@ return array (
   'User \'{username}\' is already a member of this space!' => 'El usuario \'{username}\' ya es cocreador de este círculo!',
   'Visible for all (members and guests)' => 'Visible para todos (cocreadores y visitantes)',
   'Warning: If you change the visibility settings of a Space from public to private, all content within that Space, including posts, comments, attachments etc. will also be set to private. This means that non-members will no longer be able to see, access, or interact with any of the content within that Space.' => 'Atención: Si cambia la configuración de visibilidad del círculo de público a privado, todo el contenido del círculo, incluyendo las publicaciones, los archivos vinculados, etc., serán también considerados privados. Esto significa que los no miembros ya no podrán ver, acceder o interactuar con ningún contenido de este círculo.',
+  'Warning: If you change the visibility settings of a Space from public to private, all content within that Space, including posts, comments, attachments etc. will also be set to private. This means that non-members will no longer be able to see, access, or interact with any of the content within that Space. Also all followers will be removed from this Space.' => 'Atención: si cambias la visibilidad de un círculo de público a privado, todo su contenido (publicaciones, comentarios, adjuntos, etc.) también pasará a ser privado. Quienes no sean cocreadores ya no podrán verlo, abrirlo ni interactuar con él. Además, se quitarán todos los seguidores de este círculo.',
   'Would you like to end your membership in Space {spaceName}?' => '¿Quieres dar por terminada tu pertenencia al Círculo {spaceName}?',
   'Would you like to unfollow Space {spaceName}?' => '¿Quieres dejar de seguir el Círculo {spaceName}?',
   'Would you like to withdraw your request to join Space {spaceName}?' => '¿Quieres retirar tu solicitud de pertenencia al Círculo {spaceName}?',
@@ -55,5 +57,6 @@ return array (
   'You cannot create public visible spaces!' => '¡No puedes crear círculos públicos visibles!',
   'You need to login to view contents of this space!' => '¡Necesitas iniciar sesión para ver los contenidos de este círculo!',
   'Your request was successfully submitted to the space administrators.' => 'Tu solicitud ha sido enviada correctamente a los administradores del círculo.',
+  '{count} Members' => '{count} cocreadores',
   '{count} members' => '{count} cocreadores',
 );

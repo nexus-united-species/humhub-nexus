@@ -26,6 +26,7 @@ return array (
   'Homepage (Non-members)' => 'Startpagina (niet-medevormers)',
   'I want to become a member because...' => 'Ik wil medevormer worden omdat...',
   'Join Policy' => 'Gedragslijn om medevormer te worden',
+  'Lower values move the widget further up in the sidebar. The "Space members" widget uses 30 by default.' => 'Lagere waarden zetten de widget hoger in de zijbalk. De widget „Medevormers van de kring” gebruikt standaard 30.',
   'Member' => 'Medevormer',
   'Member since' => 'Medevormer sinds',
   'Members' => 'Medevormers',

@@ -17,6 +17,7 @@ return array (
   'Advanced Spaces Search' => 'Расширенный поиск в кругах',
   'Find Spaces by their description or by their tags' => 'Поиск кругов по их описанию или по тегам',
   'Hide Members' => 'Скрыть соавторов',
+  'Lower values move the widget further up in the sidebar. The "Space members" widget uses 30 by default.' => 'Чем меньше значение, тем выше виджет на боковой панели. Виджет «Соавторы круга» по умолчанию имеет значение 30.',
   'Member' => 'Соавтор',
   'Member since' => 'Соавтор с',
   'Members' => 'Соавторы',
@@ -41,6 +42,7 @@ return array (
   'User \'{username}\' is already a member of this space!' => 'Пользователь \'{username}\' уже является соавтором этого круга!',
   'Visible for all (members and guests)' => 'Видимо для всех (для соавторов и гостей)',
   'Warning: If you change the visibility settings of a Space from public to private, all content within that Space, including posts, comments, attachments etc. will also be set to private. This means that non-members will no longer be able to see, access, or interact with any of the content within that Space.' => 'Предупреждение: если вы измените настройки видимости круга с общедоступного на частное, весь контент в этом круге, включая публикации, комментарии, вложения и т. д., также станет частным. Это означает, что лица, не являющиеся участниками данного круга, больше не смогут видеть, получать доступ или взаимодействовать с каким-либо контентом в этом круге.',
+  'Warning: If you change the visibility settings of a Space from public to private, all content within that Space, including posts, comments, attachments etc. will also be set to private. This means that non-members will no longer be able to see, access, or interact with any of the content within that Space. Also all followers will be removed from this Space.' => 'Внимание: если изменить видимость круга с публичной на закрытую, всё его содержимое (публикации, комментарии, вложения и т. д.) тоже станет закрытым. Те, кто не является соавтором, больше не смогут его видеть, открывать и взаимодействовать с ним. Кроме того, из круга будут удалены все подписчики.',
   'Would you like to end your membership in Space {spaceName}?' => 'Хотели бы вы прекратить своё участие в круге {spaceName}?',
   'Would you like to unfollow Space {spaceName}?' => 'Хотели бы вы отписаться от круга {spaceName}?',
   'Would you like to withdraw your request to join Space {spaceName}?' => 'Хотели бы вы отозвать свою заявку на присоединение к кругу {spaceName}?',
@@ -49,5 +51,6 @@ return array (
   'You cannot create public visible spaces!' => 'Вы не можете создавать публичные (открытые) круги!',
   'You need to login to view contents of this space!' => 'Вы должны войти/зарегистрироваться, чтобы просматривать содержимое этого круга!',
   'Your request was successfully submitted to the space administrators.' => 'Ваша заявка на присоединение была успешно отправлена администратору круга.',
+  '{count} Members' => 'Соавторов: {count}',
   '{count} members' => 'Соавторов: {count}',
 );

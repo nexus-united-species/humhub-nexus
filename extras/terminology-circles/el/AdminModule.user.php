@@ -7,6 +7,7 @@ return array (
   'Member since' => 'Συνδημιουργός από',
   'Members' => 'Συνδημιουργοί',
   'Members can invite external users by email' => 'Οι συνδημιουργοί μπορούν να προσκαλέσουν εξωτερικούς χρήστες μέσω ηλεκτρονικού ταχυδρομείου',
+  'Members can invite external users by link' => 'Οι συνδημιουργοί μπορούν να προσκαλέσουν εξωτερικούς χρήστες με σύνδεσμο',
   'The Space memberships of all group members will be updated. This may take up to several minutes.' => 'Οι συμμετοχές σε κύκλους όλων των μελών της ομάδας θα ενημερωθούν. Αυτό μπορεί να διαρκέσει μερικά λεπτά.',
   'The user is the owner of these spaces:' => 'Ο χρήστης είναι ο ιδιοκτήτης αυτών των κύκλων:',
   'This user owns no spaces.' => 'Αυτός ο χρήστης δεν διαθέτει κύκλους.',

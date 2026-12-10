@@ -7,6 +7,8 @@ return array (
   'Allow individual topics in Spaces' => 'Να επιτρέπονται ξεχωριστά θέματα στους κύκλους',
   'By using user roles, you can create different permission groups within a Space. These can also be individualized by authorized users for each and every Space and are only relevant for that specific Space.' => 'Χρησιμοποιώντας ρόλους χρηστών, μπορείς να δημιουργήσεεις διαφορετικές ομάδες αδειών σε ένα κύκλο. Αυτά μπορούν επίσης να εξατομικευτούν από εξουσιοδοτημένους χρήστες για κάθε κύκλο και σχετίζονται μόνο με τον συγκεκριμένο κύκλο.',
   'Convert Space Topics' => 'Μετατροπή θεμάτων κύκλων',
+  'Default "Hide Members"' => 'Προεπιλογή «Απόκρυψη συνδημιουργών»',
+  'Default Homepage (Non-members)' => 'Προεπιλεγμένη αρχική σελίδα (όχι συνδημιουργοί)',
   'Default Space Permissions' => 'Προεπιλεγμένα δικαιώματα κύκλου',
   'Default Space(s)' => 'Προεπιλεγμένος κύκλος(οι)',
   'Default space' => 'Προεπιλεγμένος κύκλος',
