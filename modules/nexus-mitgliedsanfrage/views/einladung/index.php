@@ -36,5 +36,5 @@ $this->pageTitle = Texte::t('titel');
             <p style="margin-top:1rem;text-align:center"><a href="<?= Html::encode($anmelden) ?>"><?= Html::encode(Texte::t('schon_konto')) ?></a></p>
         </div>
     </div>
-    <?= LanguageChooser::widget(['vertical' => true, 'hideLabel' => true]) ?>
+    <?= LanguageChooser::widget(['vertical' => true]) ?>
 </div>
