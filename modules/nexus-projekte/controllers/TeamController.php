@@ -121,7 +121,8 @@ class TeamController extends ContentContainerController
         $team = $this->team($t);
         $this->pruefe(Teams::darfMitmachen($team, $this->ich()));
         $r = Yii::$app->request;
-        Teams::mitmachen($team, $this->ich(), (array)$r->post('aufgaben', []), (string)$r->post('zeit'), (string)$r->post('nachricht'));
+        Teams::mitmachen($team, $this->ich(), (array)$r->post('aufgaben', []), (string)$r->post('zeit'), (string)$r->post('nachricht'),
+            (string)$r->post('koordination') === '1');
         return $this->zurTeamseite($team, Texte::t('team_angefragt_ok'));
     }
 

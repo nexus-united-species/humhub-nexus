@@ -41,6 +41,8 @@ class WillkommensService
             'ich' => 'Wir freuen uns, dass du da bist, und helfen dir gern beim Ankommen.',
             'ich_nachgeholt' => 'Vielleicht bist du noch nicht richtig dazu gekommen, dich umzusehen – deshalb ein paar Tipps zum Ankommen.',
             'vorbei' => 'Schau gern mal vorbei: %s',
+            'aufgabe' => 'Und falls du gleich mit anpacken magst – genau hier brauchen wir gerade Hilfe: %s',
+            'mitgestalten' => 'Wo wir gerade Hilfe brauchen, siehst du unter „Mitgestalten“ – such dir aus, was zu dir passt: %s',
             'ohne_kreis' => 'In der Kreis-Übersicht findest du alle Arbeitskreise und Gemeinschaften – schau gern, was dich anspricht: %s',
             'schritte' => [1 => 'Ein einfacher erster Schritt:', 2 => 'Zwei einfache erste Schritte:', 3 => 'Drei einfache erste Schritte:'],
             'vorstellen' => 'Bitte stell dich kurz vor im Kreis „Vorstellungen“ – zwei, drei Sätze genügen: %s',
@@ -56,6 +58,8 @@ class WillkommensService
             'ich' => 'We are glad you are here and happy to help you settle in.',
             'ich_nachgeholt' => "Maybe you haven't really had the chance to look around yet – so here are a few tips to get started.",
             'vorbei' => 'Feel free to drop by: %s',
+            'aufgabe' => 'And if you’d like to lend a hand right away – this is exactly where we need help at the moment: %s',
+            'mitgestalten' => 'You can see where we need help right now under “Co-create” – pick whatever suits you: %s',
             'ohne_kreis' => 'In the circle overview you will find all working circles and communities – have a look at what speaks to you: %s',
             'schritte' => [1 => 'One simple first step:', 2 => 'Two simple first steps:', 3 => 'Three simple first steps:'],
             'vorstellen' => 'Please introduce yourself briefly in the circle “Introductions” – two or three sentences are enough: %s',
@@ -71,6 +75,8 @@ class WillkommensService
             'ich' => 'Nos alegra que estés aquí y te ayudamos con gusto a dar tus primeros pasos.',
             'ich_nachgeholt' => 'Quizás aún no has tenido ocasión de mirar con calma – por eso, unos consejos para empezar.',
             'vorbei' => 'Pásate cuando quieras: %s',
+            'aufgabe' => 'Y si te apetece echar una mano enseguida, justo aquí necesitamos ayuda ahora: %s',
+            'mitgestalten' => 'En «Cocrear» ves dónde necesitamos ayuda ahora mismo; elige lo que te encaje: %s',
             'ohne_kreis' => 'En la vista general de círculos encontrarás todos los círculos de trabajo y comunidades – mira cuál te interesa: %s',
             'schritte' => [1 => 'Un primer paso sencillo:', 2 => 'Dos primeros pasos sencillos:', 3 => 'Tres primeros pasos sencillos:'],
             'vorstellen' => 'Preséntate brevemente en el círculo «Presentaciones» – dos o tres frases bastan: %s',
@@ -86,6 +92,8 @@ class WillkommensService
             'ich' => 'Мы рады, что вы с нами, и охотно поможем вам освоиться.',
             'ich_nachgeholt' => 'Возможно, у вас ещё не дошли руки осмотреться, — поэтому несколько советов для начала.',
             'vorbei' => 'Заходите: %s',
+            'aufgabe' => 'А если хотите сразу подключиться – именно здесь нам сейчас нужна помощь: %s',
+            'mitgestalten' => 'Где нам сейчас нужна помощь, видно в разделе «Участвовать» – выберите то, что вам подходит: %s',
             'ohne_kreis' => 'В обзоре кругов вы найдёте все рабочие круги и сообщества — посмотрите, что вам по душе: %s',
             'schritte' => [1 => 'Один простой первый шаг:', 2 => 'Два простых первых шага:', 3 => 'Три простых первых шага:'],
             'vorstellen' => 'Пожалуйста, коротко представьтесь в круге «Представления» — достаточно двух-трёх предложений: %s',
@@ -101,6 +109,8 @@ class WillkommensService
             'ich' => 'Nous sommes heureux que tu sois là et nous t’aidons volontiers à bien démarrer.',
             'ich_nachgeholt' => 'Tu n’as peut-être pas encore vraiment eu l’occasion de regarder autour de toi – voici donc quelques conseils pour bien démarrer.',
             'vorbei' => 'Passe quand tu veux : %s',
+            'aufgabe' => 'Et si tu as envie de mettre la main à la pâte tout de suite – c’est exactement ici qu’on a besoin d’aide en ce moment : %s',
+            'mitgestalten' => 'Tu vois où nous avons besoin d’aide en ce moment sous « Co-créer » – choisis ce qui te correspond : %s',
             'ohne_kreis' => 'Dans l’aperçu des cercles, tu trouveras tous les cercles de travail et toutes les communautés – regarde ce qui te parle : %s',
             'schritte' => [1 => 'Une première étape simple :', 2 => 'Deux premières étapes simples :', 3 => 'Trois premières étapes simples :'],
             'vorstellen' => 'Présente-toi brièvement dans le cercle « Présentations » – deux ou trois phrases suffisent : %s',
@@ -116,6 +126,8 @@ class WillkommensService
             'ich' => 'We zijn blij dat je er bent en helpen je graag op weg.',
             'ich_nachgeholt' => 'Misschien ben je er nog niet echt aan toegekomen om rond te kijken – daarom een paar tips om je op weg te helpen.',
             'vorbei' => 'Kom gerust eens langs: %s',
+            'aufgabe' => 'En als je meteen mee wilt helpen – precies hier hebben we nu hulp nodig: %s',
+            'mitgestalten' => 'Waar we nu hulp nodig hebben, zie je onder ‘Meedoen’ – kies wat bij je past: %s',
             'ohne_kreis' => 'In het overzicht van de kringen vind je alle werkkringen en gemeenschappen – kijk gerust wat je aanspreekt: %s',
             'schritte' => [1 => 'Een eenvoudige eerste stap:', 2 => 'Twee eenvoudige eerste stappen:', 3 => 'Drie eenvoudige eerste stappen:'],
             'vorstellen' => 'Stel je even kort voor in de kring ‘Voorstellen’ – twee, drie zinnen zijn genoeg: %s',
@@ -131,6 +143,8 @@ class WillkommensService
             'ich' => 'Χαιρόμαστε που είσαι εδώ και θα σε βοηθήσουμε με χαρά να βρεις τον δρόμο σου.',
             'ich_nachgeholt' => 'Ίσως δεν πρόλαβες ακόμα να ρίξεις μια ματιά – γι’ αυτό μερικές συμβουλές για να ξεκινήσεις.',
             'vorbei' => 'Πέρνα όποτε θέλεις: %s',
+            'aufgabe' => 'Κι αν θέλεις να βάλεις αμέσως ένα χέρι – ακριβώς εδώ χρειαζόμαστε τώρα βοήθεια: %s',
+            'mitgestalten' => 'Πού χρειαζόμαστε τώρα βοήθεια βλέπεις στη «Συνδημιουργία» – διάλεξε ό,τι σου ταιριάζει: %s',
             'ohne_kreis' => 'Στην επισκόπηση των κύκλων θα βρεις όλους τους κύκλους εργασίας και τις κοινότητες – δες τι σου ταιριάζει: %s',
             'schritte' => [1 => 'Ένα απλό πρώτο βήμα:', 2 => 'Δύο απλά πρώτα βήματα:', 3 => 'Τρία απλά πρώτα βήματα:'],
             'vorstellen' => 'Συστήσου σύντομα στον κύκλο «Παρουσιάσεις» – δύο, τρεις προτάσεις αρκούν: %s',
@@ -181,7 +195,7 @@ class WillkommensService
     {
         $sprache = $this->sprache($mensch);
         $t = self::TEXTE[$sprache];
-        [$persoenlich, $kreisId] = $this->persoenlicherAbsatz($mensch, $sprache);
+        [$persoenlich, $kreisId, $mithelfen] = $this->persoenlicherAbsatz($mensch, $sprache);
 
         $schritte = [];
         $vorstellungen = (int)Module::instanz()->vorstellungenKreis;
@@ -205,6 +219,7 @@ class WillkommensService
             sprintf($t[$nachgeholt ? 'hallo_nachgeholt' : 'hallo_neu'], $vorname),
             $t[$nachgeholt ? 'ich_nachgeholt' : 'ich'],
             $persoenlich,
+            $mithelfen,
             $liste === [] ? null : ($t['schritte'][count($liste)] ?? $t['schritte'][3]) . "\n\n" . implode("\n", $liste),
             $t['fragen'],
             $t['schluss'],
@@ -238,14 +253,25 @@ class WillkommensService
         }
     }
 
-    /** @return array{0: string, 1: ?int} */
+    /**
+     * Kreis-Vorschlag und (seit 10.12.2026) eine offene Team-Aufgabe, die zu den Angaben passt. Passt keine,
+     * kommt nur der Hinweis auf die Seite "Mitgestalten" -- und auch der nur, wenn es offene Aufgaben gibt.
+     * @return array{0: string, 1: ?int, 2: ?string}
+     */
     private function persoenlicherAbsatz(User $mensch, string $sprache): array
     {
         $t = self::TEXTE[$sprache];
-        $ohne = [sprintf($t['ohne_kreis'], self::voll('/spaces')), null];
+        $aufgaben = $this->offeneAufgaben();
+        $allgemein = $aufgaben === [] ? null : sprintf($t['mitgestalten'], self::voll('/nexus-projekte/mitgestalten/index'));
+        $ohne = [sprintf($t['ohne_kreis'], self::voll('/spaces')), null, $allgemein];
         $antworten = $this->antworten($mensch);
         if ($antworten === null) {
             return $ohne;
+        }
+        $aufgabenListe = [];
+        foreach ($aufgaben as $id => $a) {
+            $aufgabenListe[] = "- a{$id}: {$a['titel']}" . ($a['beschreibung'] ? " – {$a['beschreibung']}" : '')
+                . ($a['faehigkeit'] ? " (gesucht: {$a['faehigkeit']})" : '');
         }
         $kreise = $this->vorschlagbareKreise();
         $liste = [];
@@ -263,7 +289,11 @@ class WillkommensService
             . "dem, was in seiner Beschreibung steht – erfinde keine Projekte, Sammlungen oder Aktivitäten. Nenne den Kreis mit "
             . "seinem Namen. Ortsgruppen (Gemeinschaften an einem Ort) nur, wenn der Mensch diesen Ort erwähnt. "
             . "Passt kein Kreis wirklich, gib kreis_id null zurück.\n\n"
-            . 'Antworte NUR mit JSON: {"kreis_id": <Zahl oder null>, "satz": "<die 1–2 Sätze>"}';
+            . ($aufgabenListe === [] ? '' : "Offene Aufgaben, bei denen wir gerade Hilfe brauchen:\n" . implode("\n", $aufgabenListe) . "\n\n"
+                . "Wähle zusätzlich HÖCHSTENS EINE Aufgabe, die wirklich zu den Fähigkeiten oder dem passt, was der Mensch einbringen möchte, "
+                . "und schreibe dazu EINEN kurzen, einladenden Satz auf {$sprachname}, per Du, ohne Druck. Nenne die Aufgabe mit ihrem Titel. "
+                . "Passt keine wirklich, gib aufgabe_id null zurück – lieber keine als eine erzwungene.\n\n")
+            . 'Antworte NUR mit JSON: {"kreis_id": <Zahl oder null>, "satz": "<die 1–2 Sätze>", "aufgabe_id": "<z. B. a12 oder null>", "aufgabe_satz": "<ein Satz oder leer>"}';
         try {
             $roh = (new AiService())->frage($prompt, null, 0.4);
             $daten = json_decode(preg_replace('/^```[a-z]*\s*|\s*```$/i', '', trim($roh)), true);
@@ -273,10 +303,46 @@ class WillkommensService
         }
         $kreisId = is_array($daten) && is_numeric($daten['kreis_id'] ?? null) ? (int)$daten['kreis_id'] : null;
         $satz = is_array($daten) ? trim((string)($daten['satz'] ?? '')) : '';
-        if ($kreisId === null || !isset($kreise[$kreisId]) || $satz === '' || mb_strlen($satz) > 600) {
-            return $ohne;
+        // Aufgabe: nur eine aus der Liste, mit Link vom Code (nie von der KI)
+        $mithelfen = $allgemein;
+        $aufgabeId = is_array($daten) ? (int)preg_replace('/\D/', '', (string)($daten['aufgabe_id'] ?? '')) : 0;
+        $aufgabeSatz = is_array($daten) ? trim((string)($daten['aufgabe_satz'] ?? '')) : '';
+        if ($aufgabeId > 0 && isset($aufgaben[$aufgabeId]) && $aufgabeSatz !== '' && mb_strlen($aufgabeSatz) <= 400) {
+            $mithelfen = $aufgabeSatz . ' ' . sprintf($t['aufgabe'], $aufgaben[$aufgabeId]['link']);
         }
-        return [$satz . ' ' . sprintf($t['vorbei'], $this->kreisLink($kreisId)), $kreisId];
+        if ($kreisId === null || !isset($kreise[$kreisId]) || $satz === '' || mb_strlen($satz) > 600) {
+            return [$ohne[0], null, $mithelfen];
+        }
+        return [$satz . ' ' . sprintf($t['vorbei'], $this->kreisLink($kreisId)), $kreisId, $mithelfen];
+    }
+
+    /**
+     * Offene Aufgaben der Teams (Modul nexus-projekte) direkt aus der Datenbank -- ohne dessen Klassen, damit die
+     * Begruessung auch laeuft, wenn das Modul aus ist. Nur Kreise, die Angemeldete sehen duerfen.
+     * @return array<int, array{titel: string, beschreibung: ?string, faehigkeit: ?string, link: string}>
+     */
+    private function offeneAufgaben(): array
+    {
+        try {
+            $zeilen = Yii::$app->db->createCommand(
+                "SELECT a.id, a.titel, a.beschreibung, a.faehigkeit, t.id AS team_id, t.space_id FROM nexus_team_aufgabe a
+                 JOIN nexus_team t ON t.id = a.team_id JOIN space s ON s.id = t.space_id
+                 WHERE a.zustaendig_id IS NULL AND a.erledigt = 0 AND t.status IN ('suchend', 'aktiv')
+                   AND s.status = :aktiv AND s.visibility > 0
+                 ORDER BY t.id, a.sortierung LIMIT 40", [':aktiv' => Space::STATUS_ENABLED])->queryAll();
+        } catch (Throwable $e) {
+            return [];   // Modul nicht installiert
+        }
+        $liste = [];
+        foreach ($zeilen as $z) {
+            $kreis = Space::findOne(['id' => $z['space_id']]);
+            if ($kreis === null) {
+                continue;
+            }
+            $liste[(int)$z['id']] = ['titel' => $z['titel'], 'beschreibung' => $z['beschreibung'], 'faehigkeit' => $z['faehigkeit'],
+                'link' => self::voll($kreis->createUrl('/nexus-projekte/team/ansicht', ['t' => $z['team_id'], 'aufgabe' => $z['id']])) . '#mitmachen'];
+        }
+        return $liste;
     }
 
     /** @return array<int, Space> */

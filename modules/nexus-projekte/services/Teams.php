@@ -92,7 +92,7 @@ class Teams
 
     /**
      * Team speichern; ein neues bekommt seine eigene Projekt-Tafel ("Team: <Titel>", Leitung = wer ausschreibt).
-     * @param array<int, array{id?: int, titel: string, art: string, aufwand: string}> $aufgaben
+     * @param array<int, array{id?: int, titel: string, art: string, aufwand: string, beschreibung?: string, faehigkeit?: string, archetypen?: string[]}> $aufgaben
      */
     public static function speichern(Team $team, array $aufgaben, User $ich): void
     {
@@ -133,6 +133,11 @@ class Teams
             $a->titel = $titel;
             $a->art = in_array($z['art'] ?? '', TeamAufgabe::ARTEN, true) ? $z['art'] : 'regelmaessig';
             $a->aufwand = mb_substr(trim((string)($z['aufwand'] ?? '')), 0, 100) ?: null;
+            $a->beschreibung = mb_substr(trim((string)($z['beschreibung'] ?? '')), 0, 500) ?: null;
+            $a->faehigkeit = mb_substr(trim((string)($z['faehigkeit'] ?? '')), 0, 190) ?: null;
+            // hoechstens zwei Archetypen, nur bekannte
+            $typen = array_slice(array_values(array_unique(array_intersect((array)($z['archetypen'] ?? []), array_keys(Archetypen::ALLE)))), 0, 2);
+            $a->archetypen = $typen === [] ? null : implode(',', $typen);
             $a->sortierung = $i++;
             $a->save(false);
             $behalten[] = (int)$a->id;
@@ -146,7 +151,7 @@ class Teams
 
     // ── Mitmachen und Aufnahme ──────────────────────────────────────────────
 
-    public static function mitmachen(Team $team, User $ich, array $aufgabenIds, string $zeit, string $nachricht): TeamMitglied
+    public static function mitmachen(Team $team, User $ich, array $aufgabenIds, string $zeit, string $nachricht, bool $koordination = false): TeamMitglied
     {
         $m = $team->mitgliedschaft((int)$ich->id) ?? new TeamMitglied(['team_id' => $team->id, 'user_id' => $ich->id]);
         $gueltig = array_map('intval', TeamAufgabe::find()->select('id')->where(['team_id' => $team->id, 'id' => array_map('intval', $aufgabenIds)])->column());
@@ -156,11 +161,15 @@ class Teams
         $m->nachricht = mb_substr(trim($nachricht), 0, 3000) ?: null;
         $m->created_at = date('Y-m-d H:i:s');
         $m->entschieden_von = $m->entschieden_am = $m->weg_bis = null;
+        // Nur anbieten, solange das Team keine Koordination hat
+        $m->koordination_angebot = ($koordination && $team->koordination_id === null) ? 1 : 0;
+        $m->erinnert_am = $m->eskaliert_am = null;
         $m->save(false);
 
         $namen = $gueltig === [] ? '–' : implode(', ', TeamAufgabe::find()->select('titel')->where(['id' => $gueltig])->column());
-        $text = sprintf("%s **%s** möchte im Team **%s** mithelfen.\n\nAufgaben: %s\nZeit: %s%s\n\nBitte sprecht kurz miteinander und nehmt %s dann auf der Teamseite auf (oder sagt freundlich ab):\n%s",
+        $text = sprintf("%s **%s** möchte im Team **%s** mithelfen.\n\nAufgaben: %s\nZeit: %s%s%s\n\nBitte sprecht kurz miteinander und nehmt %s dann auf der Teamseite auf (oder sagt freundlich ab):\n%s",
             self::SYMBOL, $ich->displayName, $team->titel, $namen, $m->zeit ?? '–',
+            $m->koordination_angebot ? "\n🧭 Würde auch die Koordination des Teams übernehmen." : '',
             $m->nachricht ? "\n\n> " . str_replace("\n", "\n> ", $m->nachricht) : '', $ich->displayName, $team->url('ansicht', [], true));
         foreach (self::leitung($team) as $l) {
             if ((int)$l->id !== (int)$ich->id) {
@@ -184,6 +193,10 @@ class Teams
             }
             $projekt = $team->projekt_id ? Projekt::findOne($team->projekt_id) : null;
             $projekt?->setzeMitmacher((int)$m->user_id, true);
+            // Angebot zur Koordination: gilt mit der Aufnahme, solange niemand anderes koordiniert
+            if ($m->koordination_angebot && $team->koordination_id === null) {
+                $team->updateAttributes(['koordination_id' => $m->user_id]);
+            }
             $text = sprintf("%s Willkommen im Team **%s**! 🎉\n\nAuf der Teamseite siehst du eure Aufgaben, wer wen vertritt und eure Arbeitsweise. Dort ist auch euer gemeinsames Postfach:\n%s",
                 self::SYMBOL, $team->titel, $team->url('ansicht', [], true));
         } else {
@@ -398,6 +411,12 @@ class Teams
         $p->updated_at = $jetzt;
         $p->save(false);
         return $p;
+    }
+
+    /** Fuer andere Dienste (Mitgestalten): Nachricht im Namen des Teams */
+    public static function nachricht(User $an, Team $team, string $text, ?User $person = null): void
+    {
+        self::senden($an, $team, $text, $person);
     }
 
     /** Knoepfe unter der Nachricht wie bei den Projekten (siehe Nachrichten::senden): Teamseite bzw. Postfach, Mensch dahinter */

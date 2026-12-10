@@ -10,7 +10,9 @@ use nexus\modules\projekte\models\Stimme;
 use nexus\modules\projekte\services\MeineAufgaben;
 use nexus\modules\projekte\services\Nachrichten;
 use nexus\modules\projekte\services\Texte;
+use nexus\modules\projekte\services\Mitgestalten;
 use nexus\modules\projekte\widgets\MeineAufgabenKasten;
+use nexus\modules\projekte\widgets\MitgestaltenKasten;
 use Throwable;
 use Yii;
 
@@ -19,6 +21,7 @@ class Events
     private const MENUE_KREIS = 110;   // direkt unter "Stream" (100)
     private const MENUE_OBEN = 250;
     private const STARTSEITE = 150;
+    private const STARTSEITE_MITGESTALTEN = 140;   // ueber "Meine Aufgaben"
     private const KREIS_SEITENLEISTE = 5;   // ganz oben rechts im Kreis
 
     public static function onKreisMenue($event): void
@@ -40,7 +43,7 @@ class Events
         }
     }
 
-    /** "Meine Aufgaben" in der oberen Leiste -- mit Zahl, wenn etwas offen ist */
+    /** "Mitgestalten" in der oberen Leiste -- mit Zahl der eigenen offenen Aufgaben (seit 10.12.2026, vorher "Teams & Aufgaben") */
     public static function onObenMenue($event): void
     {
         try {
@@ -50,11 +53,11 @@ class Events
             }
             $anzahl = MeineAufgaben::anzahl($ich);
             $event->sender->addEntry(new MenuLink([
-                'label' => Texte::t('teams_und_aufgaben') . ($anzahl > 0 ? " ($anzahl)" : ''),
-                'url' => ['/nexus-projekte/meine/index'],
-                'icon' => 'check-square-o',
+                'label' => Texte::t('mg_menue') . ($anzahl > 0 ? " ($anzahl)" : ''),
+                'url' => ['/nexus-projekte/mitgestalten/index'],
+                'icon' => 'hand-paper-o',
                 'sortOrder' => self::MENUE_OBEN,
-                'isActive' => self::aktiv('meine'),
+                'isActive' => self::aktiv('meine') || self::aktiv('mitgestalten'),
             ]));
         } catch (Throwable $e) {
             Yii::error('nexus-projekte: obere Leiste: ' . $e->getMessage(), 'nexus-projekte');
@@ -64,6 +67,7 @@ class Events
     public static function onStartseite($event): void
     {
         if (!Yii::$app->user->isGuest) {
+            $event->sender->addWidget(MitgestaltenKasten::class, [], ['sortOrder' => self::STARTSEITE_MITGESTALTEN]);
             $event->sender->addWidget(MeineAufgabenKasten::class, [], ['sortOrder' => self::STARTSEITE]);
         }
     }
@@ -117,6 +121,12 @@ class Events
             }
         } catch (Throwable $e) {
             Yii::error('nexus-projekte: Erinnerungen: ' . $e->getMessage(), 'nexus-projekte');
+        }
+        // Team-Anfragen ohne Antwort: nach 3 Tagen erinnern, nach 7 Tagen an das Community-Team
+        try {
+            Mitgestalten::anfragenErinnern();
+        } catch (Throwable $e) {
+            Yii::error('nexus-projekte: Team-Anfragen erinnern: ' . $e->getMessage(), 'nexus-projekte');
         }
     }
 

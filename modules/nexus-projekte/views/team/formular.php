@@ -11,6 +11,7 @@
 use humhub\helpers\Html;
 use nexus\modules\projekte\models\Team;
 use nexus\modules\projekte\models\TeamAufgabe;
+use nexus\modules\projekte\services\Archetypen;
 use nexus\modules\projekte\services\Teams;
 use nexus\modules\projekte\services\Texte;
 
@@ -20,7 +21,8 @@ $this->title = Texte::t($neu ? 'team_neu' : 'team_bearbeiten');
 
 $zeilen = [];
 foreach ($neu ? [] : $team->aufgaben as $a) {
-    $zeilen[] = ['id' => $a->id, 'titel' => $a->titel, 'art' => $a->art, 'aufwand' => (string)$a->aufwand];
+    $zeilen[] = ['id' => $a->id, 'titel' => $a->titel, 'art' => $a->art, 'aufwand' => (string)$a->aufwand,
+        'beschreibung' => (string)$a->beschreibung, 'faehigkeit' => (string)$a->faehigkeit, 'archetypen' => $a->archetypenListe()];
 }
 // Nach einem Fehler die eingegebenen Zeilen behalten
 $gepostet = Yii::$app->request->isPost ? (array)Yii::$app->request->post('aufgaben', []) : null;
@@ -29,7 +31,7 @@ if ($gepostet !== null) {
 }
 $leer = max(3, 5 - count($zeilen));
 for ($i = 0; $i < $leer && count($zeilen) < TeamAufgabe::MAX; $i++) {
-    $zeilen[] = ['id' => 0, 'titel' => '', 'art' => 'regelmaessig', 'aufwand' => ''];
+    $zeilen[] = ['id' => 0, 'titel' => '', 'art' => 'regelmaessig', 'aufwand' => '', 'beschreibung' => '', 'faehigkeit' => '', 'archetypen' => []];
 }
 ?>
 <div class="panel panel-default nx-pj">
@@ -58,7 +60,10 @@ for ($i = 0; $i < $leer && count($zeilen) < TeamAufgabe::MAX; $i++) {
 
             <h2 class="nx-pj-abschnitt"><?= Html::encode(Texte::t('team_aufgaben')) ?></h2>
             <p class="nx-pj-leise"><?= Html::encode(Texte::t('team_aufgaben_hilfe')) ?></p>
+            <p class="nx-pj-leise"><?= Html::encode(Texte::t('mg_formular_hilfe')) ?></p>
             <?php foreach ($zeilen as $i => $z) : ?>
+                <?php $typen = array_values((array)($z['archetypen'] ?? [])); ?>
+                <div class="nx-mg-aufgabe-block">
                 <div class="nx-pj-team-zeile">
                     <input type="hidden" name="aufgaben[<?= $i ?>][id]" value="<?= (int)($z['id'] ?? 0) ?>">
                     <input class="form-control nx-pj-team-titel" name="aufgaben[<?= $i ?>][titel]" maxlength="190" value="<?= Html::encode((string)($z['titel'] ?? '')) ?>"
@@ -70,6 +75,21 @@ for ($i = 0; $i < $leer && count($zeilen) < TeamAufgabe::MAX; $i++) {
                     </select>
                     <input class="form-control" name="aufgaben[<?= $i ?>][aufwand]" maxlength="100" value="<?= Html::encode((string)($z['aufwand'] ?? '')) ?>"
                         aria-label="<?= Html::encode(Texte::t('team_aufwand')) ?>" placeholder="<?= Html::encode(Texte::t('team_aufwand_beispiel')) ?>">
+                </div>
+                <div class="nx-mg-zeile2">
+                    <input class="form-control nx-mg-beschreibung" name="aufgaben[<?= $i ?>][beschreibung]" maxlength="500" value="<?= Html::encode((string)($z['beschreibung'] ?? '')) ?>"
+                        aria-label="<?= Html::encode(Texte::t('mg_beschreibung')) ?>" placeholder="<?= Html::encode(Texte::t('mg_beschreibung_beispiel')) ?>">
+                    <input class="form-control" name="aufgaben[<?= $i ?>][faehigkeit]" maxlength="190" value="<?= Html::encode((string)($z['faehigkeit'] ?? '')) ?>"
+                        aria-label="<?= Html::encode(Texte::t('mg_faehigkeit')) ?>" placeholder="<?= Html::encode(Texte::t('mg_faehigkeit_beispiel')) ?>">
+                    <?php for ($n = 0; $n < 2; $n++) : ?>
+                        <select class="form-control" name="aufgaben[<?= $i ?>][archetypen][]" aria-label="<?= Html::encode(Texte::t('mg_archetyp')) ?> <?= $n + 1 ?>">
+                            <option value=""><?= Html::encode(Texte::t($n === 0 ? 'mg_archetyp_waehlen' : 'mg_archetyp_zweiter')) ?></option>
+                            <?php foreach (array_keys(Archetypen::ALLE) as $typ) : ?>
+                                <option value="<?= $typ ?>" <?= ($typen[$n] ?? '') === $typ ? 'selected' : '' ?>><?= Html::encode(Archetypen::etikett($typ)) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    <?php endfor; ?>
+                </div>
                 </div>
             <?php endforeach; ?>
             <p class="nx-pj-leise"><?= Html::encode(Texte::t('team_mehr_zeilen')) ?></p>

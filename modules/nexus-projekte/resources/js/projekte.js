@@ -26,6 +26,30 @@
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') { hilfeZu(null); }
     });
+    // Mitgestalten: Filter nach Archetyp -- blendet Karten aus, die die Gabe nicht tragen
+    document.addEventListener('click', function (e) {
+        var knopf = e.target.closest('[data-nx-mg-typ]');
+        if (!knopf) { return; }
+        var typ = knopf.getAttribute('data-nx-mg-typ');
+        var seite = knopf.closest('.nx-mg');
+        seite.querySelectorAll('[data-nx-mg-typ]').forEach(function (k) {
+            var an = k === knopf;
+            k.classList.toggle('aktiv', an);
+            k.setAttribute('aria-pressed', an ? 'true' : 'false');
+        });
+        var feld = seite.querySelector('[data-nx-mg-satzfeld]');
+        if (feld) { feld.textContent = knopf.getAttribute('data-nx-mg-satz') || ''; }
+        var sichtbar = 0;
+        var liste = seite.querySelector('[data-nx-mg-liste]');
+        seite.querySelectorAll('[data-nx-mg-typen]').forEach(function (karte) {
+            var typen = (karte.getAttribute('data-nx-mg-typen') || '').split(',');
+            var zeigen = typ === '' || typen.indexOf(typ) !== -1;
+            karte.hidden = !zeigen;
+            if (zeigen && liste && liste.contains(karte)) { sichtbar++; }
+        });
+        var leer = seite.querySelector('[data-nx-mg-leer]');
+        if (leer) { leer.hidden = typ === '' || sichtbar > 0; }
+    });
     document.addEventListener('click', function (e) {
         var knopf = e.target.closest('[data-nx-pj-oeffne]');
         if (knopf) {

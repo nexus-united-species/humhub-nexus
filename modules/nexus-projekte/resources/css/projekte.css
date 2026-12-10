@@ -221,3 +221,40 @@
 .nx-pj .nx-pj-still-liste li { border-left: 3px solid #c0392b; padding-left: .5rem; margin-bottom: .25rem; }
 /* Uebersetzen-Knopf */
 .nx-pj .nx-pj-tr { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; margin: .5rem 0; }
+
+/* ── Mitgestalten – Hier brauchen wir dich (10.12.2026) ── Farben nur als Toenung, damit der dunkle Modus trägt */
+.nx-mg { --nx-mg-akzent: var(--bs-primary, #b8963e); --nx-mg-toenung: rgba(184, 150, 62, .12); }
+.nx-mg-reiter { display: flex; gap: .4rem; flex-wrap: wrap; border-bottom: 1px solid var(--nx-pj-rand); margin: -.25rem 0 1.1rem; }
+.nx-mg-reiter a { padding: .45rem .9rem; border: 1px solid transparent; border-bottom: none; border-radius: 8px 8px 0 0; text-decoration: none; color: inherit; margin-bottom: -1px; }
+.nx-mg-reiter a.aktiv { border-color: var(--nx-pj-rand); background: var(--bs-body-bg, #fff); font-weight: 600; }
+.nx-mg-reiter a:hover, .nx-mg-reiter a:focus-visible { background: var(--nx-mg-toenung, rgba(127,127,127,.12)); }
+.nx-mg .nx-mg-titel { font-size: clamp(1.45rem, 1.1rem + 1.4vw, 2.1rem); margin: 0 0 .4rem; line-height: 1.2; }
+.nx-mg .nx-mg-einleitung { font-size: 1.05rem; max-width: 52rem; margin-bottom: 1.2rem; }
+.nx-mg-gaben { background: var(--nx-mg-toenung); border-radius: 14px; padding: .9rem 1rem 1rem; margin-bottom: 1.4rem; }
+.nx-mg-gaben .nx-pj-abschnitt { margin-top: 0; }
+.nx-mg-filter { display: flex; flex-wrap: wrap; gap: .45rem; }
+.nx-mg-gabe { border: 1px solid var(--nx-pj-rand); background: var(--bs-body-bg, #fff); color: inherit; border-radius: 999px; padding: .4rem .85rem; font-size: .95rem; cursor: pointer; transition: transform .15s, border-color .15s; }
+.nx-mg-gabe:hover { transform: translateY(-1px); border-color: var(--nx-mg-akzent); }
+.nx-mg-gabe:focus-visible { outline: 3px solid var(--nx-mg-akzent); outline-offset: 2px; }
+.nx-mg-gabe.aktiv { border-color: var(--nx-mg-akzent); box-shadow: inset 0 0 0 1px var(--nx-mg-akzent); font-weight: 600; }
+.nx-mg-satz { margin: .6rem 0 0; min-height: 1.4em; font-style: italic; }
+.nx-mg-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: .85rem; margin-bottom: 1.4rem; }
+.nx-mg-karte { display: flex; flex-direction: column; gap: .45rem; border: 1px solid var(--nx-pj-rand); border-radius: 12px; padding: .9rem 1rem; background: var(--bs-body-bg, #fff); }
+.nx-mg-karte h3 { font-size: 1.05rem; margin: 0; line-height: 1.3; }
+.nx-mg-karte p { margin: 0; }
+.nx-mg-karte.nx-mg-koord { border-style: dashed; border-color: var(--nx-mg-akzent); }
+.nx-mg-fuss { display: flex; justify-content: space-between; align-items: flex-end; gap: .6rem; margin-top: auto; padding-top: .4rem; flex-wrap: wrap; }
+.nx-mg-fuss .btn { white-space: nowrap; }
+.nx-mg-marke { display: inline-block; padding: .25rem .6rem; border-radius: 999px; background: var(--nx-mg-toenung, rgba(127,127,127,.15)); font-size: .85rem; text-decoration: none; color: inherit; }
+.nx-mg-klein { font-size: .82rem; margin: 0; }
+.nx-mg-chips { display: flex; flex-wrap: wrap; gap: .3rem; }
+.nx-mg-chip { display: inline-block; padding: .12rem .5rem; border-radius: 999px; background: rgba(127, 127, 127, .14); font-size: .8rem; line-height: 1.5; }
+.nx-mg-chip.nx-mg-typ { background: rgba(184, 150, 62, .18); }
+.nx-mg-karte[hidden] { display: none; }
+.nx-mg-kasten .nx-mg-kurzliste { list-style: none; padding: 0; margin: 0 0 .6rem; }
+.nx-mg-kasten .nx-mg-kurzliste li { padding: .45rem 0; border-bottom: 1px solid var(--nx-pj-rand); display: flex; flex-direction: column; gap: .1rem; }
+.nx-mg-aufgabe-block { border: 1px solid var(--nx-pj-rand); border-radius: 10px; padding: .55rem; margin-bottom: .6rem; }
+.nx-mg-aufgabe-block .nx-pj-team-zeile { margin-bottom: .4rem; }
+.nx-mg-zeile2 { display: grid; grid-template-columns: 2fr 1.3fr 1fr 1fr; gap: .4rem; }
+@media (max-width: 767px) { .nx-mg-zeile2 { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .nx-mg-gabe { transition: none; } .nx-mg-gabe:hover { transform: none; } }

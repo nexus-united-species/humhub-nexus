@@ -20,6 +20,9 @@ use humhub\modules\user\models\User;
  * @property string $created_at
  * @property int|null $entschieden_von
  * @property string|null $entschieden_am
+ * @property int $koordination_angebot  bietet an, die Koordination zu uebernehmen
+ * @property string|null $erinnert_am    Leitung nach 3 Tagen erinnert
+ * @property string|null $eskaliert_am   nach 7 Tagen an das Community-Team gegeben
  *
  * @property-read User $user
  */

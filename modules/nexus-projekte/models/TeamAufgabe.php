@@ -18,6 +18,9 @@ use humhub\modules\user\models\User;
  * @property int|null $vertretung_id
  * @property int $erledigt        nur fuer einmalige Aufgaben
  * @property int $sortierung
+ * @property string|null $beschreibung  ein Satz: was genau zu tun ist
+ * @property string|null $faehigkeit    welche Faehigkeit gebraucht wird
+ * @property string|null $archetypen    passende Archetypen, kommagetrennt (siehe services/Archetypen.php)
  *
  * @property-read User|null $zustaendig
  * @property-read User|null $vertretung
@@ -30,6 +33,17 @@ class TeamAufgabe extends ActiveRecord
     public static function tableName()
     {
         return 'nexus_team_aufgabe';
+    }
+
+    /** @return string[] gueltige Archetyp-Schluessel dieser Aufgabe */
+    public function archetypenListe(): array
+    {
+        return array_values(array_intersect(array_map('trim', explode(',', (string)$this->archetypen)), array_keys(\nexus\modules\projekte\services\Archetypen::ALLE)));
+    }
+
+    public function istOffen(): bool
+    {
+        return $this->zustaendig_id === null && !$this->erledigt;
     }
 
     public function getZustaendig()
