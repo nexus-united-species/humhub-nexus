@@ -20,6 +20,7 @@ $meldung = Yii::$app->session->getFlash(AgoraController::FLASH);
             <div class="nx-ag-meldung<?= !empty($meldung['fehler']) ? ' fehler' : '' ?>" role="status"><?= Html::encode($meldung['text']) ?></div>
         <?php endif; ?>
         <p class="nx-ag-klein" style="margin-top:0"><?= Html::encode($anzahl === 0 ? Texte::t('bg_noch_keine') : Buergen::anzeige($anzahl)) ?></p>
+        <p class="nx-ag-klein"><?= Html::encode(Texte::t('bg_erklaerung')) ?></p>
         <?php if (!$eigenes) : ?>
             <?php if ($bestaetigt) : ?>
                 <p><?= Html::encode(Texte::t('bg_du_hast')) ?></p>
