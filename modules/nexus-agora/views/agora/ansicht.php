@@ -66,7 +66,7 @@ $anzahlEdits = count($bearbeitungen);
         <nav class="nx-ag-reiter">
             <?php foreach (['details', 'diskussion', 'historie'] as $r) : ?>
                 <?php if ($r === 'diskussion' && (!$istMitglied || $a->status === Antrag::DRAFT)) { continue; } ?>
-                <?= Html::a(Html::encode(Texte::t($r)) . ($r === 'diskussion' ? ' (' . (int)$a->content->getComments()->count() . ')' : ''),
+                <?= Html::a(Html::encode(Texte::t($r)) . ($r === 'diskussion' ? ' (' . (int)\humhub\modules\comment\models\Comment::find()->where(['content_id' => $a->content->id])->count() . ')' : ''),
                     $kreis->createUrl('/nexus-agora/agora/ansicht', ['id' => $a->id, 'reiter' => $r]), ['class' => $r === $reiter ? 'aktiv' : '']) ?>
             <?php endforeach; ?>
         </nav>
