@@ -1,8 +1,8 @@
 <?php
 
-// Wie config/messages/de: "Space" heisst bei N.E.X.U.S. "Kreis" (Круг), nicht "сообщество" (Gemeinschaft).
 return array (
-  '(Also visible to non-members of this space)' => '(Также виден лицам, не являющимся участниками этого круга)',
+  '(Also visible to non-members of this space)' => '(Также виден лицам, не являющимся соавторами этого круга)',
+  'Add a member to notify' => 'Добавить соавтора для уведомления',
   'Invalid space selection.' => 'Неправильный выбор круга.',
   'Target Space' => 'Целевое Круг',
   'The author of this content is not allowed to create private content within the selected space.' => 'Автору этой записи не разрешается создавать частные записи в выбранном круге.',
@@ -13,7 +13,7 @@ return array (
   'This space is archived.' => 'Этот круг архивировано',
   'This space is not visible!' => 'Этот круг не видно!',
   'Topic already in use in Spaces or on Profiles.' => 'Тема уже используется в кругах или профилях.',
-  'Visible to all Space members' => 'Виден всем участникам круга',
+  'Visible to all Space members' => 'Виден всем соавторам круга',
   'You cannot block the space owner!' => 'Вы не можете заблокировать владельца круга!',
   'You do not have the permission to move this content to the given space.' => 'У вас недостаточно прав, чтобы переместить эту запись в указанный круг.',
 );

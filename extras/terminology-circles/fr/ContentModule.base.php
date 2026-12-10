@@ -1,8 +1,8 @@
 <?php
 
-// Wie config/messages/de: "Space" heisst bei N.E.X.U.S. "Kreis" (Cercle), nicht "espace".
 return array (
-  '(Also visible to non-members of this space)' => '(visible également pour les non-membres de ce cercle)',
+  '(Also visible to non-members of this space)' => '(visible également pour les non-co-créateurs de ce cercle)',
+  'Add a member to notify' => 'Ajouter un co-créateur à notifier',
   'Invalid space selection.' => 'Sélection d\'cercle invalide',
   'Select target Space.' => 'Sélectionner l\'cercle cible.',
   'Select target Space/Profile.' => 'Sélectionner l\'cercle ou le profil cible.',
@@ -15,7 +15,7 @@ return array (
   'This space is archived.' => 'Ce cercle est archivé',
   'This space is not visible!' => 'Ce cercle n\'est pas visible.',
   'Topic already in use in Spaces or on Profiles.' => 'Le sujet est déjà utilisé dans un Cercle ou un Profil.',
-  'Visible to all Space members' => 'Visible par tous les membres de l\'cercle',
+  'Visible to all Space members' => 'Visible par tous les co-créateurs de le cercle',
   'You cannot block the space owner!' => 'Vous ne pouvez pas bloquer la ou le propriétaire du cercle.',
   'You do not have the permission to move this content to the given space.' => 'Vous n\'êtes pas autorisé à déplacer cette publication vers l\'cercle sélectionné.',
 );

@@ -1,9 +1,10 @@
 <?php
 
-// Wie config/messages/de: "Space" heisst bei N.E.X.U.S. "Kreis" (Kring), nicht "ruimte".
 return array (
-  '(Also visible to non-members of this space)' => '(Ook zichtbaar voor niet-leden van deze kring)',
+  '(Also visible to non-members of this space)' => '(Ook zichtbaar voor niet-medevormers van deze kring)',
+  'Add a member to notify' => 'Hou een medevormer op de hoogte',
   'Invalid space selection.' => 'Ongeldige kringselectie.',
+  'Notify members' => 'Breng medevormers op de hoogte',
   'Select target Space.' => 'Selecteer doelkring.',
   'Select target Space/Profile.' => 'Selecteer doelkring/profiel.',
   'Target Space' => 'Nieuwe kring',
@@ -15,7 +16,7 @@ return array (
   'This space is archived.' => 'Deze kring is gearchiveerd.',
   'This space is not visible!' => 'Deze kring is niet zichtbaar!',
   'Topic already in use in Spaces or on Profiles.' => 'Rubriek is al in gebruik in een kring of op een profiel.',
-  'Visible to all Space members' => 'Zichtbaar voor alle kring-leden',
+  'Visible to all Space members' => 'Zichtbaar voor alle kring-medevormers',
   'You cannot block the space owner!' => 'U kunt de eigenaar van de kring niet blokkeren!',
   'You do not have the permission to move this content to the given space.' => 'U bent niet gemachtigd om deze inhoud naar de opgegeven kring te verplaatsen.',
 );

@@ -1,6 +1,6 @@
 <?php
 
-// Wie config/messages/de: "Space" heisst bei N.E.X.U.S. "Kreis" (Cercle), nicht "espace".
 return array (
+  'People' => 'Co-créateurs',
   'Spaces' => 'Cercles',
 );

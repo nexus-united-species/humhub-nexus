@@ -1,8 +1,7 @@
 <?php
 
-// Wie config/messages/de: "Space" heisst bei N.E.X.U.S. "Kreis" (Круг), nicht "сообщество" (Gemeinschaft).
 return array (
-  'Receive Notifications of Space Membership events.' => 'Получать уведомления о событиях членства в круге.',
+  'Receive Notifications of Space Membership events.' => 'Получать уведомления о событиях участия в круге.',
   'Receive Notifications when a new Space is created by a non-space manager.' => 'Получайте уведомления, когда новый круг создаётся, не менеджером круга.',
   'You were added to Space {spaceName}' => 'Вы были добавлены в круг {spaceName}',
   '{displayName} accepted your invite for the space {spaceName}' => '{displayName} принял(а) ваше приглашение на присоединение к кругу {spaceName}',
