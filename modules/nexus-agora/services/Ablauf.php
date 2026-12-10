@@ -250,6 +250,8 @@ class Ablauf
         $s->choice = $wahl;
         $s->selectedOptionId = $optionId;
         $s->reasoning = $begruendung === '' ? null : mb_substr($begruendung, 0, 5000);
+        // Buergschaftspflicht: festhalten, wer die Person ZUM ZEITPUNKT der Stimme bestaetigt hatte
+        $s->vouchedBy = (int)$a->requiredVouches > 0 ? json_encode(Buergen::buergenVon((int)$ich->id)) : null;
         $s->updatedAt = $jetzt;
         $tx = Yii::$app->db->beginTransaction();
         try {

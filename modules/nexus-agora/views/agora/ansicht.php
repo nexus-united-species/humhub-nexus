@@ -99,6 +99,14 @@ $anzahlEdits = count($bearbeitungen);
             <?php if ($a->status === Antrag::VOTING) : ?>
                 <div class="nx-ag-kasten">
                     <h2><?= Html::encode(Texte::t('abstimmen')) ?></h2>
+                    <?php if (Regeln::darfAbstimmen($a, $ich) && (int)$a->requiredVouches > 0) : ?>
+                        <?php $hab = count(array_diff(array_unique(array_intersect(\nexus\modules\agora\services\Buergen::buergenVon((int)$ich->id), $berechtigt ?? [])), [(int)$ich->id])); ?>
+                        <?php if ($hab < (int)$a->requiredVouches) : ?>
+                            <div class="nx-ag-warnung"><strong><?= Html::encode(Texte::t('bg_noch_nicht')) ?></strong> –
+                                <?= Html::encode(Texte::t('bg_noch_nicht_text', ['{n}' => (int)$a->requiredVouches, '{m}' => $hab])) ?>
+                                <?= Html::a(Html::encode(Texte::t('bg_zur_liste')), $kreis->createUrl('/nexus-agora/agora/index', ['reiter' => 'mitgestalter'])) ?></div>
+                        <?php endif; ?>
+                    <?php endif; ?>
                     <?php if (Regeln::darfAbstimmen($a, $ich)) : ?>
                         <?php if ($meine !== null) : ?><p class="nx-ag-klein"><?= Html::encode(Texte::t('schon_abgestimmt')) ?> <?= Html::encode(Texte::t('deine_stimme', ['{wahl}' => $wahlText($meine->choice, $meine->selectedOptionId)])) ?></p><?php endif; ?>
                         <?= Html::beginForm($kreis->createUrl('/nexus-agora/agora/stimme', ['id' => $a->id]), 'post') ?>

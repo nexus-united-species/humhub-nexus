@@ -15,6 +15,21 @@ use nexus\modules\agora\models\Uebertragung;
 class Auszaehlung
 {
     /**
+     * Abschnitt 8: Zahl der VERSCHIEDENEN Buergen (zum Zeitpunkt der Stimme), die unter den eingefrorenen
+     * Stimmberechtigten sind, muss mindestens dem eingefrorenen Wert entsprechen.
+     */
+    public static function buergschaftErfuellt(Antrag $a, Stimme $s, array $berechtigt): bool
+    {
+        $noetig = (int)$a->requiredVouches;
+        if ($noetig <= 0) {
+            return true;
+        }
+        $buergen = $s->vouchedBy === null ? [] : (json_decode($s->vouchedBy, true) ?: []);
+        $gueltig = array_unique(array_intersect(array_map('intval', $buergen), $berechtigt));
+        return count(array_diff($gueltig, [(int)$s->voterId])) >= $noetig;
+    }
+
+    /**
      * @return array{result:string, reason:?string, yes:int, no:int, abstain:int, participation:float, eligible:int,
      *               optionResults:?array, tieOptionIds:?array, counted:array}
      */
@@ -32,6 +47,9 @@ class Auszaehlung
         foreach (Stimme::find()->where(['proposalId' => $a->id])->orderBy(['createdAt' => SORT_ASC, 'id' => SORT_ASC])->all() as $s) {
             if (!in_array((int)$s->voterId, $berechtigt, true)) {
                 continue;
+            }
+            if (!self::buergschaftErfuellt($a, $s, $berechtigt)) {
+                continue;   // Buergschaftspflicht nicht erfuellt: die Stimme zaehlt nicht
             }
             if ($a->votingMode !== Antrag::YES_NO_ABSTAIN && $s->choice !== Stimme::ABSTAIN && !isset($optionen[(int)$s->selectedOptionId])) {
                 continue;   // Stimme auf eine unbekannte Option ist ungueltig

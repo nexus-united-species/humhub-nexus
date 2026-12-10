@@ -96,6 +96,18 @@ class Events
         }
     }
 
+    public static function onProfil($event): void
+    {
+        try {
+            $u = $event->sender->user ?? null;
+            if ($u !== null && !Yii::$app->user->isGuest) {
+                $event->sender->addWidget(\nexus\modules\agora\widgets\BuergschaftKnopf::class, ['user' => $u], ['sortOrder' => 50]);
+            }
+        } catch (Throwable $e) {
+            Yii::error('nexus-agora: Profil: ' . $e->getMessage(), 'nexus-agora');
+        }
+    }
+
     public static function onStuendlich($event): void
     {
         try {

@@ -28,11 +28,7 @@ if ($darfEinstellungen) {
         <?= $this->render('_kopf', ['kreis' => $kreis, 'titel' => Texte::t('agora'), 'knoepfe' => $knoepfe, 'mitHinweis' => true]) ?>
         <?php if ($anlegenGesperrt !== null) : ?><p class="nx-ag-klein"><?= Html::encode($anlegenGesperrt) ?></p><?php endif; ?>
 
-        <nav class="nx-ag-reiter" aria-label="<?= Html::encode(Texte::t('agora')) ?>">
-            <?php foreach (['aktiv', 'abgeschlossen', 'meine'] as $r) : ?>
-                <?= Html::a(Html::encode(Texte::t('reiter_' . $r)), $kreis->createUrl('/nexus-agora/agora/index', ['reiter' => $r]), ['class' => $r === $reiter ? 'aktiv' : '', 'aria-current' => $r === $reiter ? 'page' : null]) ?>
-            <?php endforeach; ?>
-        </nav>
+        <?= $this->render('_reiter', ['kreis' => $kreis, 'reiter' => $reiter]) ?>
 
         <?php if ($antraege === []) : ?>
             <div class="nx-ag-leer"><?= Html::encode(Texte::t('leer_' . $reiter)) ?></div>

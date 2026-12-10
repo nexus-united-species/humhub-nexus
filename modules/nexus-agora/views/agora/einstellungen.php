@@ -19,6 +19,15 @@ use nexus\modules\agora\services\Texte;
                 <input id="ag-warte" class="form-control" style="max-width:8rem" type="number" min="0" max="365" name="proposalWaitDays" value="<?= (int)$e->proposalWaitDays ?>"<?= $darf ? '' : ' disabled' ?>>
                 <p class="nx-ag-klein"><?= Html::encode(Texte::t('einst_warte_hilfe')) ?></p>
             </div>
+            <div class="mb-3">
+                <label class="form-label" for="ag-bg"><?= Html::encode(Texte::t('einst_buergen')) ?></label>
+                <select id="ag-bg" class="form-select form-control" style="max-width:14rem" name="requiredVouches"<?= $darf ? '' : ' disabled' ?>>
+                    <?php foreach ([0 => Texte::t('einst_buergen_keine'), 1 => '1', 2 => '2', 3 => '3'] as $wert => $text) : ?>
+                        <option value="<?= $wert ?>"<?= (int)$e->requiredVouches === $wert ? ' selected' : '' ?>><?= Html::encode($text) ?></option>
+                    <?php endforeach; ?>
+                </select>
+                <p class="nx-ag-klein"><?= Html::encode(Texte::t('einst_buergen_hilfe')) ?></p>
+            </div>
             <?php if ($darf) : ?><button class="btn btn-primary" type="submit"><?= Html::encode(Texte::t('speichern')) ?></button><?php endif; ?>
             <?= Html::a(Html::encode(Texte::t('zurueck')), $kreis->createUrl('/nexus-agora/agora/index'), ['class' => 'btn btn-light']) ?>
         <?= Html::endForm() ?>

@@ -86,6 +86,20 @@ class AgoraController extends ContentContainerController
         $q = Antrag::find()->where(['cellId' => $this->kreis()->id]);
         if ($reiter === 'meine') {
             $q->andWhere(['creatorId' => $ich->id]);
+        } elseif ($reiter === 'mitgestalter') {
+            return $this->render('mitgestalter', [
+                'kreis' => $this->kreis(),
+                'ich' => $ich,
+                'personen' => \humhub\modules\user\models\User::find()->alias('u')
+                    ->innerJoin('space_membership m', 'm.user_id = u.id')
+                    ->where(['m.space_id' => $this->kreis()->id, 'm.status' => \humhub\modules\space\models\Membership::STATUS_MEMBER, 'u.status' => User::STATUS_ENABLED])
+                    ->andWhere(['not in', 'u.id', array_map('intval', Module::instanz()?->keineStimme ?? [])])->all(),
+                'anzahlen' => \nexus\modules\agora\services\Buergen::anzahlenImKreis($this->kreis()),
+                'meine' => \nexus\modules\agora\models\Buergschaft::find()->select('subjectId')->where(['voucherId' => $ich->id, 'withdrawn' => 0])->column(),
+                'pflicht' => (int)Einstellung::fuer($this->kreis()->id)->requiredVouches,
+                'anlegenGesperrt' => Regeln::anlegenGesperrt($this->kreis(), $ich),
+                'darfEinstellungen' => Regeln::darfEinstellungen($this->kreis(), $ich),
+            ]);
         } elseif ($reiter === 'abgeschlossen') {
             $q->andWhere(['status' => [Antrag::DECIDED, Antrag::ARCHIVED, Antrag::WITHDRAWN]]);
         } else {
@@ -272,6 +286,7 @@ class AgoraController extends ContentContainerController
         $e = Einstellung::fuer($kreis->id);
         if ($darf && Yii::$app->request->isPost) {
             $e->proposalWaitDays = (int)Yii::$app->request->post('proposalWaitDays', 0);
+            $e->requiredVouches = (int)Yii::$app->request->post('requiredVouches', 0);
             $e->updated_at = gmdate('Y-m-d H:i:s');
             $e->updated_by = $this->ich()->id;
             if ($e->validate()) {
