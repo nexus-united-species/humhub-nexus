@@ -49,7 +49,7 @@ class Texte
         'loeschen_frage' => ['de' => 'Diesen Eintrag wirklich löschen?', 'en' => 'Really delete this entry?', 'es' => '¿Borrar esta entrada?'],
         'geloescht' => ['de' => 'Eintrag gelöscht.', 'en' => 'Entry deleted.', 'es' => 'Entrada borrada.'],
         'freigabe_link' => ['de' => 'Stunden freigeben', 'en' => 'Approve hours', 'es' => 'Aprobar horas'],
-        'kein_kreis' => ['de' => 'Du bist noch in keinem Kreis Mitgestalter. Tritt zuerst einem Kreis bei, dann kannst du Stunden eintragen.', 'en' => 'You are not a member of any circle yet. Join a circle first, then you can enter hours.', 'es' => 'Aún no eres miembro de ningún círculo. Únete primero a uno para poder anotar horas.'],
+        'kein_kreis' => ['de' => 'Du bist noch in keinem Kreis Mitgestalter. Tritt zuerst einem Kreis bei, dann kannst du Stunden eintragen.', 'en' => 'You are not a co-creator of any circle yet. Join a circle first, then you can enter hours.', 'es' => 'Aún no eres cocreador de ningún círculo. Únete primero a uno para poder anotar horas.'],
     ];
 
     /** Russisch (seit 29.10.2026): eigene Tabelle, die drei anderen Sprachen bleiben unberuehrt. */
@@ -121,7 +121,7 @@ class Texte
         'loeschen_frage' => 'Vraiment supprimer cette entrée ?',
         'geloescht' => 'Entrée supprimée.',
         'freigabe_link' => 'Valider des heures',
-        'kein_kreis' => 'Tu n’es encore membre d’aucun cercle. Rejoins d’abord un cercle, tu pourras ensuite saisir des heures.',
+        'kein_kreis' => 'Tu n’es encore co-créateur d’aucun cercle. Rejoins d’abord un cercle, tu pourras ensuite saisir des heures.',
     ];
 
     /** Niederländisch (seit 26.11.2026): eigene Tabelle, die anderen Sprachen bleiben unberührt. */
@@ -157,7 +157,7 @@ class Texte
         'loeschen_frage' => 'Deze invoer echt verwijderen?',
         'geloescht' => 'Invoer verwijderd.',
         'freigabe_link' => 'Uren goedkeuren',
-        'kein_kreis' => 'Je bent nog geen lid van een kring. Word eerst lid van een kring, daarna kun je uren invoeren.',
+        'kein_kreis' => 'Je bent nog geen medevormer van een kring. Word eerst medevormer van een kring, daarna kun je uren invoeren.',
     ];
 
     /** Griechisch (seit 02.12.2026): eigene Tabelle, die anderen Sprachen bleiben unberührt. */
@@ -193,7 +193,7 @@ class Texte
         'loeschen_frage' => 'Να διαγραφεί πραγματικά αυτή η καταχώριση;',
         'geloescht' => 'Η καταχώριση διαγράφηκε.',
         'freigabe_link' => 'Έγκριση ωρών',
-        'kein_kreis' => 'Δεν είσαι ακόμα μέλος κάποιου κύκλου. Γίνε πρώτα μέλος ενός κύκλου και μετά μπορείς να καταχωρίσεις ώρες.',
+        'kein_kreis' => 'Δεν είσαι ακόμα συνδημιουργός σε κάποιον κύκλο. Γίνε πρώτα συνδημιουργός σε έναν κύκλο και μετά μπορείς να καταχωρίσεις ώρες.',
     ];
 
     public static function sprache(): string

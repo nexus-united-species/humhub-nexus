@@ -210,7 +210,7 @@ class AssistentErfassung
             'fehler_stunden' => ['de' => 'die Stunden (zwischen 0,25 und 16)', 'en' => 'the hours (between 0.25 and 16)', 'es' => 'las horas (entre 0,25 y 16)'],
             'fehler_datum' => ['de' => 'der Tag (nicht in der Zukunft)', 'en' => 'the day (not in the future)', 'es' => 'el día (no en el futuro)'],
             'fehler_text' => ['de' => 'was du gemacht hast', 'en' => 'what you did', 'es' => 'qué hiciste'],
-            'fehler_kreis' => ['de' => 'der Kreis (du musst Mitgestalter sein)', 'en' => 'the circle (you must be a member)', 'es' => 'el círculo (debes ser miembro)'],
+            'fehler_kreis' => ['de' => 'der Kreis (du musst Mitgestalter sein)', 'en' => 'the circle (you must be a co-creator)', 'es' => 'el círculo (debes ser cocreador)'],
         ];
         // Russisch (seit 29.10.2026): eigene Tabelle, die drei anderen Sprachen bleiben unberuehrt.
         $ru = [
@@ -226,7 +226,7 @@ class AssistentErfassung
             'fehler_stunden' => 'часы (от 0,25 до 16)',
             'fehler_datum' => 'день (не в будущем)',
             'fehler_text' => 'что вы сделали',
-            'fehler_kreis' => 'круг (вы должны быть его участником)',
+            'fehler_kreis' => 'круг (вы должны быть его соавтором)',
         ];
         if ($sprache === 'ru' && isset($ru[$schluessel])) {
             return $ru[$schluessel];
@@ -245,7 +245,7 @@ class AssistentErfassung
             'fehler_stunden' => 'les heures (entre 0,25 et 16)',
             'fehler_datum' => 'le jour (pas dans le futur)',
             'fehler_text' => 'ce que tu as fait',
-            'fehler_kreis' => 'le cercle (tu dois en être membre)',
+            'fehler_kreis' => 'le cercle (tu dois en être co-créateur)',
         ];
         if ($sprache === 'fr' && isset($fr[$schluessel])) {
             return $fr[$schluessel];
@@ -264,7 +264,7 @@ class AssistentErfassung
             'fehler_stunden' => 'de uren (tussen 0,25 en 16)',
             'fehler_datum' => 'de dag (niet in de toekomst)',
             'fehler_text' => 'wat je hebt gedaan',
-            'fehler_kreis' => 'de kring (je moet er lid van zijn)',
+            'fehler_kreis' => 'de kring (je moet er medevormer van zijn)',
         ];
         if ($sprache === 'nl' && isset($nl[$schluessel])) {
             return $nl[$schluessel];
@@ -283,7 +283,7 @@ class AssistentErfassung
             'fehler_stunden' => 'τις ώρες (από 0,25 έως 16)',
             'fehler_datum' => 'τη μέρα (όχι στο μέλλον)',
             'fehler_text' => 'τι έκανες',
-            'fehler_kreis' => 'τον κύκλο (πρέπει να είσαι μέλος του)',
+            'fehler_kreis' => 'τον κύκλο (πρέπει να είσαι συνδημιουργός του)',
         ];
         if ($sprache === 'el' && isset($el[$schluessel])) {
             return $el[$schluessel];

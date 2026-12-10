@@ -104,7 +104,7 @@ Not sure? Choose “Simple feedback”. You can change it later.',
             'hilfe_begruendung' => 'Why is the change needed or better? This helps others form a view.',
             'hilfe_textaenderungen' => 'For smaller changes: name the place (document, version, chapter), the current text and the new wording. The portal shows the difference in colour, and the vote is about exactly this wording. For larger revisions, upload a file instead.',
             'hilfe_dateien' => 'For larger revisions: Word (ideally with “track changes”), PDF, Markdown or images. Each upload is a new version; older ones stay visible. If a proposal changes during a vote, a new round starts.',
-            'hilfe_verantwortlich_kachel' => 'Who takes care of this task. If you leave it empty, the card says “Who wants to?” and any member can take it on with “I’ll take this”.',
+            'hilfe_verantwortlich_kachel' => 'Who takes care of this task. If you leave it empty, the card says “Who wants to?” and any co-creator can take it on with “I’ll take this”.',
             'hilfe_verantwortlich_vorschlag' => 'Whoever submits the proposal is automatically responsible for it. As project lead you can change that here.',
             'hilfe_hilft_mit' => 'More people who help. They can tick off steps and upload files.',
             'hilfe_frist' => 'By when it should be done. The responsible person gets a reminder one day before.',
@@ -115,7 +115,7 @@ Record as accepted – the card moves to “Done”. With consent and majority t
 Record as rejected – the card also moves to “Done”.
 Back for revision – back to “In progress” so the proposal can be improved.
 When a result is recorded, everyone who voted receives a message.',
-            'hilfe_auswahl_sammeln' => 'While the card is “Open” or “In progress”, any circle member can add image drafts. They get the letters A, B, C … A vote needs at least one draft.',
+            'hilfe_auswahl_sammeln' => 'While the card is “Open” or “In progress”, any co-creator of the circle can add image drafts. They get the letters A, B, C … A vote needs at least one draft.',
             'hilfe_auswahl_abstimmen' => 'Under each draft you choose:
 I agree – you like it.
 Agree with concerns – it works, but something strikes you (please write briefly).
@@ -162,7 +162,7 @@ Mayoría – se acepta si hay más síes que noes.
             'hilfe_begruendung' => '¿Por qué es necesario o mejor el cambio? Eso ayuda a los demás a formarse una opinión.',
             'hilfe_textaenderungen' => 'Para cambios pequeños: indica el lugar (documento, versión, capítulo), el texto actual y la nueva redacción. El portal muestra la diferencia en color y se vota exactamente esa redacción. Para revisiones grandes, mejor sube un archivo.',
             'hilfe_dateien' => 'Para revisiones grandes: Word (mejor con «control de cambios»), PDF, Markdown o imágenes. Cada subida es una nueva versión; las anteriores siguen visibles. Si una propuesta cambia durante la votación, empieza una nueva ronda.',
-            'hilfe_verantwortlich_kachel' => 'Quién se ocupa de esta tarea. Si lo dejas vacío, la tarjeta dice «¿Quién quiere?» y cualquier miembro puede asumirla con «Me encargo yo».',
+            'hilfe_verantwortlich_kachel' => 'Quién se ocupa de esta tarea. Si lo dejas vacío, la tarjeta dice «¿Quién quiere?» y cualquier cocreador puede asumirla con «Me encargo yo».',
             'hilfe_verantwortlich_vorschlag' => 'Quien presenta la propuesta es automáticamente responsable de ella. Como dirección del proyecto puedes cambiarlo aquí.',
             'hilfe_hilft_mit' => 'Otras personas que ayudan. Pueden marcar pasos y subir archivos.',
             'hilfe_frist' => 'Hasta cuándo debe estar hecho. Un día antes la persona responsable recibe un recordatorio.',
@@ -173,7 +173,7 @@ Registrar como aceptada – la tarjeta pasa a «Terminado». Con consentimiento 
 Registrar como rechazada – la tarjeta también pasa a «Terminado».
 Volver a revisión – vuelve a «En curso» para que la propuesta pueda mejorarse.
 Al registrar el resultado, todos los que votaron reciben un mensaje.',
-            'hilfe_auswahl_sammeln' => 'Mientras la tarjeta esté «Abierta» o «En curso», cualquier miembro del círculo puede añadir borradores de imagen. Reciben las letras A, B, C … Para votar hace falta al menos un borrador.',
+            'hilfe_auswahl_sammeln' => 'Mientras la tarjeta esté «Abierta» o «En curso», cualquier cocreador del círculo puede añadir borradores de imagen. Reciben las letras A, B, C … Para votar hace falta al menos un borrador.',
             'hilfe_auswahl_abstimmen' => 'Debajo de cada borrador eliges:
 Estoy de acuerdo – te gusta.
 Conforme con reservas – sirve, pero algo te llama la atención (escríbelo brevemente).
@@ -220,7 +220,7 @@ Si ninguno sirve, se continúa con «Volver a recoger».',
             'hilfe_begruendung' => 'Почему изменение нужно или лучше? Это помогает остальным составить мнение.',
             'hilfe_textaenderungen' => 'Для небольших изменений: укажите место (документ, версия, глава), прежний текст и новую формулировку. Портал показывает разницу цветом, голосуют именно за эту формулировку. Для больших правок лучше загрузить файл.',
             'hilfe_dateien' => 'Для больших правок: Word (лучше с «исправлениями»), PDF, Markdown или изображения. Каждая загрузка — новая версия, прежние остаются видны. Если предложение меняется во время голосования, начинается новый раунд.',
-            'hilfe_verantwortlich_kachel' => 'Кто занимается этой задачей. Если оставить пустым, на карточке будет «Кто возьмётся?», и любой участник может взять её кнопкой «Беру на себя».',
+            'hilfe_verantwortlich_kachel' => 'Кто занимается этой задачей. Если оставить пустым, на карточке будет «Кто возьмётся?», и любой соавтор может взять её кнопкой «Беру на себя».',
             'hilfe_verantwortlich_vorschlag' => 'Кто вносит предложение, тот автоматически за него отвечает. Руководство проекта может изменить это здесь.',
             'hilfe_hilft_mit' => 'Другие люди, которые помогают. Они могут отмечать шаги и загружать файлы.',
             'hilfe_frist' => 'К какому сроку нужно сделать. За день до срока ответственный получит напоминание.',
@@ -231,7 +231,7 @@ Si ninguno sirve, se continúa con «Volver a recoger».',
 Зафиксировать как отклонённое — карточка тоже переходит в «Готово».
 Вернуть на доработку — обратно в «В работе», предложение можно улучшить.
 При фиксации результата все проголосовавшие получают сообщение.',
-            'hilfe_auswahl_sammeln' => 'Пока карточка находится в «Открыто» или «В работе», любой участник круга может добавлять варианты изображений. Они получают буквы A, B, C … Для голосования нужен хотя бы один вариант.',
+            'hilfe_auswahl_sammeln' => 'Пока карточка находится в «Открыто» или «В работе», любой соавтор круга может добавлять варианты изображений. Они получают буквы A, B, C … Для голосования нужен хотя бы один вариант.',
             'hilfe_auswahl_abstimmen' => 'Под каждым вариантом вы выбираете:
 Я согласен — вариант вам нравится.
 Согласие с оговорками — подходит, но что-то бросается в глаза (коротко напишите).
@@ -278,7 +278,7 @@ Un doute ? Choisissez « Avis simple ». Vous pourrez le changer plus tard.',
             'hilfe_begruendung' => 'Pourquoi le changement est-il nécessaire ou meilleur ? Cela aide les autres à se faire un avis.',
             'hilfe_textaenderungen' => 'Pour de petites modifications : indiquez l’endroit (document, version, chapitre), le texte actuel et la nouvelle formulation. Le portail montre la différence en couleur, et le vote porte exactement sur cette formulation. Pour de plus grosses révisions, téléversez plutôt un fichier.',
             'hilfe_dateien' => 'Pour de plus grosses révisions : Word (de préférence avec le « suivi des modifications »), PDF, Markdown ou images. Chaque envoi est une nouvelle version ; les anciennes restent visibles. Si une proposition change pendant un vote, un nouveau tour commence.',
-            'hilfe_verantwortlich_kachel' => 'Qui s’occupe de cette tâche. Si vous laissez vide, la carte indique « Qui veut ? » et tout membre peut la prendre avec « Je m’en charge ».',
+            'hilfe_verantwortlich_kachel' => 'Qui s’occupe de cette tâche. Si vous laissez vide, la carte indique « Qui veut ? » et tout co-créateur peut la prendre avec « Je m’en charge ».',
             'hilfe_verantwortlich_vorschlag' => 'Qui soumet la proposition en est automatiquement responsable. En tant que direction du projet, vous pouvez le modifier ici.',
             'hilfe_hilft_mit' => 'D’autres personnes qui aident. Elles peuvent cocher des étapes et téléverser des fichiers.',
             'hilfe_frist' => 'Date limite. La veille, la personne responsable reçoit un rappel.',
@@ -289,7 +289,7 @@ Consigner comme acceptée – la carte passe dans « Terminé ». Avec le consen
 Consigner comme rejetée – la carte passe aussi dans « Terminé ».
 Retour à la révision – retour dans « En cours » pour améliorer la proposition.
 Lors de la consignation, tous ceux qui ont voté reçoivent un message.',
-            'hilfe_auswahl_sammeln' => 'Tant que la carte est « Ouverte » ou « En cours », tout membre du cercle peut ajouter des propositions d’image. Elles reçoivent les lettres A, B, C … Un vote nécessite au moins une proposition.',
+            'hilfe_auswahl_sammeln' => 'Tant que la carte est « Ouverte » ou « En cours », tout co-créateur du cercle peut ajouter des propositions d’image. Elles reçoivent les lettres A, B, C … Un vote nécessite au moins une proposition.',
             'hilfe_auswahl_abstimmen' => 'Sous chaque proposition, vous choisissez :
 Je suis d’accord – elle vous plaît.
 Accord avec réserves – ça va, mais quelque chose vous frappe (écrivez-le brièvement).
@@ -336,7 +336,7 @@ Twijfel je? Kies „Eenvoudige feedback”. Je kunt het later nog veranderen.',
             'hilfe_begruendung' => 'Waarom is de wijziging nodig of beter? Dat helpt de anderen om zich een oordeel te vormen.',
             'hilfe_textaenderungen' => 'Voor kleinere wijzigingen: noem de plek (document, versie, hoofdstuk), de huidige tekst en de nieuwe formulering. Het portaal toont het verschil in kleur, en er wordt precies over deze formulering gestemd. Voor grotere herzieningen kun je beter een bestand uploaden.',
             'hilfe_dateien' => 'Voor grotere herzieningen: Word (het liefst met „Wijzigingen bijhouden”), PDF, Markdown of afbeeldingen. Elke upload is een nieuwe versie, oudere blijven zichtbaar. Verandert een voorstel tijdens de stemming, dan begint er een nieuwe ronde.',
-            'hilfe_verantwortlich_kachel' => 'Wie voor deze taak zorgt. Laat je het veld leeg, dan staat er op de kaart „Wie pakt dit op?”, en elk lid kan de taak oppakken met „Dit pak ik op”.',
+            'hilfe_verantwortlich_kachel' => 'Wie voor deze taak zorgt. Laat je het veld leeg, dan staat er op de kaart „Wie pakt dit op?”, en elke medevormer kan de taak oppakken met „Dit pak ik op”.',
             'hilfe_verantwortlich_vorschlag' => 'Wie het voorstel indient, is er automatisch verantwoordelijk voor. Als projectleiding kun je dat hier wijzigen.',
             'hilfe_hilft_mit' => 'Andere mensen die meehelpen. Zij mogen deelstappen afvinken en bestanden uploaden.',
             'hilfe_frist' => 'Wanneer het klaar moet zijn. Een dag van tevoren krijgt de verantwoordelijke persoon een herinnering.',
@@ -347,7 +347,7 @@ Als aangenomen vastleggen – de kaart schuift naar „Klaar”. Bij consent en 
 Als afgewezen vastleggen – de kaart schuift ook naar „Klaar”.
 Terug voor herziening – terug naar „Bezig”, het voorstel kan worden verbeterd.
 Bij het vastleggen krijgt iedereen die gestemd heeft een privébericht.',
-            'hilfe_auswahl_sammeln' => 'Zolang de kaart „Open” of „Bezig” is, kan elk lid van de kring afbeeldingsconcepten toevoegen. Ze krijgen de letters A, B, C … Voor een stemming is minstens één concept nodig.',
+            'hilfe_auswahl_sammeln' => 'Zolang de kaart „Open” of „Bezig” is, kan elke medevormer van de kring afbeeldingsconcepten toevoegen. Ze krijgen de letters A, B, C … Voor een stemming is minstens één concept nodig.',
             'hilfe_auswahl_abstimmen' => 'Onder elk concept kies je:
 Ik stem in – het bevalt je.
 Instemming met bedenkingen – het kan, maar je hebt een opmerking (schrijf die kort op).
@@ -394,7 +394,7 @@ Komt geen enkel concept erdoor, dan gaat het verder met „Terug naar verzamelen
             'hilfe_begruendung' => 'Γιατί η αλλαγή είναι απαραίτητη ή καλύτερη; Αυτό βοηθά τους άλλους να σχηματίσουν γνώμη.',
             'hilfe_textaenderungen' => 'Για μικρότερες αλλαγές: δώσε το σημείο (έγγραφο, έκδοση, κεφάλαιο), το μέχρι τώρα κείμενο και τη νέα διατύπωση. Η πύλη δείχνει τη διαφορά με χρώμα, και η ψηφοφορία γίνεται ακριβώς για αυτή τη διατύπωση. Για μεγαλύτερες αναθεωρήσεις καλύτερα ανέβασε ένα αρχείο.',
             'hilfe_dateien' => 'Για μεγαλύτερες αναθεωρήσεις: Word (ιδανικά με «Παρακολούθηση αλλαγών»), PDF, Markdown ή εικόνες. Κάθε ανέβασμα είναι μια νέα έκδοση, οι παλαιότερες παραμένουν ορατές. Αν μια πρόταση αλλάξει κατά τη διάρκεια της ψηφοφορίας, ξεκινά νέος γύρος.',
-            'hilfe_verantwortlich_kachel' => 'Ποιος ασχολείται με αυτή την εργασία. Αν αφήσεις το πεδίο κενό, στην κάρτα εμφανίζεται «Ποιος θέλει;» και κάθε μέλος μπορεί να την αναλάβει με «Το αναλαμβάνω».',
+            'hilfe_verantwortlich_kachel' => 'Ποιος ασχολείται με αυτή την εργασία. Αν αφήσεις το πεδίο κενό, στην κάρτα εμφανίζεται «Ποιος θέλει;» και κάθε συνδημιουργός μπορεί να την αναλάβει με «Το αναλαμβάνω».',
             'hilfe_verantwortlich_vorschlag' => 'Όποιος υποβάλλει την πρόταση είναι αυτόματα υπεύθυνος/η για αυτήν. Ως υπεύθυνος/η έργου μπορείς να το αλλάξεις εδώ.',
             'hilfe_hilft_mit' => 'Άλλοι άνθρωποι που βοηθούν. Μπορούν να τσεκάρουν βήματα και να ανεβάζουν αρχεία.',
             'hilfe_frist' => 'Μέχρι πότε πρέπει να έχει γίνει. Μία ημέρα πριν, ο/η υπεύθυνος/η λαμβάνει υπενθύμιση.',
@@ -405,7 +405,7 @@ Komt geen enkel concept erdoor, dan gaat het verder met „Terug naar verzamelen
 Καταγραφή ως απορριφθείσα – η κάρτα επίσης μετακινείται στο «Έτοιμα».
 Πίσω για αναθεώρηση – πίσω στο «Σε εξέλιξη», η πρόταση μπορεί να βελτιωθεί.
 Με την καταγραφή, όλοι όσοι ψήφισαν λαμβάνουν μήνυμα.',
-            'hilfe_auswahl_sammeln' => 'Όσο η κάρτα είναι «Ανοιχτή» ή «Σε εξέλιξη», κάθε μέλος του Κύκλου μπορεί να ανεβάσει προσχέδια εικόνων. Παίρνουν τα γράμματα A, B, C … Για ψηφοφορία χρειάζεται τουλάχιστον ένα προσχέδιο.',
+            'hilfe_auswahl_sammeln' => 'Όσο η κάρτα είναι «Ανοιχτή» ή «Σε εξέλιξη», κάθε συνδημιουργός του Κύκλου μπορεί να ανεβάσει προσχέδια εικόνων. Παίρνουν τα γράμματα A, B, C … Για ψηφοφορία χρειάζεται τουλάχιστον ένα προσχέδιο.',
             'hilfe_auswahl_abstimmen' => 'Κάτω από κάθε προσχέδιο επιλέγεις:
 Συμφωνώ – σου αρέσει.
 Συμφωνώ με επιφυλάξεις – περνάει, αλλά κάτι σου κάνει εντύπωση (γράψε σύντομα).

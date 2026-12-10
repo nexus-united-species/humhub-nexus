@@ -62,7 +62,7 @@ class Module extends \humhub\components\Module
 
     public function getDescription()
     {
-        return 'Badges members declare for themselves and private moments of thanks.';
+        return 'Badges co-creators declare for themselves and private moments of thanks.';
     }
 
     public function abzeichen(string $kennung): ?Abzeichen
