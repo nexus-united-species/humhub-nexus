@@ -1,0 +1,190 @@
+<?php
+
+namespace nexus\modules\agora\services;
+
+use nexus\modules\agora\models\Antrag;
+use Yii;
+
+/**
+ * Texte der Agora. Begriffe wie in der OneApp (Uebergabe Abschnitt 1, 12), Anrede "du".
+ * Etappe 1: Deutsch. Die uebrigen Portalsprachen kommen in Etappe 5; bis dahin faellt alles auf Deutsch zurueck.
+ */
+class Texte
+{
+    private const DE = [
+        'agora' => 'Agora',
+        'modul_beschreibung' => 'Anträge und formelle Beschlüsse des Kreises (Liquid Democracy wie in der N.E.X.U.S. OneApp).',
+        'benachrichtigung_kategorie' => 'Neue Anträge, Änderungen, Start und Ergebnis von Abstimmungen in deinen Kreisen.',
+        'antrag' => 'Antrag',
+        'untertitel' => 'Hier trifft dein Kreis formelle Beschlüsse: Anträge, Diskussion, Abstimmung und ein unveränderliches Ergebnis.',
+        'hinweis_kreisuebergreifend' => 'Später gibt es in der N.E.X.U.S. OneApp auch interzelluläre Wahlen, bei denen mehrere Gemeinschaften gemeinsam abstimmen. Bis dahin stimmen wir hier in der Community über kreisübergreifende Fragen in {kreis} ab, in dem alle Mitgestalter sind.',
+        'hinweis_projekte' => 'Arbeits-Zwischenbeschlüsse gehören auf die Projekt-Tafeln, formelle Beschlüsse in die Agora.',
+        'reiter_aktiv' => 'Aktiv',
+        'reiter_abgeschlossen' => 'Abgeschlossen',
+        'reiter_meine' => 'Meine',
+        'neuer_antrag' => 'Neuer Antrag',
+        'leer_aktiv' => 'Aktuell gibt es keine offenen Anträge in diesem Kreis. Sei der Erste, der einen Antrag stellt!',
+        'leer_abgeschlossen' => 'Noch keine abgeschlossenen Anträge.',
+        'leer_meine' => 'Du hast in diesem Kreis noch keinen Antrag gestellt.',
+        'endet_in' => 'Abstimmung endet in {rest}',
+        'rest_tage' => '{t} Tagen und {h} Stunden',
+        'rest_stunden' => '{h} Stunden und {m} Minuten',
+        'rest_minuten' => '{m} Minuten',
+        'von' => 'von {name}',
+        'einstellungen' => 'Einstellungen',
+
+        'st_DRAFT' => 'Entwurf',
+        'st_DISCUSSION' => 'In Diskussion',
+        'st_VOTING' => 'Abstimmung',
+        'st_VOTING_ENDED' => 'Abgestimmt',
+        'st_DECIDED' => 'Entschieden',
+        'st_ARCHIVED' => 'Archiviert',
+        'st_WITHDRAWN' => 'Zurückgezogen',
+
+        'kat_umwelt' => 'Umwelt', 'kat_finanzen' => 'Finanzen', 'kat_it' => 'IT', 'kat_soziales' => 'Soziales',
+        'kat_gesundheit' => 'Gesundheit', 'kat_bildung' => 'Bildung', 'kat_sonstiges' => 'Sonstiges',
+
+        // Formular
+        'titel' => 'Titel',
+        'beschreibung' => 'Beschreibung',
+        'kategorie' => 'Kategorie',
+        'kategorie_keine' => '(keine)',
+        'abstimmungsart' => 'Abstimmungsart',
+        'art_YES_NO_ABSTAIN' => 'Ja / Nein / Enthaltung',
+        'art_SINGLE_CHOICE' => 'Auswahl aus Optionen',
+        'art_spaeter' => '„Auswahl aus Optionen“ kommt in der nächsten Ausbaustufe.',
+        'als_entwurf' => 'Als Entwurf speichern',
+        'entwurf_hinweis' => 'Dein Antrag wird zunächst als Entwurf gespeichert. Erst wenn du ihn „zur Diskussion stellst“, wird er für andere Mitgestalter sichtbar.',
+        'abbrechen' => 'Abbrechen',
+        'zurueck' => 'Zurück zur Agora',
+        'entwurf_bearbeiten' => 'Entwurf bearbeiten',
+        'antrag_bearbeiten' => 'Antrag bearbeiten',
+        'grund' => 'Grund der Änderung (freiwillig)',
+        'aenderung_speichern' => 'Änderung speichern',
+        'bearbeiten_hinweis' => 'Jede Änderung wird mit Version und Grund festgehalten, alle Mitgestalter werden benachrichtigt.',
+
+        // Antragsseite
+        'details' => 'Details',
+        'diskussion' => 'Diskussion',
+        'historie' => 'Historie',
+        'status' => 'Status',
+        'version' => 'Version {v}',
+        'edits_anzeigen' => 'Edit-Historie anzeigen ({n} Änderungen)',
+        'edit_eine' => 'Edit-Historie anzeigen (1 Änderung)',
+        'zeitplan' => 'Zeitplan',
+        'z_erstellt' => 'Erstellt',
+        'z_diskussion' => 'Zur Diskussion gestellt',
+        'z_gestartet' => 'Abstimmung gestartet',
+        'z_endet' => 'Abstimmung endet',
+        'z_entschieden' => 'Entschieden',
+        'z_archiviert' => 'Archiviert',
+        'z_zurueckgezogen' => 'Zurückgezogen',
+        'k_diskussion' => 'Zur Diskussion stellen',
+        'k_bearbeiten' => 'Bearbeiten',
+        'k_loeschen' => 'Entwurf löschen',
+        'k_zurueckziehen' => 'Zurückziehen',
+        'k_starten' => 'Abstimmung starten',
+        'k_archivieren' => 'Archivieren',
+        'f_diskussion' => 'Antrag zur Diskussion stellen? Danach sehen ihn alle Mitgestalter des Kreises und werden benachrichtigt.',
+        'f_loeschen' => 'Diesen Entwurf endgültig löschen?',
+        'f_zurueckziehen' => 'Antrag zurückziehen? Er bleibt sichtbar, mit dem Vermerk „Zurückgezogen“. Das lässt sich nicht rückgängig machen.',
+        'f_starten' => 'Abstimmung jetzt starten? Sie läuft 7 Tage. Danach lässt sich der Text NICHT mehr ändern, und wer erst später dem Kreis beitritt, stimmt nicht mit.',
+        'f_archivieren' => 'Antrag archivieren?',
+        'entwurf_nur_du' => 'Entwurf – nur du siehst ihn.',
+        'zurueckgezogen_hinweis' => 'Dieser Antrag wurde zurückgezogen.',
+
+        // Abstimmen
+        'abstimmen' => 'Abstimmen',
+        'ja' => 'Ja', 'nein' => 'Nein', 'enthaltung' => 'Enthaltung',
+        'begruendung' => 'Begründung (optional)',
+        'begruendung_platzhalter' => 'Warum stimmst du so?',
+        'stimme_abgeben' => 'Stimme abgeben',
+        'stimme_aktualisieren' => 'Stimme aktualisieren',
+        'schon_abgestimmt' => 'Du hast bereits abgestimmt — du kannst deine Wahl noch ändern.',
+        'deine_stimme' => 'Deine Stimme: {wahl}',
+        'zaehler' => '{n} von {m} Mitgestaltern haben abgestimmt (Quorum: 50 %)',
+        'spaeter_beigetreten' => 'Du warst beim Start dieser Abstimmung noch nicht als Mitgestalter eingetragen. Deine Stimme wird deshalb nicht gezählt.',
+        'nicht_mitglied_sicht' => 'Du bist kein Mitgestalter dieses Kreises. Du siehst nur die Summen.',
+        'stimme_gespeichert' => 'Deine Stimme ist gespeichert.',
+        'wahl_fehlt' => 'Bitte wähle Ja, Nein oder Enthaltung.',
+
+        // Ergebnis
+        'ergebnis' => 'Ergebnis',
+        'e_approved' => 'Angenommen',
+        'e_rejected' => 'Abgelehnt',
+        'e_invalid' => 'Ungültig',
+        'e_offen' => 'noch offen',
+        'r_NO_VALID_VOTES' => 'Es wurden keine gültigen Stimmen abgegeben.',
+        'r_QUORUM_NOT_MET' => 'Das Quorum von 50 % wurde nicht erreicht.',
+        'r_ALL_ABSTAIN' => 'Es gab nur Enthaltungen.',
+        'r_TIE_REQUIRES_RUNOFF' => 'Gleichstand an der Spitze – eine Stichwahl ist nötig.',
+        'r_rejected_gleich' => 'Veränderung braucht klare Zustimmung.',
+        'beteiligung' => 'Beteiligung: {p} % ({n} Stimmen von {m} Stimmberechtigten)',
+        'beteiligung_eins' => 'Beteiligung: {p} % ({n} Stimme von {m} Stimmberechtigten)',
+        'beteiligung_eine_person' => 'Beteiligung: {p} % ({n} Stimme von 1 stimmberechtigten Person)',
+        'keine_stimmen' => 'Keine Stimmen abgegeben',
+        'stimmen_je' => 'Ja: {ja} · Nein: {nein} · Enthaltung: {enth}',
+        'wer_wie' => 'Wer hat wie abgestimmt',
+        'noch_niemand' => 'Noch hat niemand abgestimmt.',
+        'beschluss_hash' => 'Beschlussprotokoll {kurz}',
+
+        // Historie
+        'historie_hinweis' => 'Diese Historie ist unveränderlich — sie ist das Gedächtnis unserer Demokratie.',
+        'h_PROPOSAL_CREATED' => 'Antrag zur Diskussion gestellt',
+        'h_PROPOSAL_EDITED' => 'Antrag bearbeitet (Version {vb} → {va})',
+        'h_PROPOSAL_STATUS_CHANGED' => 'Status: {von} → {nach}',
+        'h_PROPOSAL_WITHDRAWN' => 'Antrag zurückgezogen',
+        'h_VOTE_CAST' => 'Stimme abgegeben',
+        'h_VOTE_CHANGED' => 'Stimme geändert',
+        'h_RESULT_CALCULATED' => 'Ergebnis ausgezählt: {ergebnis}',
+        'h_PROPOSAL_ARCHIVED' => 'Antrag archiviert',
+        'h_sonst' => '{typ}',
+        'edit_verlauf' => 'Bearbeitungsverlauf',
+        'edit_grund' => 'Grund: {grund}',
+        'edit_vorher' => 'Vorher',
+        'edit_nachher' => 'Nachher',
+
+        // Einstellungen
+        'einst_titel' => 'Agora-Einstellungen des Kreises',
+        'einst_warte' => 'Wartezeit in Tagen',
+        'einst_warte_hilfe' => 'Gilt doppelt: Neue Mitgestalter dürfen erst nach so vielen Tagen Anträge stellen, und eine Abstimmung darf erst starten, wenn die Diskussion so lange lief. 0 = keine Wartezeit.',
+        'einst_nur_gruender' => 'Diese Einstellungen ändert nur die Person, der der Kreis gehört.',
+        'speichern' => 'Speichern',
+        'gespeichert' => 'Gespeichert.',
+
+        // Regeln/Fehler
+        'nur_mitgestalter' => 'Das dürfen nur bestätigte Mitgestalter dieses Kreises.',
+        'noch_warten_anlegen' => 'In diesem Kreis dürfen Mitgestalter erst nach {n} Tagen Anträge stellen.',
+        'noch_warten_starten' => 'Die Diskussion muss in diesem Kreis mindestens {n} Tage laufen. Die Abstimmung kann ab {wann} starten.',
+        'nicht_erlaubt' => 'Dieser Schritt ist für dich oder in diesem Zustand nicht möglich.',
+        'nicht_stimmberechtigt' => 'Du bist in dieser Abstimmung nicht stimmberechtigt, oder sie ist schon beendet.',
+
+        // Benachrichtigungen (Uebergabe Abschnitt 11)
+        'n_AntragNeu' => 'Neuer Antrag: {wer}: {titel}',
+        'n_AntragBearbeitet' => 'Antrag bearbeitet: {wer} hat {titel} bearbeitet',
+        'n_AbstimmungGestartet' => '🗳️ Abstimmung gestartet: {titel}',
+        'n_AbstimmungBeendet' => 'Abstimmung beendet: {titel}: {ergebnis}',
+    ];
+
+    public static function t(string $schluessel, array $werte = []): string
+    {
+        $tabelle = self::DE;   // Etappe 5: Sprache waehlen (substr(Yii::$app->language, 0, 2))
+        $text = $tabelle[$schluessel] ?? $schluessel;
+        return $werte === [] ? $text : strtr($text, array_map('strval', $werte));
+    }
+
+    public static function status(string $status): string
+    {
+        return self::t('st_' . $status);
+    }
+
+    public static function ergebnis(Antrag $a): string
+    {
+        return $a->resultSummary === null ? self::t('e_offen') : self::t('e_' . $a->resultSummary);
+    }
+
+    public static function sprache(): string
+    {
+        return substr((string)Yii::$app->language, 0, 2);
+    }
+}

@@ -1,0 +1,8 @@
+{
+    "id": "nexus-agora",
+    "name": "N.E.X.U.S. Agora",
+    "description": "Formal decisions of a space (community): proposals with discussion, a fixed 7-day vote with 50 % quorum, transparent results, an immutable history and a decision record. Ported from the N.E.X.U.S. OneApp (liquid democracy).",
+    "keywords": ["proposals", "voting", "liquid democracy", "decisions", "nexus"],
+    "version": "1.0.0",
+    "humhub": { "minVersion": "1.18" }
+}

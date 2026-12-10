@@ -1,0 +1,58 @@
+<?php
+
+use humhub\helpers\Html;
+use humhub\modules\space\models\Space;
+use nexus\modules\agora\models\Antrag;
+use nexus\modules\agora\services\Texte;
+
+/* @var $kreis Space */
+/* @var $a Antrag */
+
+$inDiskussion = !$a->isNewRecord && $a->status === Antrag::DISCUSSION;
+$ziel = $inDiskussion
+    ? $kreis->createUrl('/nexus-agora/agora/bearbeiten', ['id' => $a->id])
+    : $kreis->createUrl('/nexus-agora/agora/speichern', ['id' => $a->isNewRecord ? 0 : $a->id]);
+$titel = $a->isNewRecord ? Texte::t('neuer_antrag') : ($inDiskussion ? Texte::t('antrag_bearbeiten') : Texte::t('entwurf_bearbeiten'));
+$zurueck = $a->isNewRecord ? $kreis->createUrl('/nexus-agora/agora/index') : $a->getUrl();
+?>
+<div class="panel panel-default nx-agora">
+    <div class="panel-body">
+        <?= $this->render('_kopf', ['kreis' => $kreis, 'titel' => $titel, 'knoepfe' => null]) ?>
+        <?= Html::beginForm($ziel, 'post') ?>
+            <div class="mb-3">
+                <label class="form-label" for="ag-titel"><?= Html::encode(Texte::t('titel')) ?> *</label>
+                <input id="ag-titel" class="form-control" name="Antrag[title]" maxlength="190" required value="<?= Html::encode($a->title) ?>">
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="ag-text"><?= Html::encode(Texte::t('beschreibung')) ?> *</label>
+                <textarea id="ag-text" class="form-control" name="Antrag[description]" rows="10" required><?= Html::encode($a->description) ?></textarea>
+            </div>
+            <?php if ($inDiskussion) : ?>
+                <div class="mb-3">
+                    <label class="form-label" for="ag-grund"><?= Html::encode(Texte::t('grund')) ?></label>
+                    <input id="ag-grund" class="form-control" name="grund" maxlength="500">
+                </div>
+                <p class="nx-ag-klein"><?= Html::encode(Texte::t('bearbeiten_hinweis')) ?></p>
+                <button class="btn btn-primary" type="submit"><?= Html::encode(Texte::t('aenderung_speichern')) ?></button>
+            <?php else : ?>
+                <div class="mb-3">
+                    <label class="form-label" for="ag-kat"><?= Html::encode(Texte::t('kategorie')) ?></label>
+                    <select id="ag-kat" class="form-select form-control" name="Antrag[category]">
+                        <option value=""><?= Html::encode(Texte::t('kategorie_keine')) ?></option>
+                        <?php foreach (Antrag::KATEGORIEN as $k => $symbol) : ?>
+                            <option value="<?= $k ?>"<?= $a->category === $k ? ' selected' : '' ?>><?= $symbol ?> <?= Html::encode(Texte::t('kat_' . $k)) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <fieldset class="mb-3">
+                    <legend class="form-label" style="font-size:inherit"><?= Html::encode(Texte::t('abstimmungsart')) ?></legend>
+                    <label><input type="radio" name="Antrag[votingMode]" value="YES_NO_ABSTAIN" checked> <?= Html::encode(Texte::t('art_YES_NO_ABSTAIN')) ?></label>
+                    <p class="nx-ag-klein"><?= Html::encode(Texte::t('art_spaeter')) ?></p>
+                </fieldset>
+                <p class="nx-ag-hinweis"><?= Html::encode(Texte::t('entwurf_hinweis')) ?></p>
+                <button class="btn btn-primary" type="submit"><?= Html::encode(Texte::t('als_entwurf')) ?></button>
+            <?php endif; ?>
+            <?= Html::a(Html::encode(Texte::t('abbrechen')), $zurueck, ['class' => 'btn btn-light']) ?>
+        <?= Html::endForm() ?>
+    </div>
+</div>
