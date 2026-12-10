@@ -22,7 +22,7 @@ class Module extends BaseModule
 {
     /*
      * Einstellungen / settings: protected/config/common.php
-     *   'modules' => ['nexus-marktplatz' => ['kreis' => 32]]
+     *   'modules' => ['nexus-marktplatz' => ['kreis' => 32, 'webseiten' => ['https://www.example.org']]]
      */
 
     /** @var int|null Space-ID des Marktplatz-Kreises (Pflicht -- ohne sie bleibt der Marktplatz aus) */
@@ -34,6 +34,10 @@ class Module extends BaseModule
     /** @var int[] Sortierzahlen-Bereich der Orts-Kreise, in denen eine Anzeige zusaetzlich erscheinen kann */
     public $ortsKreisSortierung = [200, 299];
 
+    /** @var string[] Webseiten, die das oeffentliche Schaufenster im Browser abrufen duerfen (CORS), z. B. https://www.example.org */
+    public $webseiten = [];
+
+    public const MAX_ABOS = 10;
     public const LAUFZEIT_TAGE = 30;
     public const MAX_LAUFZEIT_TAGE = 90;
     public const ERINNERN_TAGE = 3;

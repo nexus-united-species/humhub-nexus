@@ -151,3 +151,5 @@
 .nx-mk [hidden], .nx-mk-kachel [hidden] { display: none !important; }
 .nx-mk-folie-bild.nx-mk-ohne-bild { display: flex; aspect-ratio: 16 / 10; }
 .nx-mk-karte-link, .nx-mk-karte-link:hover, .nx-mk-folie, .nx-mk-folie:hover { text-decoration: none; }
+
+.nx-mk-abo-zeile { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 0 0 12px; }

@@ -5,12 +5,14 @@ namespace nexus\modules\marktplatz\controllers;
 use humhub\components\Controller;
 use humhub\modules\space\models\Space;
 use humhub\modules\user\models\User;
+use nexus\modules\marktplatz\models\Abo;
 use nexus\modules\marktplatz\models\Anzeige;
 use nexus\modules\marktplatz\models\Bild;
 use nexus\modules\marktplatz\models\Kategorie;
 use nexus\modules\marktplatz\models\Merk;
 use nexus\modules\marktplatz\models\Waehrung;
 use nexus\modules\marktplatz\Module;
+use nexus\modules\marktplatz\services\Abos;
 use nexus\modules\marktplatz\services\Bilder;
 use nexus\modules\marktplatz\services\Fehler;
 use nexus\modules\marktplatz\services\Markt;
@@ -139,6 +141,9 @@ class MarktController extends Controller
         } catch (Fehler $e) {
             return $this->render('formular', $this->formularDaten($id ? $this->anzeigeOder404($id) : null, $daten, $e->getMessage()));
         }
+        if (!$id) {
+            Abos::melden($a);
+        }
         return $this->zurueck(Texte::t($id ? 'gespeichert' : 'aufgegeben'), ['anzeige', 'id' => $a->id]);
     }
 
@@ -226,6 +231,31 @@ class MarktController extends Controller
         return $this->zurueck(Texte::t('eingeblendet_ok'), ['anzeige', 'id' => $id]);
     }
 
+    /** Suchauftrag aus den aktuellen Filtern der Uebersicht */
+    public function actionAbo()
+    {
+        $this->forcePostRequest();
+        $f = (array)Yii::$app->request->post('Filter', []);
+        try {
+            Abos::anlegen($this->ich(), $f);
+        } catch (Fehler $e) {
+            return $this->zurueck($e->getMessage(), ['meine', '#' => 'suchauftraege'], true);
+        }
+        return $this->zurueck(Texte::t('abo_gespeichert'), ['meine', '#' => 'suchauftraege']);
+    }
+
+    public function actionAboLoeschen(int $id)
+    {
+        $this->forcePostRequest();
+        $abo = Abo::findOne(['id' => $id]) ?? throw new NotFoundHttpException();
+        try {
+            Abos::loeschen($abo, $this->ich());
+        } catch (Fehler $e) {
+            return $this->zurueck($e->getMessage(), ['meine'], true);
+        }
+        return $this->zurueck(Texte::t('abo_geloescht'), ['meine', '#' => 'suchauftraege']);
+    }
+
     public function actionMeine()
     {
         $ich = $this->ich();
@@ -237,6 +267,7 @@ class MarktController extends Controller
                 fn(Anzeige $a) => Rechte::darfSehen($a, $ich)
             )),
             'gemerkt' => $merk,
+            'abos' => Abo::find()->where(['user_id' => $ich->id])->orderBy(['erstellt_am' => SORT_DESC])->all(),
             'meldung' => Yii::$app->session->getFlash(self::FLASH),
         ]);
     }

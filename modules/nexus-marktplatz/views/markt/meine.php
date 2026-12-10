@@ -4,11 +4,13 @@
  * @var $eigene nexus\modules\marktplatz\models\Anzeige[]
  * @var $gemerkte nexus\modules\marktplatz\models\Anzeige[]
  * @var $gemerkt int[]
+ * @var $abos nexus\modules\marktplatz\models\Abo[]
  * @var $meldung array|null
  */
 
 use humhub\helpers\Html;
 use nexus\modules\marktplatz\models\Anzeige;
+use nexus\modules\marktplatz\services\Abos;
 use nexus\modules\marktplatz\services\Darstellung;
 use nexus\modules\marktplatz\services\Texte;
 use yii\helpers\Url;
@@ -51,6 +53,23 @@ $csrf = Html::hiddenInput(Yii::$app->request->csrfParam, Yii::$app->request->csr
                 </div>
             <?php endforeach; ?>
         </div>
+    <?php endif; ?>
+
+    <h2 id="suchauftraege">🔔 <?= Html::encode(Texte::t('abo_titel')) ?></h2>
+    <p class="nx-mk-leise"><?= Html::encode(Texte::t('abo_erklaerung')) ?></p>
+    <?php if ($abos === []) : ?>
+        <p class="nx-mk-leise"><?= Html::encode(Texte::t('abo_leer')) ?></p>
+    <?php else : ?>
+        <ul class="nx-mk-verw-liste">
+            <?php foreach ($abos as $abo) : ?>
+                <li>
+                    <?= Html::encode(Abos::beschreibung($abo)) ?>
+                    <form method="post" action="<?= Html::encode(Url::to(['/nexus-marktplatz/markt/abo-loeschen', 'id' => $abo->id])) ?>" class="nx-mk-inline">
+                        <?= $csrf ?><button type="submit" class="btn btn-sm btn-default">✕ <?= Html::encode(Texte::t('abo_loeschen')) ?></button>
+                    </form>
+                </li>
+            <?php endforeach; ?>
+        </ul>
     <?php endif; ?>
 
     <h2>★ <?= Html::encode(Texte::t('merkliste')) ?></h2>

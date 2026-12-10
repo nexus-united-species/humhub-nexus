@@ -221,7 +221,14 @@ class Texte
     /** @return array<string, array<string, string>> */
     private static function alle(): array
     {
-        return self::TEXTE + TexteUebersetzt::TEXTE;
+        static $alle = null;
+        if ($alle === null) {
+            $alle = self::TEXTE + TexteUebersetzt::TEXTE;
+            foreach (TexteStufe2::TEXTE as $sprache => $texte) {
+                $alle[$sprache] = $texte + ($alle[$sprache] ?? []);
+            }
+        }
+        return $alle;
     }
 
     public static function datum(?string $datum): string

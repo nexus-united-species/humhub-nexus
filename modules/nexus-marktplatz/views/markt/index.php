@@ -100,6 +100,17 @@ if ($ansicht === 'karte' && $karteMoeglich) {
         <?php endif; ?>
     </div>
 
+    <form method="post" action="<?= Html::encode(Url::to(['/nexus-marktplatz/markt/abo'])) ?>" class="nx-mk-abo-zeile">
+        <?= Html::hiddenInput(Yii::$app->request->csrfParam, Yii::$app->request->csrfToken) ?>
+        <?php foreach (['art', 'kategorie', 'waehrung', 'q', 'ort', 'lat', 'lng', 'km'] as $feld) : ?>
+            <?php if (isset($filter[$feld]) && $filter[$feld] !== '' && $filter[$feld] !== 0) : ?>
+                <input type="hidden" name="Filter[<?= $feld ?>]" value="<?= Html::encode((string)$filter[$feld]) ?>">
+            <?php endif; ?>
+        <?php endforeach; ?>
+        <button type="submit" class="btn btn-sm btn-default">🔔 <?= Html::encode(Texte::t('abo_knopf')) ?></button>
+        <span class="nx-mk-leise"><?= Html::encode(Texte::t('abo_hilfe')) ?></span>
+    </form>
+
     <?php if ($treffer === []) : ?>
         <div class="nx-mk-leer">
             <p><?= Html::encode(Texte::t($basis === [] ? 'leer' : 'leer_filter')) ?></p>
