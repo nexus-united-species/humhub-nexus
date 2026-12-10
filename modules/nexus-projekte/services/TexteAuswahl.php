@@ -10,7 +10,7 @@ class TexteAuswahl
     public const TEXTE = [
         'de' => [
             'auswahl' => 'Bild-Auswahl',
-            'auswahl_erklaerung' => 'Jedes Mitglied kann Entwürfe einstellen. Danach wird abgestimmt.',
+            'auswahl_erklaerung' => 'Jeder Mitgestalter kann Entwürfe einstellen. Danach wird abgestimmt.',
             'auswahl_erklaerung_abstimmung' => 'Sag zu jedem Entwurf deine Meinung. Gewählt wird der Entwurf ohne schwerwiegenden Einwand mit den meisten Zustimmungen.',
             'auswahl_keine' => 'Noch keine Entwürfe.',
             'auswahl_hochladen' => 'Entwurf einstellen (Bild: JPG, PNG, GIF oder WebP)',
@@ -32,7 +32,7 @@ class TexteAuswahl
             'auswahl_art' => 'Art der Kachel',
             'auswahl_art_aufgabe' => 'Aufgabe',
             'auswahl_art_auswahl' => 'Bild-Auswahl (mehrere Entwürfe, Abstimmung je Entwurf)',
-            'auswahl_art_hilfe' => 'Bei einer Bild-Auswahl stellen Mitglieder Entwürfe A, B, C … ein, und zu jedem wird im Konsent abgestimmt.',
+            'auswahl_art_hilfe' => 'Bei einer Bild-Auswahl stellen Mitgestalter Entwürfe A, B, C … ein, und zu jedem wird im Konsent abgestimmt.',
             'auswahl_leer' => 'Zur Abstimmung braucht es mindestens einen Entwurf.',
             'auswahl_nur_bilder' => 'Nur Bilder (JPG, PNG, GIF oder WebP) können Entwürfe sein.',
             'auswahl_voll' => 'Mehr Entwürfe gehen nicht (höchstens 26).',

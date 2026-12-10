@@ -11,7 +11,7 @@ use nexus\modules\finanzen\services\Stand;
 use nexus\modules\finanzen\services\Texte;
 use Yii;
 
-/** Die Ampel fuer alle angemeldeten Mitglieder -- nur Summen, nie Namen von Unterstuetzern. */
+/** Die Ampel fuer alle angemeldeten Mitgestalter -- nur Summen, nie Namen von Unterstuetzern. */
 class AmpelController extends Controller
 {
     protected function getAccessRules()

@@ -49,7 +49,7 @@ class Texte
         'loeschen_frage' => ['de' => 'Diesen Eintrag wirklich löschen?', 'en' => 'Really delete this entry?', 'es' => '¿Borrar esta entrada?'],
         'geloescht' => ['de' => 'Eintrag gelöscht.', 'en' => 'Entry deleted.', 'es' => 'Entrada borrada.'],
         'freigabe_link' => ['de' => 'Stunden freigeben', 'en' => 'Approve hours', 'es' => 'Aprobar horas'],
-        'kein_kreis' => ['de' => 'Du bist noch in keinem Kreis Mitglied. Tritt zuerst einem Kreis bei, dann kannst du Stunden eintragen.', 'en' => 'You are not a member of any circle yet. Join a circle first, then you can enter hours.', 'es' => 'Aún no eres miembro de ningún círculo. Únete primero a uno para poder anotar horas.'],
+        'kein_kreis' => ['de' => 'Du bist noch in keinem Kreis Mitgestalter. Tritt zuerst einem Kreis bei, dann kannst du Stunden eintragen.', 'en' => 'You are not a member of any circle yet. Join a circle first, then you can enter hours.', 'es' => 'Aún no eres miembro de ningún círculo. Únete primero a uno para poder anotar horas.'],
     ];
 
     /** Russisch (seit 29.10.2026): eigene Tabelle, die drei anderen Sprachen bleiben unberuehrt. */

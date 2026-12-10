@@ -15,12 +15,12 @@ use nexus\modules\projekte\services\Texte;
  * Wird je Kreis eingeschaltet (Kreis -> Einstellungen -> Module), wie Wiki oder Kalender.
  *
  * Rollen (services/Rechte.php):
- * - Projekt anlegen: Kreis-Admins (mit 'projektAnlegen' => 'mitglieder' alle Mitglieder)
+ * - Projekt anlegen: Kreis-Admins (mit 'projektAnlegen' => 'mitglieder' alle Mitgestalter)
  * - Projektleitung (eine Person je Projekt) und Kreis-Admins: Kacheln anlegen, zuweisen, verschieben
  * - Verantwortliche einer Kachel: sie bearbeiten und bis "Zur Abstimmung" schieben
- * - Mitglieder des Kreises: "Das uebernehme ich", Teilschritte abhaken (wenn beteiligt), abstimmen
+ * - Mitgestalter des Kreises: "Das uebernehme ich", Teilschritte abhaken (wenn beteiligt), abstimmen
  *
- * Bewusst einfach gehalten: Die HumHub-Aufgaben waren fuer viele Mitglieder zu abstrakt
+ * Bewusst einfach gehalten: Die HumHub-Aufgaben waren fuer viele Mitgestalter zu abstrakt
  * (Listen, Status, "Aufgabe starten"). Hier gibt es genau eine verantwortliche Person je Kachel und
  * Knoepfe statt Ziehen und Ablegen -- das funktioniert auch auf dem Handy.
  */

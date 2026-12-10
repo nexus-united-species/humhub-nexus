@@ -59,7 +59,7 @@ class Texte
         'zum_profil' => ['de' => 'Zum Profil', 'en' => 'Open profile', 'es' => 'Ver perfil'],
         'sucht_box_titel' => ['de' => 'Du suchst Mitwirkende in deiner Region?', 'en' => 'Looking for people in your region?', 'es' => '¿Buscas compañeros en tu región?'],
         'sucht_box_text' => [
-            'de' => 'Setz dich selbst auf die Karte. So sehen andere Mitglieder, dass in deiner Gegend jemand eine Gemeinschaft aufbauen möchte – und können sich bei dir melden.',
+            'de' => 'Setz dich selbst auf die Karte. So sehen andere Mitgestalter, dass in deiner Gegend jemand eine Gemeinschaft aufbauen möchte – und können sich bei dir melden.',
             'en' => 'Put yourself on the map. Other members will see that someone in your area wants to build a community – and can get in touch with you.',
             'es' => 'Ponte en el mapa. Así otros miembros verán que en tu zona alguien quiere crear una comunidad y podrán escribirte.'],
         'sucht_box_knopf' => ['de' => 'Mich auf die Karte setzen', 'en' => 'Put me on the map', 'es' => 'Ponerme en el mapa'],
@@ -71,7 +71,7 @@ class Texte
             'es' => '¿Quieres crear una comunidad en tu zona y buscas a otras personas? Indica aquí tu localidad y aparecerás en el mapa.'],
         's_sichtbar_titel' => ['de' => 'Wer sieht das?', 'en' => 'Who can see this?', 'es' => '¿Quién lo ve?'],
         's_sichtbar' => [
-            'de' => 'Alle angemeldeten Mitglieder sehen deinen Namen, den Ort und deinen Text. Besucher ohne Anmeldung sehen dich nicht. Der Punkt zeigt nur die Ortsmitte, nie deine Adresse. Du kannst den Eintrag jederzeit löschen.',
+            'de' => 'Alle angemeldeten Mitgestalter sehen deinen Namen, den Ort und deinen Text. Besucher ohne Anmeldung sehen dich nicht. Der Punkt zeigt nur die Ortsmitte, nie deine Adresse. Du kannst den Eintrag jederzeit löschen.',
             'en' => 'All signed-in members see your name, the town and your text. Visitors who are not signed in do not see you. The marker only shows the town centre, never your address. You can delete the entry at any time.',
             'es' => 'Todos los miembros que han iniciado sesión ven tu nombre, la localidad y tu texto. Los visitantes sin sesión no te ven. El punto solo marca el centro de la localidad, nunca tu dirección. Puedes borrar la entrada cuando quieras.'],
         's_mein' => ['de' => 'Mein Eintrag', 'en' => 'My entry', 'es' => 'Mi entrada'],

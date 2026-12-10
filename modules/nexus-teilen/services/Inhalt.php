@@ -71,21 +71,21 @@ class Inhalt
         return $user !== null && $user->isSystemAdmin();
     }
 
-    /** Nach diesen Woertern steht im Deutschen der Dativ: "von einem Mitglied", nicht "von ein Mitglied". */
+    /** Nach diesen Woertern steht im Deutschen der Dativ: "von einem Mitgestalter", nicht "von ein Mitgestalter". */
     private const DATIV_WOERTER = [
         'von', 'mit', 'bei', 'nach', 'aus', 'zu', 'seit', 'gegenüber', 'dank', 'außer', 'samt', 'nebst', 'entgegen',
     ];
 
-    /** "vom/zum/beim @Name" wird zu "von/zu/bei einem Mitglied" -- "vom einem" waere falsch. */
+    /** "vom/zum/beim @Name" wird zu "von/zu/bei einem Mitgestalter" -- "vom einem" waere falsch. */
     private const VERSCHMOLZEN = ['vom' => 'von', 'zum' => 'zu', 'beim' => 'bei'];
 
     /**
      * Erwaehnungen ("@Name", im Text als [Name](mention:guid "/u/...")) werden fuer die
-     * Oeffentlichkeit zu "ein Mitglied" -- wer erwaehnt wurde, hat der Veroeffentlichung nicht
+     * Oeffentlichkeit zu "ein Mitgestalter" -- wer erwaehnt wurde, hat der Veroeffentlichung nicht
      * zugestimmt. Laeuft NACH der Uebersetzung, damit auch uebersetzte Texte erfasst sind.
      *
      * Mit $einemMitglied wird nach Dativ-Woertern diese Form eingesetzt (Deutsch; vorher stand im
-     * Schaufenster "von ein Mitglied"). Am Satzanfang wird der erste Buchstabe gross.
+     * Schaufenster "von ein Mitgestalter"). Am Satzanfang wird der erste Buchstabe gross.
      */
     public static function anonymisieren(string $markdown, string $einMitglied, ?string $einemMitglied = null): string
     {
@@ -121,8 +121,8 @@ class Inhalt
     }
 
     /**
-     * Namen von Mitgliedern, die einfach so im Text stehen (ohne @). Die erkennt keine Maschine
-     * sicher als "Person" -- deshalb nur ein Abgleich mit den Namen aller Mitglieder, und der
+     * Namen von Mitgestaltern, die einfach so im Text stehen (ohne @). Die erkennt keine Maschine
+     * sicher als "Person" -- deshalb nur ein Abgleich mit den Namen aller Mitgestalter, und der
      * Admin entscheidet in der Vorschau. Vornamen erst ab 3 Buchstaben.
      *
      * @return string[]

@@ -14,7 +14,7 @@ use yii\web\UploadedFile;
 
 /**
  * Eine Support-Anfrage anlegen: Zeile in nexus_hilfe_anfrage (Nummer), Beitrag im privaten Kreis
- * "Support-Team" (Absender Nova), Portal-Nachricht an jedes Team-Mitglied (mit E-Mail) und -- wenn
+ * "Support-Team" (Absender Nova), Portal-Nachricht an jedes Team-Mitgestalter (mit E-Mail) und -- wenn
  * gewuenscht -- Eingangsbestaetigung an den Menschen. Auch Nova ruft das auf (Weitergabe).
  */
 class Support

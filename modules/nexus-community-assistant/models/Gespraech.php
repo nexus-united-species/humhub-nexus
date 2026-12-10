@@ -5,7 +5,7 @@ namespace nexus\modules\communityAssistant\models;
 use humhub\components\ActiveRecord;
 
 /**
- * Ein Gespraech eines Mitglieds mit Nova (Seite "Nova – Gespraeche"). Gehoert genau einem Menschen.
+ * Ein Gespraech eines Mitgestalters mit Nova (Seite "Nova – Gespraeche"). Gehoert genau einem Menschen.
  *
  * @property int $id
  * @property int $user_id

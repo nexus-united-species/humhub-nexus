@@ -201,7 +201,7 @@ $quellen = ['ueberweisung' => 'Überweisung', 'stripe' => 'Stripe (direkt, nicht
 
         <?php /* ── Rueckblick ── */ ?>
         <h2 id="rueckblick">5. Monatsrückblick <?= Html::encode(Geld::monatName($monat)) ?></h2>
-        <p class="nx-fin-leise">Ein paar verständliche Sätze für alle Mitglieder: Was kam herein, was wurde gedeckt, was fehlt, was wurde umgesetzt. Erscheint auf der Ampel-Seite unter diesem Monat.</p>
+        <p class="nx-fin-leise">Ein paar verständliche Sätze für alle Mitgestalter: Was kam herein, was wurde gedeckt, was fehlt, was wurde umgesetzt. Erscheint auf der Ampel-Seite unter diesem Monat.</p>
         <?= Html::beginForm(Url::to(['rueckblick']), 'post') ?>
             <?= Html::hiddenInput('monat', $monat) ?>
             <textarea class="form-control" name="text" rows="5" maxlength="10000" aria-label="Monatsrückblick"><?= Html::encode($rueckblick) ?></textarea>

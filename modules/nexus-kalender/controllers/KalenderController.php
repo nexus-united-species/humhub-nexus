@@ -111,7 +111,7 @@ class KalenderController extends Controller
         return $antwort->sendFile($pfad, $name, ['inline' => true, 'mimeType' => $typ]);
     }
 
-    /** @return Space[] Kreise, in denen die Person Mitglied ist und schreiben darf */
+    /** @return Space[] Kreise, in denen die Person Mitgestalter ist und schreiben darf */
     private function teilenKreise(): array
     {
         $kreise = Space::find()

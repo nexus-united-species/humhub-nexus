@@ -40,7 +40,7 @@ $this->registerJs(file_get_contents(dirname(__DIR__, 2) . '/resources/bestaetige
             Kosten in diesem Monat: <?= Html::encode(number_format(Gespraeche::monatsKosten(), 2, ',', '.')) ?> € von
             <?= Html::encode(number_format(Gespraeche::monatsgrenze(), 2, ',', '.')) ?> € –
             <a href="<?= Url::to(['quellen']) ?>">Welche Dokumente durchsucht Nova?</a>
-            <br>Die Gespräche selbst sieht hier niemand – nur das Mitglied, das sie führt.
+            <br>Die Gespräche selbst sieht hier niemand – nur der Mitgestalter, der sie führt.
         </p>
         <?= Html::beginForm(['gespraeche'], 'post') ?>
             <div class="mb-3">

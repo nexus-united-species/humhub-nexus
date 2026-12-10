@@ -65,7 +65,7 @@
             link.setAttribute('aria-label', T.verwalten);
             leiste.appendChild(link);
         }
-        // Zwischen Schreibfeld und Feed -- ohne Schreibfeld (Nicht-Mitglieder) direkt ueber dem Feed
+        // Zwischen Schreibfeld und Feed -- ohne Schreibfeld (Menschen außerhalb des Kreises) direkt ueber dem Feed
         var schreiben = document.querySelector('[data-stream-create-content]');
         if (schreiben && schreiben.parentNode) { schreiben.insertAdjacentElement('afterend', leiste); }
         else { feed.insertAdjacentElement('beforebegin', leiste); }

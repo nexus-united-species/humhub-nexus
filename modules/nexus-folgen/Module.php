@@ -12,12 +12,12 @@ use Yii;
  * Neue Konten folgen automatisch ausgewaehlten Kreisen (12.10.2026).
  *
  * Warum: Die Startseite ("Ueberblick") zeigt bei HumHub nur Beitraege aus Kreisen, in denen man
- * Mitglied ist oder denen man folgt. Die Arbeitskreise sind fuer alle Angemeldeten lesbar, aber ohne
+ * Mitgestalter ist oder denen man folgt. Die Arbeitskreise sind fuer alle Angemeldeten lesbar, aber ohne
  * Folgen bekam niemand mit, was dort passiert. Folgen heisst: Beitraege auf der Startseite sehen,
- * schreiben und kommentieren erst als Mitglied.
+ * schreiben und kommentieren erst als Mitgestalter.
  *
  * - Ohne Benachrichtigungen (Glocke/E-Mail) -- nur die Startseite.
- * - Mitglieder eines Kreises werden uebersprungen (HumHub laesst Mitglieder nicht zusaetzlich folgen).
+ * - Mitgestalter eines Kreises werden uebersprungen (HumHub laesst Mitgestalter nicht zusaetzlich folgen).
  * - Wer schon folgt, behaelt seine Einstellung (z. B. Benachrichtigungen an).
  * - Jeder kann im Kreis jederzeit "Nicht mehr folgen" klicken; fuer bestehende Konten wird das nicht
  *   rueckgaengig gemacht, solange niemand "php yii folgen/alle" erneut ausfuehrt.

@@ -85,7 +85,7 @@ class BenachrichtigungAnzeige
 
     /**
      * Erste Nachricht, die seit dem letzten Lesen dazugekommen ist (null = nichts Neues). Damit oeffnet sich
-     * eine Benachrichtigung bei der aeltesten neuen Meldung statt ganz unten: Wer z. B. "Neue Mitglieder"
+     * eine Benachrichtigung bei der aeltesten neuen Meldung statt ganz unten: Wer z. B. "Neue Mitgestalter"
      * oeffnet, liest von der ersten Neuanmeldung an nach unten (Wunsch der Admins, 09.12.2026).
      */
     private static function ersteNeue(int $nachrichtId): ?int

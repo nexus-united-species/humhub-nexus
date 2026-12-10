@@ -1,7 +1,7 @@
 <?php
 /**
  * Novas Begruessung (siehe services/WillkommensService.php). Alle 15 Minuten ueber den Timer
- * nexus-assistant-welcome: begruesst neue Mitglieder 3 Stunden nach dem ersten Betreten.
+ * nexus-assistant-welcome: begruesst neue Mitgestalter 3 Stunden nach dem ersten Betreten.
  *
  * Von Hand:
  *   --probe              nichts senden, nur die Texte zeigen (fuer die Faelligen bzw. --nachholen)

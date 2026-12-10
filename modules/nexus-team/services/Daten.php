@@ -31,7 +31,7 @@ class Daten
     }
 
     /**
-     * Ueberblick ueber ALLE Wochen: wie viele Mitglieder sind noch nicht begruesst, und in welchen Wochen?
+     * Ueberblick ueber ALLE Wochen: wie viele Mitgestalter sind noch nicht begruesst, und in welchen Wochen?
      * @return array{aelteste: int, gesamt: int, unbegruesst: int, wochen: array<int, int>} wochen = Woche => Anzahl ohne Begruessung
      */
     public static function neueUebersicht(): array
@@ -60,7 +60,7 @@ class Daten
     }
 
     /**
-     * Neue Mitglieder EINER Woche, neueste zuerst.
+     * Neue Mitgestalter EINER Woche, neueste zuerst.
      * @return array<int, array<string, mixed>>
      */
     public static function neueMitglieder(int $woche): array
@@ -302,7 +302,7 @@ class Daten
         return mb_strlen($text) > $max ? rtrim(mb_substr($text, 0, $max)) . ' …' : $text;
     }
 
-    /** Alle noch nicht begruessten Mitglieder einer Woche auf einmal als begruesst eintragen. @return int Anzahl */
+    /** Alle noch nicht begruessten Mitgestalter einer Woche auf einmal als begruesst eintragen. @return int Anzahl */
     public static function markiereWocheBegruesst(int $woche, int $vonId): int
     {
         $anzahl = 0;

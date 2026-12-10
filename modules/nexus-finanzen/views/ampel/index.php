@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Finanzierungs-Ampel fuer alle Mitglieder.
+ * Finanzierungs-Ampel fuer alle Mitgestalter.
  *
  * @var $stand nexus\modules\finanzen\services\Stand
  * @var $monat string

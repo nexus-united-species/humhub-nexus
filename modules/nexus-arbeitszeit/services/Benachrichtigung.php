@@ -10,7 +10,7 @@ use Throwable;
 use Yii;
 
 /**
- * Benachrichtigt ueber private Nachrichten des Assistenten -- die kennen die Mitglieder schon.
+ * Benachrichtigt ueber private Nachrichten des Assistenten -- die kennen die Mitgestalter schon.
  * Je Mensch EINE fortlaufende Unterhaltung pro Titel ("⏱ Arbeitsstunden zur Freigabe" bzw.
  * "⏱ Deine Arbeitsstunden"), nicht fuer jeden Eintrag eine neue -- sonst liefe das Postfach der
  * Admins voll. Ein fehlgeschlagener Versand darf das Eintragen/Freigeben nie verhindern.

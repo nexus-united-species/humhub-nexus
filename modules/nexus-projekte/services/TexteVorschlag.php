@@ -104,7 +104,7 @@ class TexteVorschlag
             'stellungnahmen' => 'Stellungnahmen',
             'runde_nr' => 'Runde %d',
             'regel_hinweis' => 'Entscheidung: %s · Runde: %d Tage',
-            'vorschlag_hinweis' => 'Jedes Mitglied kann Vorschläge einbringen – mit Textänderungen oder Dateien.',
+            'vorschlag_hinweis' => 'Jeder Mitgestalter kann Vorschläge einbringen – mit Textänderungen oder Dateien.',
             'entwuerfe' => 'Entwürfe & Bilder',
             'entwuerfe_leer' => 'Noch keine Entwürfe. Lade hier Bilder oder Dateien hoch – wer abstimmt, sieht sie dann direkt hier.',
             'entwuerfe_hochladen' => 'Entwurf hochladen (Bild, PDF, Word …)',

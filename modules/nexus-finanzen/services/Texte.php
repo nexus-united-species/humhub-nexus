@@ -5,7 +5,7 @@ namespace nexus\modules\finanzen\services;
 use Yii;
 
 /**
- * Texte der Ampel-Seite fuer alle Mitglieder (DE/EN/ES/RU/FR/NL/EL). Die Verwaltung (nur Finanzverantwortliche) ist deutsch.
+ * Texte der Ampel-Seite fuer alle Mitgestalter (DE/EN/ES/RU/FR/NL/EL). Die Verwaltung (nur Finanzverantwortliche) ist deutsch.
  */
 class Texte
 {

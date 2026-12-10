@@ -21,7 +21,7 @@ $this->title = 'Nova – durchsuchte Dokumente';
         <?php if ($fehler) : ?>
             <div class="alert alert-danger">Das Cockpit hat nicht geantwortet: <?= Html::encode($fehler) ?></div>
         <?php endif; ?>
-        <p class="text-muted">Dazu kommen die Wissensbereiche des Portals (nur, was das Mitglied selbst lesen darf) und das Portal-Handbuch.
+        <p class="text-muted">Dazu kommen die Wissensbereiche des Portals (nur, was der Mitgestalter selbst lesen darf) und das Portal-Handbuch.
             Gesprächsprotokolle, Telegram, KI-Exporte, Presse und Kreis 0 sind nie dabei.</p>
         <h5>Freigegeben (<?= count($quellen['freigegeben']) ?>)</h5>
         <table class="table table-condensed table-sm">

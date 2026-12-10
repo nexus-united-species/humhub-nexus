@@ -4,7 +4,7 @@ use humhub\components\Migration;
 
 /**
  * Unterhaltungen, die Benachrichtigung::senden angelegt hat, bekommen kein Antwortfeld mehr, sondern
- * Knoepfe ("In der Kachel antworten", "<Name> direkt schreiben") -- Mitglieder antworteten dort laufend,
+ * Knoepfe ("In der Kachel antworten", "<Name> direkt schreiben") -- Mitgestalter antworteten dort laufend,
  * die Antwort landete beim Assistenten statt bei der gemeinten Person (Josh, 04.11.2026).
  *
  * - nexus_benachrichtigung: welche Unterhaltung eine Benachrichtigung ist

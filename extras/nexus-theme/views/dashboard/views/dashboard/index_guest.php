@@ -6,7 +6,7 @@
  *
  * Grund: Die HumHub-Standardansicht fuer Gaeste zeigte eine leere
  * "Keine oeffentlichen Inhalte gefunden!"-Box PLUS eine Seitenleiste mit
- * echten Mitgliederfotos/-namen ("Neue Mitglieder", "Aktivste Benutzer") --
+ * echten Fotos von Mitgestaltern/-namen ("Neue Mitgestalter", "Aktivste Benutzer") --
  * fuer JEDEN anonymen Besucher sichtbar, auch Suchmaschinen. Josh' Kritik
  * 13.09.2026: das ist weder einladend noch datenschutzfreundlich richtig.
  *
@@ -14,7 +14,7 @@
  * Text inkl. der Bedeutung von N.E.X.U.S., und die zwei Knoepfe aus
  * accountTopMenu.php -- diesmal gross und zentriert. KEIN
  * DashboardContent::widget() und KEIN Sidebar::widget() mehr -- damit
- * verschwinden automatisch auch alle Mitglieder-Widgets von dieser Seite,
+ * verschwinden automatisch auch alle Mitgestalter-Widgets von dieser Seite,
  * ohne sie einzeln suchen und ausblenden zu muessen.
  *
  * Die zugehoerige Anpassung an der Navigationsleiste (fuer Gaeste auf
@@ -68,7 +68,7 @@ $texte = [
         'anmelden' => 'Anmelden',
         'registrieren' => 'Registrieren',
         'hilfe' => '❓ Probleme bei der Anmeldung oder Registrierung? Hier gibt es Hilfe',
-        'hinweis' => 'Schon Mitglied? Dann links <strong>Anmelden</strong>. Neu hier? Dann rechts <strong>Registrieren</strong> — in wenigen Schritten bist du dabei.',
+        'hinweis' => 'Schon Mitgestalter? Dann links <strong>Anmelden</strong>. Neu hier? Dann rechts <strong>Registrieren</strong> — in wenigen Schritten bist du dabei.',
         'telegram' => ['Telegram Kanal', 'https://t.me/NexusProjectOfficial'],
         'amazon' => 'https://amzn.eu/d/eWMNOTG',
         'datenschutz' => ['Datenschutz', 'https://www.nexus-terminal.org/datenschutz.html'],

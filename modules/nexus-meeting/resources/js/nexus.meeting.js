@@ -49,7 +49,7 @@
     var TUER_TEXTE = {
         de: { offeneTuer: 'Offene Tür', istDa: '%s ist gerade da', kommRein: 'komm einfach rein', klopfAn: 'klopf an – du wirst hereingelassen',
               reinkommen: 'Reinkommen', anklopfen: 'Anklopfen', gespraechMit: 'Gespräch mit %s', meineOffen: 'Deine Tür ist offen', rein: 'Rein', tuerZu: 'Tür zu',
-              frageTitel: 'Offene Tür', frageText: 'Alle Mitglieder sehen dann auf jeder Seite, dass du da bist, und kommen mit einem Klick zu dir ins Gespräch. Die Tür schließt sich von selbst, wenn du den Browser zumachst, spätestens nach %d Stunden.',
+              frageTitel: 'Offene Tür', frageText: 'Alle Mitgestalter sehen dann auf jeder Seite, dass du da bist, und kommen mit einem Klick zu dir ins Gespräch. Die Tür schließt sich von selbst, wenn du den Browser zumachst, spätestens nach %d Stunden.',
               direkt: 'Alle kommen direkt herein', warteraum: 'Ich lasse jeden einzeln herein (Warteraum)', oeffnen: 'Tür öffnen', abbrechen: 'Abbrechen',
               zuFrage: 'Die Tür schließen? Dein Gesprächsfenster schließt sich dann auch.', verlassen: 'Gespräch verlassen? Deine Tür wird dann geschlossen.',
               abgelaufen: 'Deine offene Tür hat sich nach %d Stunden von selbst geschlossen.', fehlerTuer: 'Die Tür ließ sich gerade nicht öffnen. Bitte versuch es noch einmal.',

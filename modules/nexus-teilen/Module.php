@@ -33,7 +33,7 @@ class Module extends \humhub\components\Module
     /** @var string|null Ziel von "Mitmachen – registrieren" auf den Leseseiten; leer = Anmeldeseite. */
     public $registrierenUrl = null;
 
-    /** @var string|null Ziel von "Schon Mitglied? Anmelden"; leer = Anmeldeseite. */
+    /** @var string|null Ziel von "Schon Mitgestalter? Anmelden"; leer = Anmeldeseite. */
     public $anmeldenUrl = null;
 
     /**

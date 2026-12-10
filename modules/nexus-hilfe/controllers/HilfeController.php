@@ -83,7 +83,7 @@ class HilfeController extends Controller
         return $this->render('danke', ['t' => $t, 'nummer' => $nummer, 'gast' => $gast]);
     }
 
-    /** Zaehlt Anfragen je Stunde (Gaeste je Internetadresse, Mitglieder je Konto). */
+    /** Zaehlt Anfragen je Stunde (Gaeste je Internetadresse, Mitgestalter je Konto). */
     private function unterGrenze(bool $gast): bool
     {
         $schluessel = 'nexus-hilfe-' . ($gast ? 'ip-' . Yii::$app->request->userIP : 'user-' . Yii::$app->user->id);

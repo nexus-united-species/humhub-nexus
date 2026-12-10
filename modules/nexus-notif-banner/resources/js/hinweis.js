@@ -29,7 +29,7 @@
                 // Bildschirmrand oft eine feste Navigationsleiste von HumHub
                 // selbst -- ein Fenster dort ueberlappt sie und Antippen trifft
                 // dann die Leiste darunter statt unsere Schaltflaechen (Meldung
-                // von einem Mitglied am iPhone, 09.09.2026: Fenster erscheint, laesst
+                // von einem Mitgestalter am iPhone, 09.09.2026: Fenster erscheint, laesst
                 // sich aber nicht bedienen).
                 'position:fixed', 'top:20px', 'right:20px', 'left:20px',
                 'max-width:360px', 'margin-left:auto',

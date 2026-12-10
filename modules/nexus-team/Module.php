@@ -8,8 +8,8 @@ use humhub\modules\user\models\User;
 use Yii;
 
 /**
- * Community-Team (Josh, 29.10.2026: "Ein Mitglied moechte mich mit dem Communitymanagement unterstuetzen --
- * Moderation, Mitglieder willkommen heissen -- so, dass es ihr leicht faellt und sie einen guten Ueberblick hat").
+ * Community-Team (Josh, 29.10.2026: "Ein Mitgestalter moechte mich mit dem Communitymanagement unterstuetzen --
+ * Moderation, Mitgestalter willkommen heissen -- so, dass es ihr leicht faellt und sie einen guten Ueberblick hat").
  *
  * Wer zum Team gehoert, bestimmt eine HumHub-Gruppe (Einstellung "gruppe", Vorgabe "Community-Team") plus alle
  * Systemadmins. Die Gruppe vergibt auch die Moderationsrechte (siehe Server_Dokumentation.md); dieses Modul
@@ -24,7 +24,7 @@ class Module extends \humhub\components\Module
 
     public function getDescription()
     {
-        return 'Ueberblick fuer das Community-Team: neue Mitglieder, Meldungen, Beitraege ohne Antwort, Support, ruhige Kreise.';
+        return 'Ueberblick fuer das Community-Team: neue Mitgestalter, Meldungen, Beitraege ohne Antwort, Support, ruhige Kreise.';
     }
 
     public static function instanz(): ?self
@@ -50,7 +50,7 @@ class Module extends \humhub\components\Module
         return $gruppe !== null && GroupUser::find()->where(['group_id' => $gruppe->id, 'user_id' => $mensch->id])->exists();
     }
 
-    /** @return User[] Aktive Mitglieder der Team-Gruppe (ohne die Systemadmins) */
+    /** @return User[] Aktive Mitgestalter der Team-Gruppe (ohne die Systemadmins) */
     public function teamMenschen(): array
     {
         $gruppe = Group::findOne(['name' => $this->gruppenName()]);

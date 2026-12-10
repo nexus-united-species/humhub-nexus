@@ -12,7 +12,7 @@ use nexus\modules\arbeitszeit\models\Eintrag;
  */
 class ZeitService
 {
-    /** Kreise, in denen der Mensch Mitglied ist (nur die darf er waehlen), in Uebersichts-Reihenfolge. */
+    /** Kreise, in denen der Mensch Mitgestalter ist (nur die darf er waehlen), in Uebersichts-Reihenfolge. */
     public static function kreiseFuer(int $userId): array
     {
         $ids = Membership::find()->where(['user_id' => $userId, 'status' => Membership::STATUS_MEMBER])->select('space_id')->column();
@@ -138,7 +138,7 @@ class ZeitService
         ];
     }
 
-    /** "Jeder mit Admin-Rolle" (Josh, 28.09.2026) = Mitglieder der HumHub-Administratorgruppe. */
+    /** "Jeder mit Admin-Rolle" (Josh, 28.09.2026) = Mitgestalter der HumHub-Administratorgruppe. */
     public static function admins(): array
     {
         return User::find()

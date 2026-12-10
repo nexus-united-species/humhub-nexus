@@ -84,7 +84,7 @@ class WissensbasisService
     private static function anleitungen(): string
     {
         $klasse = 'humhub\modules\wiki\models\WikiPage';
-        // Moduleinstellung "anleitungenKreis": dessen Wiki-Seiten sind die Anleitungen fuer Mitglieder.
+        // Moduleinstellung "anleitungenKreis": dessen Wiki-Seiten sind die Anleitungen fuer Mitgestalter.
         $kreisId = (int)\nexus\modules\communityAssistant\Module::instanz()->anleitungenKreis;
         $kreis = $kreisId > 0 ? \humhub\modules\space\models\Space::findOne(['id' => $kreisId]) : null;
         if (!class_exists($klasse) || $kreis === null) {

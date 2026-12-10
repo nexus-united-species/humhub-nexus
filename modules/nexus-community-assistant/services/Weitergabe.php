@@ -9,10 +9,10 @@ use Yii;
 /**
  * "Wenn ich nicht weiter weiss, gebe ich es an einen Menschen aus dem Team weiter" (Josh,
  * 02.10.2026, in Novas Begruessung). Die KI haengt dafuer AssistentPersona::MARKE_MENSCH an ihre
- * Antwort; hier wird die Marke entfernt (das Mitglied sieht sie nie) und die Admins bekommen die
+ * Antwort; hier wird die Marke entfernt (der Mitgestalter sieht sie nie) und die Admins bekommen die
  * Frage in ihre fortlaufende Unterhaltung "🙋 Nova braucht einen Menschen".
  *
- * Die Admins sehen die Unterhaltung zwischen Mitglied und Nova NICHT (private Nachricht) -- deshalb
+ * Die Admins sehen die Unterhaltung zwischen Mitgestalter und Nova NICHT (private Nachricht) -- deshalb
  * steht die Frage woertlich in der Meldung, mit Link zum Profil, um den Menschen anzuschreiben.
  */
 class Weitergabe

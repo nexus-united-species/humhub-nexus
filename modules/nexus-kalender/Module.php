@@ -8,7 +8,7 @@ use Yii;
  * Ein fertig gestalteter Kalender zum Umblaettern: eine einzige HTML-Datei mit allem darin.
  *
  * Die Datei liegt ausserhalb des oeffentlichen Bereichs und wird nur Angemeldeten ausgeliefert -- sie zeigt Namen und
- * Fotos von Mitgliedern. Eine neue Fassung einspielen heisst: index.html im Ordner ersetzen.
+ * Fotos von Mitgestaltern. Eine neue Fassung einspielen heisst: index.html im Ordner ersetzen.
  *
  * Einstellungen in common.php (unter 'modules' => ['nexus-kalender' => [...]]). ERST den Code einspielen, dann
  * eintragen: Eine Eigenschaft, die der Code nicht kennt, legt das ganze Portal lahm.
@@ -37,7 +37,7 @@ class Module extends \humhub\components\Module
 
     public function getDescription()
     {
-        return 'Kalender zum Umblaettern fuer alle angemeldeten Mitglieder, mit Menuepunkt in ausgewaehlten Kreisen und Teilen in andere Kreise.';
+        return 'Kalender zum Umblaettern fuer alle angemeldeten Mitgestalter, mit Menuepunkt in ausgewaehlten Kreisen und Teilen in andere Kreise.';
     }
 
     public static function instanz(): ?self

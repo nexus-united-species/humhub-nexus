@@ -13,10 +13,10 @@ class Module extends BaseModule
      * Bot-Konto, Kreise fuer Erinnerungen usw. kommen aus Umgebungsvariablen (siehe README).
      */
 
-    /** @var int|null Kreis (Space-ID), dessen Wiki-Seiten die Anleitungen fuer Mitglieder sind. */
+    /** @var int|null Kreis (Space-ID), dessen Wiki-Seiten die Anleitungen fuer Mitgestalter sind. */
     public $anleitungenKreis = null;
 
-    /** @var int|null Kreis, in dem sich neue Mitglieder vorstellen; leer = kein solcher Schritt. */
+    /** @var int|null Kreis, in dem sich neue Mitgestalter vorstellen; leer = kein solcher Schritt. */
     public $vorstellungenKreis = null;
 
     /** @var int[] Kreise, die die Begruessung nie vorschlaegt (z. B. Standardkreise, interne Kreise). */
@@ -49,7 +49,7 @@ class Module extends BaseModule
 
     public function getDescription()
     {
-        return 'Nova: Begruessung neuer Mitglieder, woechentliche Zusammenfassung, Meeting-Erinnerungen, Spendenaufruf/Selbstvorstellung und Direktfrage-Antworten ueber ein eigenes Bot-Konto.';
+        return 'Nova: Begruessung neuer Mitgestalter, woechentliche Zusammenfassung, Meeting-Erinnerungen, Spendenaufruf/Selbstvorstellung und Direktfrage-Antworten ueber ein eigenes Bot-Konto.';
     }
 
     public function getConfigUrl()

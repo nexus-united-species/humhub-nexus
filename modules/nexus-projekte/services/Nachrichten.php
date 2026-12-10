@@ -129,7 +129,7 @@ class Nachrichten
 
     /**
      * Der Knopf "Antworten" unter einer privaten Nachricht schreibt nur in diese Unterhaltung mit dem Assistenten.
-     * Ein Mitglied hielt das fuer die Antwort an die Person, deren Rueckmeldung dort steht -- die geht nur in der Kachel.
+     * Ein Mitgestalter hielt das fuer die Antwort an die Person, deren Rueckmeldung dort steht -- die geht nur in der Kachel.
      */
     private static function hinweisAntworten(User $von): string
     {

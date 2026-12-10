@@ -77,7 +77,7 @@ class Texte
             'antwort_label' => 'Deine Antwort',
             'antwort_zu_kurz' => 'Bitte schreib ein paar Worte als Antwort.',
             'antwort_danke' => 'Deine Antwort ist gespeichert.',
-            'nur_mitglieder' => 'Mitmachen können Mitglieder des Kreises.',
+            'nur_mitglieder' => 'Mitmachen können Mitgestalter des Kreises.',
             'links_hilfe' => 'Ein Link pro Zeile: Titel | Adresse – z. B. die Wikiseite oder eine Datei',
             'schritte_hilfe' => 'Ein Teilschritt pro Zeile',
             'personen' => 'Name eingeben …',

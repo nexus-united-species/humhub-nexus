@@ -113,7 +113,7 @@
     // ── Vorschau-Fenster mit "Zurück" schließen ─────────────────────────
     // PDFs (Modul pdf-viewer) und die Datei-Ansicht öffnen sich als Fenster über der Seite, nicht als
     // neue Seite. "Zurück" im Browser verließ deshalb gleich die ganze Seite -- aus der Übersicht
-    // landete man z. B. bei "Kreise" und musste die Stelle neu suchen (Rückmeldung eines Mitglieds).
+    // landete man z. B. bei "Kreise" und musste die Stelle neu suchen (Rückmeldung eines Mitgestalters).
     // Jetzt bekommt das geöffnete Fenster einen eigenen Schritt im Verlauf: "Zurück" schließt nur das
     // Fenster. Wird es über das Kreuz geschlossen, wird dieser Schritt wieder entfernt.
     var VORSCHAU_MARKE = 'nexusVorschau';

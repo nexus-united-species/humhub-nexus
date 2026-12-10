@@ -23,7 +23,7 @@ use Yii;
  *    nimmt sie dann auf (Josh: "man muss sich vorher unterhalten").
  * 3. Das Team traegt Zustaendigkeit und Vertretung selbst ein, schreibt seine Arbeitsweise auf, meldet
  *    Abwesenheit ("weg bis") und gibt Aufgaben beim Aufhoeren sichtbar zurueck.
- * 4. Team-Postfach: Mitglieder schreiben "an das Team", Josh/Leitungen geben eigene Unterhaltungen an ein Team
+ * 4. Team-Postfach: Mitgestalter schreiben "an das Team", Josh/Leitungen geben eigene Unterhaltungen an ein Team
  *    weiter. Es sind normale Unterhaltungen des Nachrichten-Moduls -- Antworten erreichen den Absender wie immer.
  *    "Uebernehmen" verhindert doppelte Antworten; "braucht die Kreisleitung" holt die Leitung gezielt dazu.
  *
@@ -72,7 +72,7 @@ class Teams
         return $m === null || in_array($m->status, ['abgesagt', 'beendet'], true);
     }
 
-    /** Postfach sehen und bearbeiten: Teammitglieder und Leitung */
+    /** Postfach sehen und bearbeiten: Mitwirkende im Team und Leitung */
     public static function darfPostfach(Team $team, ?User $mensch): bool
     {
         return self::istMitglied($team, $mensch) || self::darfLeiten($team, $mensch);
@@ -247,7 +247,7 @@ class Teams
 
     // ── Team-Postfach ───────────────────────────────────────────────────────
 
-    /** "Nachricht an das Team": neue Unterhaltung mit allen Teammitgliedern */
+    /** "Nachricht an das Team": neue Unterhaltung mit allen Mitwirkenden im Team */
     public static function anTeamSchreiben(Team $team, User $ich, string $betreff, string $text): TeamPost
     {
         $nachrichtKlasse = self::MAIL_NACHRICHT;
@@ -278,7 +278,7 @@ class Teams
     }
 
     /**
-     * Eine eigene Unterhaltung an das Team uebergeben: die Teammitglieder kommen mit dem ganzen Verlauf dazu
+     * Eine eigene Unterhaltung an das Team uebergeben: die Mitwirkenden im Team kommen mit dem ganzen Verlauf dazu
      * (das Nachrichten-Modul zeigt allen "... ist der Unterhaltung beigetreten" -- offen, nicht heimlich).
      */
     public static function uebergeben(Team $team, int $messageId, User $ich, string $notiz, bool $verlassen): TeamPost
@@ -360,7 +360,7 @@ class Teams
         return implode("\n\n", $teile);
     }
 
-    /** Teammitglieder, die gerade da sind -- wer "weg bis" eingetragen hat, bekommt keine neuen Unterhaltungen */
+    /** Mitwirkende im Team, die gerade da sind -- wer "weg bis" eingetragen hat, bekommt keine neuen Unterhaltungen */
     private static function empfaenger(Team $team): array
     {
         $liste = [];

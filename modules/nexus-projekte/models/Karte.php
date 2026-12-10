@@ -173,7 +173,7 @@ class Karte extends ActiveRecord
 
     /**
      * Rueckmeldungen aus abgeschlossenen Runden, neueste Runde zuerst: Runde => Stimmen. Sie bleiben sichtbar,
-     * solange man an der Kachel weiterarbeitet (Rueckmeldung eines Mitglieds, 26.10.2026: nach "Zurueck in Arbeit"
+     * solange man an der Kachel weiterarbeitet (Rueckmeldung eines Mitgestalters, 26.10.2026: nach "Zurueck in Arbeit"
      * waren die Kommentare weg -- die Stimmen zaehlen je Runde, die Anzeige kannte aber nur die laufende).
      * In "In Abstimmung" zaehlt die laufende Runde nicht dazu (sie steht ohnehin im Abstimmungskasten);
      * in allen anderen Spalten ist die zuletzt gelaufene Runde die juengste Rueckmeldung.

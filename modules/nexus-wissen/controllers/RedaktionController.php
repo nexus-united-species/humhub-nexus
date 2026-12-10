@@ -122,7 +122,7 @@ class RedaktionController extends WissenController
     }
 
     /**
-     * Veroeffentlichten Artikel zurueckziehen: fuer Mitglieder sofort unsichtbar (auch in Suche und
+     * Veroeffentlichten Artikel zurueckziehen: fuer Mitgestalter sofort unsichtbar (auch in Suche und
      * Querverweisen), Versionen und Vorschlaege bleiben. Danach laesst er sich wieder veroeffentlichen
      * oder als Entwurf loeschen -- Loeschen also immer in zwei bewussten Schritten (Josh, 18.10.2026).
      */

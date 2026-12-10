@@ -9,14 +9,14 @@ use yii\helpers\Url;
  * Laufende Meetings sichtbar machen (Josh, 02.10.2026: "den Link sehen die Blinden wieder nicht").
  *
  * - Hinweis: Laeuft ein Online-Termin aus dem Kalender (10 Minuten vorher bis Ende), zeigt jede
- *   Portalseite einen kleinen Hinweis "Jetzt live" -- nur Mitgliedern des Kreises, zu dem er gehoert.
+ *   Portalseite einen kleinen Hinweis "Jetzt live" -- nur Mitgestaltern des Kreises, zu dem er gehoert.
  * - Kleines Fenster: "Beitreten" oeffnet das kMeet-Treffen in einem schwebenden Fenster, das beim
  *   Weiterklicken im Portal offen bleibt. Am Handy erst klein, beim Beitreten gross (Josh).
  * - Abschaltbar (Verwaltung -> Module -> Konfigurieren): ohne Fenster fuehrt "Beitreten" wie bisher
  *   auf die Meeting-Seite des Jitsi-Moduls -- dann aber als volles Neuladen der Seite.
  *
  * - Offene Tuer: Eingetragene Menschen (Einstellungen) oeffnen oben in der Leiste ihre "offene Tuer" --
- *   dann sehen alle Mitglieder auf jeder Seite "X ist gerade da" und kommen mit einem Klick ins
+ *   dann sehen alle Mitgestalter auf jeder Seite "X ist gerade da" und kommen mit einem Klick ins
  *   Gespraech, wahlweise ueber einen Warteraum. Siehe models/Tuer.php.
  *
  * Nebenbei behoben: Das Jitsi-Modul laedt das kMeet-Programm (external_api.js) erst mit dem
@@ -50,7 +50,7 @@ class Module extends \humhub\components\Module
     /**
      * Wer eine "offene Tuer" oeffnen darf (Josh, 18.10.2026: "Menschen sehen, wenn ich am Rechner bin,
      * und koennen einfach reinkommen"). Liste von Benutzer-IDs in den Einstellungen des Moduls --
-     * leer heisst: niemand. Den Hinweis sehen alle angemeldeten Mitglieder.
+     * leer heisst: niemand. Den Hinweis sehen alle angemeldeten Mitgestalter.
      * @return int[]
      */
     public function tuerPersonen(): array

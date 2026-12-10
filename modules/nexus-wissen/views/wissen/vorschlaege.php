@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Vorschlaege der Kreis-Mitglieder (nur Admins): uebernehmen oder ablehnen, mit kurzer Antwort.
+ * Vorschlaege der Mitgestalter des Kreises (nur Admins): uebernehmen oder ablehnen, mit kurzer Antwort.
  *
  * @var $sammlung nexus\modules\wissen\services\Sammlung
  * @var $status string

@@ -66,7 +66,7 @@ $this->title = $artikel->titel;
         <?php endif; ?>
 
         <?php if (!$artikel->entwurf) : ?>
-            <?php /* Teilen: alle Mitglieder -- Link weitergeben, in einen anderen Kreis; die Redaktion zusaetzlich oeffentlich lesbar machen */ ?>
+            <?php /* Teilen: alle Mitgestalter -- Link weitergeben, in einen anderen Kreis; die Redaktion zusaetzlich oeffentlich lesbar machen */ ?>
             <div class="nx-ws-teilen">
                 <button type="button" class="btn btn-default btn-sm" data-nx-ws-kopieren="<?= Html::encode($artikel->url($sammlung, true)) ?>"
                         data-nx-ws-titel="<?= Html::encode($artikel->titel) ?>" data-nx-ws-kopiert="<?= Html::encode(Texte::t('link_kopiert')) ?>"

@@ -6,7 +6,7 @@
  *
  * Grund: Fuer Gaeste zeigte HumHub nur EINEN Knopf "Einloggen | Registrieren",
  * der auf ein Modal mit einem einzigen, unklar beschrifteten Knopf
- * ("N.E.X.U.S. Anmeldung") fuehrte -- ein neues Mitglied (
+ * ("N.E.X.U.S. Anmeldung") fuehrte -- ein neuer Mitgestalter (
  * 13.09.2026: "Kam irgendwie nicht weiter") fand darueber nicht zur
  * Registrierung. Nach Josh' Vorbild (Facebook: getrennte, klar beschriftete
  * Knoepfe) fuehren jetzt zwei eigene Knoepfe DIREKT zu Authentik, ohne
@@ -65,7 +65,7 @@ $nexusText = $nexusTexte[$nexusSprache] ?? $nexusTexte['en']; // andere Sprachen
 ?>
 
 <?php if (Yii::$app->user->isGuest): ?>
-    <?php /* rememberMe=1 (Rueckmeldung eines Mitglieds, 07.10.2026: "muss mich jedes Mal neu einloggen"): Ohne den Schalter
+    <?php /* rememberMe=1 (Rueckmeldung eines Mitgestalters, 07.10.2026: "muss mich jedes Mal neu einloggen"): Ohne den Schalter
              meldet HumHub SSO-Anmeldungen nur fuer die Browsersitzung an -- nach ~23 Min. Pause oder
              Schliessen der App war man raus. Mit ihm 30 Tage angemeldet (wie "Angemeldet bleiben"). */ ?>
     <div class="nexus-auth-buttons" style="display:flex;gap:8px;align-items:center;">
@@ -109,10 +109,10 @@ $nexusText = $nexusTexte[$nexusSprache] ?? $nexusTexte['en']; // andere Sprachen
         @media (max-width: 767px) {
             .nexus-quick-links { display: none; }
         }
-        /* Sprachumschalter DE / EN / ES (Josh, 25.09.2026): neue Mitglieder fanden die
+        /* Sprachumschalter DE / EN / ES (Josh, 25.09.2026): neue Mitgestalter fanden die
            Spracheinstellung nicht. Eine Zeile Knoepfe, die aktuelle Sprache in Gold. */
         /* Abstand und Trennstrich zu "Mein Profil" (Josh, 07.10.2026): ES stand direkt daneben --
-           Ein Mitglied traf beim Klick auf "Mein Profil" offenbar ES und hatte das Portal auf Spanisch. */
+           Ein Mitgestalter traf beim Klick auf "Mein Profil" offenbar ES und hatte das Portal auf Spanisch. */
         .nexus-sprache { display: inline; margin: 0 6px 0 0; padding-right: 6px; border-right: 1px solid rgba(255, 255, 255, .35); }
         .nexus-sprache button { background: none; border: 0; padding: 0 3px; color: #fff; font-size: 12px; cursor: pointer; opacity: .75; }
         .nexus-sprache button:hover { opacity: 1; text-decoration: underline; }

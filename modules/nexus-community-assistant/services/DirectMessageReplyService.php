@@ -27,10 +27,10 @@ class DirectMessageReplyService
 {
     public function verarbeiten(MessageEntry $entry): void
     {
-        // Beginnt ein Mitglied selbst eine NEUE Unterhaltung mit Nova, speichert das Mail-Modul die
+        // Beginnt ein Mitgestalter selbst eine NEUE Unterhaltung mit Nova, speichert das Mail-Modul die
         // erste Nachricht, bevor es den Absender als Teilnehmer eintraegt (CreateMessage::save, alles
         // in einer Transaktion). Nova sah dann nur sich selbst und hielt die Nachricht nicht fuer eine
-        // Frage an sich -- sie blieb fuer immer unbeantwortet (Rueckmeldung eines Mitglieds, 17.10.2026).
+        // Frage an sich -- sie blieb fuer immer unbeantwortet (Rueckmeldung eines Mitgestalters, 17.10.2026).
         // Deshalb erst nach dem Abschluss der Transaktion antworten, dann sind alle Teilnehmer da.
         $db = Yii::$app->db;
         $transaktion = $db->getTransaction();

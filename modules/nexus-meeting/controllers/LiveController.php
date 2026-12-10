@@ -19,7 +19,7 @@ use yii\web\Response;
 
 /**
  * Welche Online-Treffen laufen gerade? Fuer das Skript auf jeder Portalseite (alle 60 s).
- * Nur Termine in Kreisen, in denen der Mensch Mitglied ist -- sonst saehe jeder jedes Treffen.
+ * Nur Termine in Kreisen, in denen der Mensch Mitgestalter ist -- sonst saehe jeder jedes Treffen.
  */
 class LiveController extends Controller
 {

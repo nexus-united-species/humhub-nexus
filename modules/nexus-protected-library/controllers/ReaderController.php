@@ -12,7 +12,7 @@ use yii\web\ForbiddenHttpException;
 use yii\web\NotFoundHttpException;
 
 /**
- * Der eigentliche Lesebereich -- nur fuer Mitglieder des
+ * Der eigentliche Lesebereich -- nur fuer Mitgestalter des
  * Unterstuetzer-Space (SUPPORTER_SPACE_ID, dieselbe Umgebungsvariable wie
  * bei der Ko-fi-Bruecke) und Systemadministratoren.
  */

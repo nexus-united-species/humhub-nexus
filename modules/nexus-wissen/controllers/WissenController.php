@@ -29,7 +29,7 @@ use yii\web\NotFoundHttpException;
  * Seiten einer Wissenssammlung innerhalb ihres Kreises. Welche Sammlung, steht im Parameter "s".
  *
  * Lesen: alle angemeldeten Menschen (nach der Freigabe), vorher nur die Bearbeitenden.
- * Vorschlagen und "Im Kreis darueber sprechen": Mitglieder des Kreises.
+ * Vorschlagen und "Im Kreis darueber sprechen": Mitgestalter des Kreises.
  * Bearbeiten, Versionen wiederherstellen, Vorschlaege erledigen, Freigabe: die Redaktion
  * (Systemadmins, Besitzer und Admins des Kreises). Neue Artikel, Hochladen, Kategorien und
  * Einstellungen: RedaktionController.
@@ -111,7 +111,7 @@ class WissenController extends ContentContainerController
             'liste' => $liste,
             'ueberschrift' => $ueberschrift,
             'anzahl' => count($bestand['artikel']),
-            // Mitglieder sehen nur Themen mit Artikeln. Die Redaktion sieht alle eingerichteten Themen,
+            // Mitgestalter sehen nur Themen mit Artikeln. Die Redaktion sieht alle eingerichteten Themen,
             // auch leere -- sonst sieht sie beim Aufbau einer neuen Sammlung ihr eigenes Geruest nicht.
             'themen' => $darfBearbeiten
                 ? $s->themen(array_keys($jeThema))
@@ -162,7 +162,7 @@ class WissenController extends ContentContainerController
 
     /**
      * In einen anderen Kreis teilen: ein Beitrag DER PERSON im gewaehlten Kreis, mit Titel, Kurzauszug und Link.
-     * Die Person muss in dem Kreis Mitglied sein und dort schreiben duerfen. Lesen koennen den Artikel alle
+     * Die Person muss in dem Kreis Mitgestalter sein und dort schreiben duerfen. Lesen koennen den Artikel alle
      * angemeldeten Menschen (siehe Sammlung::darfLesen), der Link funktioniert also in jedem Kreis.
      */
     public function actionTeilen(string $a)
@@ -198,7 +198,7 @@ class WissenController extends ContentContainerController
         return $this->redirect($post->content->getUrl());
     }
 
-    /** @return Space[] Kreise, in denen die Person Mitglied ist und schreiben darf -- ohne den Kreis dieser Sammlung */
+    /** @return Space[] Kreise, in denen die Person Mitgestalter ist und schreiben darf -- ohne den Kreis dieser Sammlung */
     protected function teilenKreise(?User $ich): array
     {
         if ($ich === null) {
@@ -240,7 +240,7 @@ class WissenController extends ContentContainerController
         return $this->redirect($artikel->url($this->sammlung));
     }
 
-    // ── Mitglieder des Kreises ─────────────────────────────────────────────
+    // ── Mitgestalter des Kreises ─────────────────────────────────────────────
 
     public function actionVorschlag(string $a)
     {

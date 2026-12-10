@@ -156,7 +156,7 @@ $knopf = static function (string $url, string $text, array $felder = [], string 
             </ul>
         <?php endif; ?>
 
-        <?php /* ── Mitglieder ── */ ?>
+        <?php /* ── Mitgestalter ── */ ?>
         <h2 class="nx-pj-abschnitt"><?= Html::encode(sprintf(Texte::t('team_mitglieder_n'), count($mitglieder))) ?></h2>
         <?php if ($mitglieder === []) : ?>
             <p class="nx-pj-leise"><?= Html::encode(Texte::t('team_noch_niemand')) ?></p>
@@ -203,7 +203,7 @@ $knopf = static function (string $url, string $text, array $felder = [], string 
             <p class="nx-pj-leise"><?= Html::encode(Texte::t('team_arbeitsweise_leer')) ?></p>
         <?php endif; ?>
 
-        <?php /* ── Fuer mich als Mitglied ── */ ?>
+        <?php /* ── Fuer mich als Mitgestalter ── */ ?>
         <?php if ($meine !== null && $meine->status === 'dabei') : ?>
             <h2 class="nx-pj-abschnitt"><?= Html::encode(Texte::t('team_fuer_mich')) ?></h2>
             <div class="nx-pj-zeile">

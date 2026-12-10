@@ -167,9 +167,9 @@ class KofiWebhookService
     /**
      * Fuegt den Nutzer dem Unterstuetzer-Space hinzu -- Space::addMember()
      * ist von Haus aus idempotent (siehe SpaceModelMembership::addMember):
-     * ein bereits aktives Mitglied wird unveraendert gelassen, keine Rolle
+     * ein bereits aktives Mitgestalter wird unveraendert gelassen, keine Rolle
      * wird ueberschrieben. Wir protokollieren SPACE_ACCESS_GRANTED nur,
-     * wenn vorher wirklich noch keine Mitgliedschaft bestand.
+     * wenn vorher wirklich noch keine Teilnahme bestand.
      */
     public function zugangGewaehren(int $userId): bool
     {

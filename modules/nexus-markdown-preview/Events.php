@@ -6,7 +6,7 @@ use humhub\modules\nexusMarkdownPreview\assets\PreviewAsset;
 use Yii;
 
 /**
- * Haengt bei jedem Seitenaufruf eines angemeldeten Mitglieds ein kleines
+ * Haengt bei jedem Seitenaufruf eines angemeldeten Mitgestalters ein kleines
  * Skript an, das Dateilisten (Kreis-"Dateien"-Reiter, Beitrags-Anhaenge,
  * private Nachrichten -- ueberall, wo HumHubs FilePreview-Widget Dateien
  * anzeigt) nach .md-Dateien absucht und daneben einen Vorschau-Knopf

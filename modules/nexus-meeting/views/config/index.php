@@ -9,7 +9,7 @@ use humhub\helpers\Html;
 <div class="panel panel-default">
     <div class="panel-heading"><strong>Meetings live</strong></div>
     <div class="panel-body">
-        <p>Läuft ein Online-Treffen aus dem Kalender, sehen die Mitglieder des Kreises auf jeder Seite einen kleinen Hinweis „Jetzt live“.</p>
+        <p>Läuft ein Online-Treffen aus dem Kalender, sehen die Mitgestalter des Kreises auf jeder Seite einen kleinen Hinweis „Jetzt live“.</p>
         <?= Html::beginForm(['index'], 'post') ?>
             <div class="form-check" style="margin: 12px 0">
                 <?= Html::checkbox('fenster', $fensterAn, ['value' => '1', 'id' => 'nexus-meeting-fenster', 'class' => 'form-check-input']) ?>
@@ -22,7 +22,7 @@ use humhub\helpers\Html;
 
             <hr>
             <label for="nexus-meeting-tuer"><strong>Offene Tür</strong> – wer darf sie öffnen?</label>
-            <p class="text-muted" style="font-size: 13px">Diese Menschen bekommen oben in der Leiste „Offene Tür“. Ist ihre Tür offen, sehen alle Mitglieder auf jeder Seite
+            <p class="text-muted" style="font-size: 13px">Diese Menschen bekommen oben in der Leiste „Offene Tür“. Ist ihre Tür offen, sehen alle Mitgestalter auf jeder Seite
                 „… ist gerade da“ und kommen mit einem Klick ins Gespräch (auf Wunsch über einen Warteraum). Benutzernamen, mit Komma getrennt. Leer: niemand.</p>
             <?php if ($unbekannt !== []) : ?>
                 <div class="alert alert-danger">Nicht gefunden (Benutzername prüfen): <?= Html::encode(implode(', ', $unbekannt)) ?> – nichts gespeichert.</div>

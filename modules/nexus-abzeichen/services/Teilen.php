@@ -23,7 +23,7 @@ class Teilen
         return $id > 0 ? Space::findOne(['id' => $id]) : null;
     }
 
-    /** Darf dieser Mensch diesen Moment jetzt teilen? (erreicht, noch nicht geteilt, Mitglied im Kreis) */
+    /** Darf dieser Mensch diesen Moment jetzt teilen? (erreicht, noch nicht geteilt, Mitgestalter im Kreis) */
     public static function moeglich(User $ich, Moment $moment, ?Space $kreis = null): bool
     {
         $kreis ??= self::kreis();

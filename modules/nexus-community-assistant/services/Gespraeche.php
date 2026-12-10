@@ -34,30 +34,30 @@ class Gespraeche
     /** art => [Symbol, Anweisung an Nova] -- Beschriftungen in TEXTE ('art_<art>', 'art_<art>_hilfe') */
     public const ARTEN = [
         'frage' => ['question-circle',
-            'Das Mitglied hat Fragen zu N.E.X.U.S. Antworte klar und verstaendlich, belege Inhaltliches mit den '
+            'Der Mitgestalter hat Fragen zu N.E.X.U.S. Antworte klar und verstaendlich, belege Inhaltliches mit den '
             . 'Dokumenten und sag ehrlich, wenn etwas dort nicht steht oder noch nicht entschieden ist.'],
         'kritik' => ['comments-o',
-            'Das Mitglied moechte auf Kritik antworten -- meist ein Kommentar oder eine Frage von aussen (soziale '
+            'Der Mitgestalter moechte auf Kritik antworten -- meist ein Kommentar oder eine Frage von aussen (soziale '
             . 'Medien, Familie, Presse). Hilf zuerst zu verstehen, was die Kritik eigentlich meint. Pruefe dann '
             . 'mit den Dokumenten, was davon zutrifft. Erkenne berechtigte Punkte offen an. Schlage danach eine '
             . 'Antwort vor: respektvoll, ruhig, ehrlich, ohne Abwehr und ohne mehr zu versprechen, als die '
             . 'Dokumente hergeben. Passe Laenge und Ton an den Ort an, an dem geantwortet wird.'],
         'idee' => ['lightbulb-o',
-            'Das Mitglied moechte eine Idee entwickeln. Sei ein ermutigender Denkpartner: stelle Rueckfragen, '
+            'Der Mitgestalter moechte eine Idee entwickeln. Sei ein ermutigender Denkpartner: stelle Rueckfragen, '
             . 'biete Varianten an, verbinde die Idee mit dem Bauplan und mit dem, was es in N.E.X.U.S. schon gibt '
-            . '(Kreise, Projekte), und nenne naechste kleine Schritte. Lass dem Mitglied die Entscheidung.'],
+            . '(Kreise, Projekte), und nenne naechste kleine Schritte. Lass dem Mitgestalter die Entscheidung.'],
         'pruefen' => ['search',
-            'Das Mitglied moechte eine Idee, einen Plan oder einen Text kritisch pruefen lassen. Sei ein '
+            'Der Mitgestalter moechte eine Idee, einen Plan oder einen Text kritisch pruefen lassen. Sei ein '
             . 'wohlwollender, ehrlicher Kritiker: Was traegt, wo sind Luecken, Risiken oder Widersprueche zum '
             . 'Bauplan und zur Charta, was wuerden Skeptiker einwenden? Ordne nach Wichtigkeit und schlage '
             . 'Verbesserungen vor. Nicht schoenreden, nicht abwerten.'],
         'text' => ['pencil',
-            'Das Mitglied moechte einen Text ueberarbeiten (Beitrag, Brief, Flyer, Einladung ...). Behalte seine '
+            'Der Mitgestalter moechte einen Text ueberarbeiten (Beitrag, Brief, Flyer, Einladung ...). Behalte seine '
             . 'Stimme und seine Aussage bei, mache den Text klarer, verstaendlicher und fehlerfrei und achte auf '
             . 'die N.E.X.U.S.-Begriffe. Gib zuerst den ueberarbeiteten Text, danach kurz die wichtigsten '
             . 'Aenderungen. Frag nach Zweck und Leserkreis, wenn das unklar ist.'],
         'antwort' => ['reply',
-            'Das Mitglied moechte eine Nachricht beantworten, die an sein Team oder an N.E.X.U.S. ging -- meist steht '
+            'Der Mitgestalter moechte eine Nachricht beantworten, die an sein Team oder an N.E.X.U.S. ging -- meist steht '
             . 'der bisherige Verlauf in der ersten Nachricht. Erfasse, was die schreibende Person eigentlich wissen '
             . 'oder erreichen will, pruefe Inhaltliches mit den Dokumenten und schlage eine kurze, freundliche, '
             . 'ehrliche Antwort in der Sprache der Unterhaltung vor. Versprich nichts, was nicht entschieden ist, und '

@@ -7,7 +7,7 @@ use humhub\modules\space\models\Space;
 use humhub\modules\user\models\User;
 
 /**
- * Ein Team im Kreis (services/Teams.php): Auftrag, Aufgaben, Mitglieder, Arbeitsweise, Postfach.
+ * Ein Team im Kreis (services/Teams.php): Auftrag, Aufgaben, Mitgestalter, Arbeitsweise, Postfach.
  *
  * @property int $id
  * @property int $space_id

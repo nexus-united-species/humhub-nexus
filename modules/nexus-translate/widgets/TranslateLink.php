@@ -18,7 +18,7 @@ use humhub\modules\post\models\Post;
  * War urspruenglich als WallEntryControlLink gebaut (siehe Events.php-
  * Historie) und landete dadurch im versteckten "..."-Dropdown eines
  * Beitrags -- demselben Menue wie Bearbeiten/Loeschen/Melden. Lesende
- * Mitglieder haben dort nicht danach gesucht (anders als bei Kommentaren,
+ * Mitgestalter haben dort nicht danach gesucht (anders als bei Kommentaren,
  * wo der Link schon immer sichtbar direkt daneben stand), siehe Josh'
  * Rueckmeldung vom 04.09.2026. Jetzt an WallEntryLinks angeschlossen, der
  * sichtbaren Link-Zeile unter jedem Beitrag (wie "Gefaellt mir" /

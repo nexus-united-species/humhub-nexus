@@ -124,7 +124,7 @@ class AssistentErfassung
         }
         $liste = implode("\n", array_map(fn($id, $name) => "$id: $name", array_keys($kreise), $kreise));
         $heute = date('Y-m-d') . ' (' . ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'][(int)date('w')] . ')';
-        $anweisung = "Du liest eine Nachricht eines Mitglieds an den N.E.X.U.S.-Assistenten und erkennst, ob die Person Arbeitszeit meldet, "
+        $anweisung = "Du liest eine Nachricht eines Mitgestalters an den N.E.X.U.S.-Assistenten und erkennst, ob die Person Arbeitszeit meldet, "
             . "die sie fuer N.E.X.U.S. geleistet hat. Antworte NUR mit JSON, ohne Erklaerung:\n"
             . '{"ist_eintrag": true|false, "stunden": Zahl, "datum": "JJJJ-MM-TT", "taetigkeit": "kurz, in der Sprache der Nachricht", "kreis_id": Zahl oder null}' . "\n"
             . "Regeln: ist_eintrag nur true, wenn die Person von geleisteter Arbeit berichtet (nicht bei Fragen oder Plaenen). "
@@ -210,7 +210,7 @@ class AssistentErfassung
             'fehler_stunden' => ['de' => 'die Stunden (zwischen 0,25 und 16)', 'en' => 'the hours (between 0.25 and 16)', 'es' => 'las horas (entre 0,25 y 16)'],
             'fehler_datum' => ['de' => 'der Tag (nicht in der Zukunft)', 'en' => 'the day (not in the future)', 'es' => 'el día (no en el futuro)'],
             'fehler_text' => ['de' => 'was du gemacht hast', 'en' => 'what you did', 'es' => 'qué hiciste'],
-            'fehler_kreis' => ['de' => 'der Kreis (du musst Mitglied sein)', 'en' => 'the circle (you must be a member)', 'es' => 'el círculo (debes ser miembro)'],
+            'fehler_kreis' => ['de' => 'der Kreis (du musst Mitgestalter sein)', 'en' => 'the circle (you must be a member)', 'es' => 'el círculo (debes ser miembro)'],
         ];
         // Russisch (seit 29.10.2026): eigene Tabelle, die drei anderen Sprachen bleiben unberuehrt.
         $ru = [

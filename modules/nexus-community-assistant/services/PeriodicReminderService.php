@@ -102,7 +102,7 @@ TEXT;
 
     /**
      * Hinweis auf die Finanzierungs-Ampel im Portal (Modul nexus-finanzen, seit 29.10.2026). Nur wenn das
-     * Modul laeuft UND die Ampel fuer alle sichtbar ist: sonst bekaeme jedes Mitglied hinter dem Link eine
+     * Modul laeuft UND die Ampel fuer alle sichtbar ist: sonst bekaeme jeder Mitgestalter hinter dem Link eine
      * Fehlerseite (solange "Fuer alle sichtbar" aus ist, sehen sie nur die Finanzverantwortlichen).
      */
     private static function finanzenAbsatz(): string

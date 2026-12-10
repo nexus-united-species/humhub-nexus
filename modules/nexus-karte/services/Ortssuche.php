@@ -5,7 +5,7 @@ namespace nexus\modules\karte\services;
 use Yii;
 
 /**
- * Sucht einen Ort bei OpenStreetMap (Nominatim) -- vom SERVER aus, der Browser des Mitglieds
+ * Sucht einen Ort bei OpenStreetMap (Nominatim) -- vom SERVER aus, der Browser des Mitgestalters
  * spricht nie mit dem fremden Dienst.
  *
  * Angenommen werden nur Orte und Regionen (ERLAUBT). Eine Strasse oder ein Haus liefert bewusst

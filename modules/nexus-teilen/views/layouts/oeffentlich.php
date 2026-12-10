@@ -2,7 +2,7 @@
 
 /**
  * Eigener, schlichter Rahmen fuer die oeffentliche Leseseite: KEIN Portal-Layout (keine
- * Navigation, keine Mitgliederlisten, kein Skript). Nur Logo, Inhalt, Einladung, Fusszeile.
+ * Navigation, keine Listen der Mitgestalter, kein Skript). Nur Logo, Inhalt, Einladung, Fusszeile.
  * Die og:-Angaben sorgen fuer eine Vorschau (Titel, Text, Bild), wenn der Link in Signal,
  * WhatsApp, Telegram usw. eingefuegt wird.
  *

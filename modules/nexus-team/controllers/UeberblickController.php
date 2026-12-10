@@ -12,7 +12,7 @@ use Yii;
 use yii\web\ForbiddenHttpException;
 use yii\web\NotFoundHttpException;
 
-/** Die Uebersichtsseite fuer das Community-Team (Mitglieder der Team-Gruppe und Systemadmins). */
+/** Die Uebersichtsseite fuer das Community-Team (Mitgestalter der Team-Gruppe und Systemadmins). */
 class UeberblickController extends Controller
 {
     /** So weit darf man zurueckblaettern (Wochen) */
@@ -93,7 +93,7 @@ class UeberblickController extends Controller
         return $this->zurueck();
     }
 
-    /** Alle Mitglieder einer Woche auf einmal als begruesst eintragen (z. B. fuer die Zeit vor dem Team-Werkzeug). */
+    /** Alle Mitgestalter einer Woche auf einmal als begruesst eintragen (z. B. fuer die Zeit vor dem Team-Werkzeug). */
     public function actionWocheBegruesst()
     {
         $this->nurTeam();

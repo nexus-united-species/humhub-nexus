@@ -76,7 +76,7 @@ trait KreisZugriff
     }
 
     /**
-     * Personen aus der Personenauswahl (GUIDs) -- nur Mitglieder dieses Kreises.
+     * Personen aus der Personenauswahl (GUIDs) -- nur Mitgestalter dieses Kreises.
      * @return User[]
      */
     protected function personen(array $guids): array

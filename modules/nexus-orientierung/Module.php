@@ -3,7 +3,7 @@
 namespace nexus\modules\orientierung;
 
 /**
- * Leichter zurechtfinden (13.10.2026) -- auf Wunsch eines Mitglieds, das schlecht sieht.
+ * Leichter zurechtfinden (13.10.2026) -- auf Wunsch eines Mitgestalters, der schlecht sieht.
  *
  * 1. Zurueck an dieselbe Stelle: Wer in "Letzte Aktivitaeten" (Kasten rechts auf der Uebersicht) einen
  *    Eintrag anklickt und mit "Zurueck" wiederkommt, landet wieder bei genau diesem Eintrag -- HumHub

@@ -15,13 +15,13 @@ class Texte
             'nav' => 'Team',
             'titel' => 'Community-Überblick',
             'einleitung' => 'Alles, was zum Willkommenheißen und Moderieren wichtig ist, auf einen Blick. Hier stehen nur Zusammenfassungen – gelesen und entschieden wird immer in den Kreisen selbst.',
-            'k_neue' => 'Neue Mitglieder',
+            'k_neue' => 'Neue Mitgestalter',
             'k_neue_zeit' => 'diese Woche',
             'k_unbegruesst' => 'Noch nicht begrüßt (alle)',
             'k_meldungen' => 'Offene Meldungen',
             'k_fragen' => 'Ohne Antwort',
             'k_ruhig' => 'Ruhige Kreise',
-            'h_neue' => 'Neue Mitglieder',
+            'h_neue' => 'Neue Mitgestalter',
             'neue_text' => 'Eine Woche pro Seite – mit den Pfeilen blätterst du zurück. Nova schickt nach 3 Stunden die allgemeine Begrüßung; ein persönliches Willkommen macht den Unterschied.',
             'sp_name' => 'Name',
             'sp_seit' => 'Angemeldet',
@@ -47,7 +47,7 @@ class Texte
             'besuch_laenger' => 'länger her',
             'besuch_nie' => 'noch nie',
             'h_meldungen' => 'Gemeldete Inhalte',
-            'meldungen_text' => 'Mitglieder haben diese Inhalte gemeldet. Prüfe sie im Kreis und entscheide dort.',
+            'meldungen_text' => 'Mitgestalter haben diese Inhalte gemeldet. Prüfe sie im Kreis und entscheide dort.',
             'keine_meldungen' => 'Keine offenen Meldungen. 🎉',
             'grund_1' => 'gehört nicht hierher',
             'grund_2' => 'beleidigend oder unangemessen',
@@ -72,17 +72,17 @@ class Texte
             'hilfe_1' => 'Ein Beitrag oder Kommentar passt nicht? Am Beitrag oben rechts auf die drei Punkte „…“ klicken und ausblenden oder löschen. Im Zweifel erst nachfragen.',
             'hilfe_2' => 'Etwas Wichtiges soll oben bleiben? Drei Punkte „…“ → „Anheften“.',
             'hilfe_3' => 'Gemeldete Inhalte: in der Liste oben auf „Öffnen“ klicken und dort entscheiden.',
-            'hilfe_4' => 'Neue Mitglieder begrüßen: „Text kopieren“ → „Nachricht schreiben“ → einfügen, nach Wunsch anpassen, senden → danach „Habe begrüßt“ anklicken, damit niemand doppelt schreibt.',
+            'hilfe_4' => 'Neue Mitgestalter begrüßen: zuerst „🙋 Übernehme ich“ anklicken – dann sehen die anderen sofort, dass du dich kümmerst. Danach „Text kopieren“ → „Nachricht schreiben“ → einfügen, nach Wunsch anpassen, senden. Steht schon ein Name da, ist der Mensch versorgt.',
             'hilfe_5' => 'Unsicher oder Beschwerde? Nicht allein entscheiden – im Team nachfragen. Du darfst jederzeit „Das kläre ich kurz“ sagen.',
             'datenschutz' => 'Wann jemand zuletzt da war, wird bewusst nur grob gezeigt – kein Kontrollinstrument, nur ein Anlass, freundlich nachzufragen. Bitte vertraulich behandeln und nicht weitergeben.',
             'kein_zugang' => 'Diese Seite ist für das Community-Team.',
             'woche_aelter' => '← ältere Woche',
             'woche_neuer' => 'neuere Woche →',
             'woche_diese' => 'Letzte 7 Tage',
-            'woche_zahl' => '%d neue Mitglieder, davon %d noch nicht begrüßt',
+            'woche_zahl' => '%d neue Mitgestalter, davon %d noch nicht begrüßt',
             'offene_wochen' => 'Noch nicht begrüßt in diesen Wochen (Anzahl):',
             'woche_alle_markieren' => 'Alle dieser Woche als begrüßt markieren',
-            'woche_alle_frage' => 'Alle noch nicht begrüßten Mitglieder dieser Woche als begrüßt eintragen? Praktisch für die Zeit, bevor es diese Seite gab.',
+            'woche_alle_frage' => 'Alle noch nicht begrüßten Mitgestalter dieser Woche als begrüßt eintragen? Praktisch für die Zeit, bevor es diese Seite gab.',
             'fragen_woche_leer' => 'In dieser Woche ist nichts ohne Antwort. 🎉',
             'woche_ab_tag' => 'seit %s',
         ],
@@ -147,7 +147,7 @@ class Texte
             'hilfe_1' => 'A post or comment does not fit? Click the three dots “…” at the top right of the post and hide or delete it. When in doubt, ask first.',
             'hilfe_2' => 'Something important should stay at the top? Three dots “…” → “Pin”.',
             'hilfe_3' => 'Reported content: click “Open” in the list above and decide there.',
-            'hilfe_4' => 'Welcoming new members: “Copy text” → “Write message” → paste, adjust if you like, send → then click “I welcomed them” so nobody writes twice.',
+            'hilfe_4' => 'Welcoming new co-creators: first click “🙋 I’ll take this one” – the others see right away that you are on it. Then “Copy text” → “Write message” → paste, adjust if you like, send. If a name is already there, that person is taken care of.',
             'hilfe_5' => 'Unsure or a complaint? Do not decide alone – ask the team. You can always say “I’ll look into it”.',
             'datenschutz' => 'When someone was last here is deliberately shown only roughly – not a control tool, just a reason to ask kindly. Please treat it confidentially and do not pass it on.',
             'kein_zugang' => 'This page is for the community team.',
@@ -222,7 +222,7 @@ class Texte
             'hilfe_1' => '¿Una publicación o un comentario no encaja? Pulsa los tres puntos «…» arriba a la derecha de la publicación y ocúltala o bórrala. En caso de duda, pregunta antes.',
             'hilfe_2' => '¿Algo importante debe quedarse arriba? Tres puntos «…» → «Fijar».',
             'hilfe_3' => 'Contenido denunciado: pulsa «Abrir» en la lista de arriba y decide allí.',
-            'hilfe_4' => 'Dar la bienvenida: «Copiar texto» → «Escribir mensaje» → pegar, adaptar si quieres, enviar → después pulsa «Ya di la bienvenida» para que nadie escriba dos veces.',
+            'hilfe_4' => 'Dar la bienvenida: primero pulsa «🙋 Me encargo yo»; así los demás ven enseguida que te ocupas tú. Después «Copiar texto» → «Escribir mensaje» → pegar, adaptar si quieres, enviar. Si ya aparece un nombre, esa persona ya está atendida.',
             'hilfe_5' => '¿Dudas o una queja? No decidas sola: pregunta al equipo. Siempre puedes decir «lo aclaro y te digo».',
             'datenschutz' => 'Cuándo estuvo alguien por última vez se muestra a propósito solo de forma aproximada: no es un instrumento de control, solo un motivo para preguntar con cariño. Trátalo con confidencialidad y no lo compartas.',
             'kein_zugang' => 'Esta página es para el equipo de la comunidad.',
@@ -297,7 +297,7 @@ class Texte
             'hilfe_1' => 'Публикация или комментарий не подходит? Нажмите три точки «…» справа вверху у публикации и скройте или удалите её. Если сомневаетесь — сначала спросите.',
             'hilfe_2' => 'Что-то важное должно остаться наверху? Три точки «…» → «Закрепить».',
             'hilfe_3' => 'Жалобы: нажмите «Открыть» в списке выше и примите решение там.',
-            'hilfe_4' => 'Приветствие новых участников: «Скопировать текст» → «Написать сообщение» → вставьте, при желании измените, отправьте → затем нажмите «Я поприветствовал(а)», чтобы никто не писал дважды.',
+            'hilfe_4' => 'Приветствие новых участников: сначала нажмите «🙋 Беру на себя» – остальные сразу увидят, что вы этим занимаетесь. Затем «Скопировать текст» → «Написать сообщение» → вставьте, при желании измените, отправьте. Если имя уже стоит, человеку уже ответили.',
             'hilfe_5' => 'Сомневаетесь или поступила жалоба? Не решайте в одиночку — спросите команду. Всегда можно сказать: «Я уточню».',
             'datenschutz' => 'Когда человек был здесь в последний раз, показано намеренно лишь приблизительно — это не инструмент контроля, а повод по-доброму спросить. Пожалуйста, обращайтесь с этим конфиденциально и не передавайте дальше.',
             'kein_zugang' => 'Эта страница — для команды сообщества.',
@@ -372,7 +372,7 @@ class Texte
             'hilfe_1' => 'Une publication ou un commentaire ne convient pas ? Clique sur les trois points « … » en haut à droite de la publication et masque-la ou supprime-la. En cas de doute, demande d’abord.',
             'hilfe_2' => 'Quelque chose d’important doit rester en haut ? Trois points « … » → « Épingler ».',
             'hilfe_3' => 'Contenus signalés : clique sur « Ouvrir » dans la liste ci-dessus et décide là-bas.',
-            'hilfe_4' => 'Accueillir les nouveaux : « Copier le texte » → « Écrire un message » → coller, adapter si tu veux, envoyer → puis clique sur « J’ai accueilli » pour que personne n’écrive deux fois.',
+            'hilfe_4' => 'Accueillir les nouveaux : clique d’abord sur « 🙋 Je m’en charge » – les autres voient tout de suite que tu t’en occupes. Puis « Copier le texte » → « Écrire un message » → coller, adapter si tu veux, envoyer. Si un nom est déjà affiché, la personne est déjà accueillie.',
             'hilfe_5' => 'Un doute ou une plainte ? Ne décide pas seul(e) – demande à l’équipe. Tu peux toujours dire « je me renseigne ».',
             'datenschutz' => 'La dernière visite n’est volontairement indiquée que de façon approximative – ce n’est pas un outil de contrôle, seulement une occasion de demander des nouvelles avec bienveillance. À traiter de façon confidentielle, sans le transmettre.',
             'kein_zugang' => 'Cette page est réservée à l’équipe de la communauté.',
@@ -447,7 +447,7 @@ class Texte
             'hilfe_1' => 'Past een bericht of reactie niet? Klik rechtsboven bij het bericht op de drie puntjes ‘…’ en verberg of verwijder het. Twijfel je? Vraag het dan eerst.',
             'hilfe_2' => 'Moet iets belangrijks bovenaan blijven staan? Drie puntjes ‘…’ → ‘Vastzetten’.',
             'hilfe_3' => 'Gemelde inhoud: klik in de lijst hierboven op ‘Openen’ en beslis daar.',
-            'hilfe_4' => 'Nieuwe leden verwelkomen: ‘Tekst kopiëren’ → ‘Bericht schrijven’ → plakken, naar wens aanpassen, versturen → klik daarna op ‘Verwelkomd’, zodat niemand dubbel schrijft.',
+            'hilfe_4' => 'Nieuwe mensen verwelkomen: klik eerst op ‘🙋 Ik neem dit op me’ – dan zien de anderen meteen dat jij het doet. Daarna ‘Tekst kopiëren’ → ‘Bericht schrijven’ → plakken, naar wens aanpassen, versturen. Staat er al een naam, dan is die persoon al verwelkomd.',
             'hilfe_5' => 'Twijfel of een klacht? Beslis niet alleen – vraag het in het team. Je mag altijd zeggen: ‘Ik zoek het even uit.’',
             'datenschutz' => 'Wanneer iemand voor het laatst hier was, tonen we bewust maar ongeveer – het is geen controlemiddel, alleen een aanleiding om vriendelijk te vragen hoe het gaat. Ga er vertrouwelijk mee om en geef het niet door.',
             'kein_zugang' => 'Deze pagina is voor het communityteam.',
@@ -522,7 +522,7 @@ class Texte
             'hilfe_1' => 'Μια ανάρτηση ή ένα σχόλιο δεν ταιριάζει; Πάτα πάνω δεξιά στην ανάρτηση τις τρεις τελείες «…» και απόκρυψέ το ή διάγραψέ το. Αν έχεις αμφιβολία, ρώτα πρώτα.',
             'hilfe_2' => 'Κάτι σημαντικό πρέπει να μείνει επάνω; Τρεις τελείες «…» → «Καρφίτσωμα».',
             'hilfe_3' => 'Περιεχόμενα που αναφέρθηκαν: πάτα στη λίστα παραπάνω «Άνοιγμα» και αποφάσισε εκεί.',
-            'hilfe_4' => 'Καλωσόρισμα νέων μελών: «Αντιγραφή κειμένου» → «Γράψε μήνυμα» → επικόλληση, προσαρμογή όπως θέλεις, αποστολή → μετά πάτα «Τον/Την καλωσόρισα», ώστε να μη γράψει κανείς δεύτερη φορά.',
+            'hilfe_4' => 'Καλωσόρισμα νέων: πάτα πρώτα «🙋 Το αναλαμβάνω» – έτσι οι άλλοι βλέπουν αμέσως ότι το έχεις αναλάβει. Μετά «Αντιγραφή κειμένου» → «Γράψε μήνυμα» → επικόλληση, προσαρμογή όπως θέλεις, αποστολή. Αν υπάρχει ήδη όνομα, ο άνθρωπος έχει ήδη καλωσοριστεί.',
             'hilfe_5' => 'Αβεβαιότητα ή παράπονο; Μην αποφασίζεις μόνος/μόνη – ρώτα στην ομάδα. Μπορείς πάντα να πεις «Θα το ξεκαθαρίσω σε λίγο».',
             'datenschutz' => 'Το πότε ήταν κάποιος τελευταία εδώ εμφανίζεται σκόπιμα μόνο κατά προσέγγιση – δεν είναι εργαλείο ελέγχου, μόνο αφορμή για μια φιλική ερώτηση. Χειρίσου το εμπιστευτικά και μην το μεταδίδεις.',
             'kein_zugang' => 'Αυτή η σελίδα είναι για την Ομάδα κοινότητας.',
@@ -538,7 +538,7 @@ class Texte
         ],
     ];
 
-    /** Willkommens-Vorschlaege je Sprache des NEUEN Mitglieds. {name} = Vorname, {ich} = Name des Team-Mitglieds. */
+    /** Willkommens-Vorschlaege je Sprache des NEUEN Mitgestalters. {name} = Vorname, {ich} = Name des Team-Mitgestalters. */
     private const WILLKOMMEN = [
         'de' => "Hallo {name}, herzlich willkommen bei N.E.X.U.S.! 🌱\n\nSchön, dass du da bist. Ich bin {ich} aus dem Community-Team und freue mich, dich kennenzulernen. Wenn du Fragen hast oder nicht weißt, wo du anfangen sollst, schreib mir einfach – ich helfe gern.\n\nEin guter erster Schritt: Stell dich kurz im Kreis „Vorstellungen“ vor, zwei, drei Sätze reichen.\n\nHerzliche Grüße\n{ich}",
         'en' => "Hello {name}, a warm welcome to N.E.X.U.S.! 🌱\n\nGreat that you are here. I am {ich} from the community team and glad to meet you. If you have questions or are not sure where to start, just write to me – I am happy to help.\n\nA good first step: introduce yourself briefly in the circle “Introductions”, two or three sentences are enough.\n\nWarm regards\n{ich}",
@@ -561,7 +561,7 @@ class Texte
         return self::T[$s][$schluessel] ?? self::T['en'][$schluessel] ?? $schluessel;
     }
 
-    /** Willkommenstext in der Sprache des Mitglieds ("en-US" -> "en"); unbekannte Sprachen bekommen Englisch. */
+    /** Willkommenstext in der Sprache des Mitgestalters ("en-US" -> "en"); unbekannte Sprachen bekommen Englisch. */
     public static function willkommen(?string $mitgliedsSprache, string $name, string $ich): string
     {
         $code = strtolower(explode('-', (string)$mitgliedsSprache)[0]);

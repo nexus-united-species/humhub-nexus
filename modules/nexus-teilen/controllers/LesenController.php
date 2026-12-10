@@ -194,7 +194,7 @@ class LesenController extends Controller
 
     /**
      * Suchmaschinen: Das Schaufenster und seine Beitraege duerfen gefunden werden (Josh, 03.10.2026:
-     * "am besten geht sie viral") -- ausgewaehlt von Admins und anonymisiert. Links, die ein Mitglied
+     * "am besten geht sie viral") -- ausgewaehlt von Admins und anonymisiert. Links, die ein Mitgestalter
      * nur zum Weitergeben freigegeben hat, bleiben fuer Suchmaschinen gesperrt.
      */
     private function kopfzeilen(bool $indexieren = false): void
@@ -261,7 +261,7 @@ class LesenController extends Controller
         );
     }
 
-    /** Erwaehnte Mitglieder (@Name) bleiben als Text stehen, aber ohne Link auf ihr Profil. */
+    /** Erwaehnte Mitgestalter (@Name) bleiben als Text stehen, aber ohne Link auf ihr Profil. */
     public static function namenEntlinken(string $html): string
     {
         $wir = preg_quote(Yii::$app->request->hostInfo, '#');

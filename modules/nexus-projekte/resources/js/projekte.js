@@ -66,7 +66,7 @@
     });
     // Rueckfrage im Fenster des Portals statt mit window.confirm: Firefox bietet bei Browser-Rueckfragen
     // "Diese Seite daran hindern, weitere Dialoge zu erzeugen" an -- danach antwortet confirm() still mit
-    // "Abbrechen", und der Knopf tat scheinbar nichts (Rueckmeldung eines Mitglieds, 20.10.2026).
+    // "Abbrechen", und der Knopf tat scheinbar nichts (Rueckmeldung eines Mitgestalters, 20.10.2026).
     function portalRueckfrage(frage) {
         try {
             var modal = window.humhub && humhub.require('ui.modal');
@@ -74,7 +74,7 @@
         } catch (x) { /* weiter mit dem Browser-Fenster */ }
         return Promise.resolve(window.confirm(frage));
     }
-    // ── Hochladen mit Fortschritt (Rueckmeldung eines Mitglieds, 26.10.2026: "den Hochladeprozess nicht verfolgen") ──
+    // ── Hochladen mit Fortschritt (Rueckmeldung eines Mitgestalters, 26.10.2026: "den Hochladeprozess nicht verfolgen") ──
     // Zeigt vorher, was ausgewaehlt ist, und beim Hochladen einen Balken mit Prozent; danach laedt die Seite neu.
     // Zu grosse Dateien gleich sagen: Sonst laedt jemand minutenlang hoch, und erst danach kommt die Absage.
     function zuGross(form, dateien) {

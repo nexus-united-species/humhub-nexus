@@ -26,7 +26,7 @@ $this->title = $dateiname;
     .nexus-md-preview-content h2,
     .nexus-md-preview-content h3 { margin-top: 1.2em; }
     /* Keine festen hellen Farben: im dunklen Modus stand sonst helle (goldene) Schrift auf fast weissem
-       Grund und war nicht lesbar (Rueckmeldung eines Mitglieds mit Sehschwaeche). Durchsichtige Toenung
+       Grund und war nicht lesbar (Rueckmeldung eines Mitgestalters mit Sehschwaeche). Durchsichtige Toenung
        und die Schriftfarbe der Seite passen in beiden Modi. */
     .nexus-md-preview-content pre { background: rgba(127, 127, 127, .15); color: inherit; padding: 10px; border-radius: 4px; overflow-x: auto; }
     .nexus-md-preview-content code { background: rgba(127, 127, 127, .15); color: inherit; padding: 2px 4px; border-radius: 3px; }

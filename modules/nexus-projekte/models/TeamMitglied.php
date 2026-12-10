@@ -6,7 +6,7 @@ use humhub\components\ActiveRecord;
 use humhub\modules\user\models\User;
 
 /**
- * Mitgliedschaft in einem Team: angefragt (nach "Da helfe ich mit") -> dabei (nach dem Gespraech von der
+ * Teilnahme in einem Team: angefragt (nach "Da helfe ich mit") -> dabei (nach dem Gespraech von der
  * Leitung aufgenommen) -> beendet ("Ich hoere auf" oder Absage). Eine Zeile je Mensch und Team.
  *
  * @property int $id

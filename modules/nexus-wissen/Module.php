@@ -21,7 +21,7 @@ use Throwable;
  * - Lesen: alle angemeldeten Menschen, die den Kreis oeffnen koennen -- erst nach der Freigabe
  *   (Knopf auf der Startseite der Sammlung). Vorher sehen sie nur die Redaktion.
  * - Vorschlagen ("Ich moechte etwas ergaenzen / aendern") und "Im Kreis darueber sprechen":
- *   Mitglieder des Kreises.
+ *   Mitgestalter des Kreises.
  * - Redaktion: Systemadmins sowie Besitzer und Admins des Kreises. Sie schreiben Artikel (zuerst als
  *   Entwurf), laden Dateien hoch, pflegen die Kategorien und geben frei. Jede Aenderung wird als
  *   Version gespeichert.

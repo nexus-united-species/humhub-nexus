@@ -6,7 +6,7 @@
  *     in die Zwischenablage. Klappt beides nicht, kleines Fenster mit "Weitergeben ..." / "Kopieren".
  *   - NICHT oeffentlich: erst ein Hinweis (Josh: "muss eine Meldung kommen"), dass Aussenstehende nur
  *     die Anmeldeseite sehen und wie man den Beitrag ueber "..." oeffentlich stellt. Wer darf, kann es
- *     dort gleich mit einem Knopf tun; sonst "Nur an Mitglieder weitergeben".
+ *     dort gleich mit einem Knopf tun; sonst "Nur an Mitgestalter weitergeben".
  * "Oeffentlich lesbar machen" / "Freigabe aufheben" im "..."-Menue: Rueckfrage, dann speichern.
  *
  * Alle Texte kommen vom Server (in der Sprache des Menschen) -- hier steht keine Beschriftung.

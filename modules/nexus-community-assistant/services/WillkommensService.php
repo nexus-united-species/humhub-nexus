@@ -9,7 +9,7 @@ use Throwable;
 use Yii;
 
 /**
- * Begruessung neuer Mitglieder (Josh, 02.10.2026 -- Text von Josh, siehe TEXTE). Gesendet vom
+ * Begruessung neuer Mitgestalter (Josh, 02.10.2026 -- Text von Josh, siehe TEXTE). Gesendet vom
  * Konto Nova, der Text spricht aber als "Willkommensteam" und nennt die KI nur beim Antworten
  * (Josh: manche Menschen sind vorsichtig und haben Angst vor KI).
  *
@@ -253,7 +253,7 @@ class WillkommensService
             $liste[] = "- id {$kreis->id}: {$kreis->name} – " . trim(preg_replace('/\s+/', ' ', (string)$kreis->description));
         }
         $sprachname = ['de' => 'Deutsch', 'en' => 'Englisch', 'es' => 'Spanisch', 'ru' => 'Russisch', 'fr' => 'Französisch', 'nl' => 'Niederländisch', 'el' => 'Griechisch'][$sprache];
-        $prompt = "Ein neues Mitglied hat bei der Registrierung bei N.E.X.U.S. geschrieben:\n"
+        $prompt = "Ein neuer Mitgestalter hat bei der Registrierung bei N.E.X.U.S. geschrieben:\n"
             . "- Was erhofft es sich: {$antworten['erwartung']}\n"
             . "- Fähigkeiten oder Beruf: {$antworten['faehigkeiten']}\n"
             . "- Was könnte es einbringen: {$antworten['einbringen']}\n\n"

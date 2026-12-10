@@ -30,7 +30,7 @@ use Yii;
  * (humhub.firebase.js, enableNotificationsButtonHandler -- dort steht
  * ausdruecklich, dass iOS/WebKit Notification.requestPermission() nur
  * synchron aus einem echten Fingertipp heraus akzeptiert). Meldung dazu:
- * Rueckmeldung eines Mitglieds, iPhone, 09.09.2026 -- Hinweisfenster erschien, liess sich aber
+ * Rueckmeldung eines Mitgestalters, iPhone, 09.09.2026 -- Hinweisfenster erschien, liess sich aber
  * nicht bedienen. Behoben (Platzierung/Touch-CSS), die grundsaetzliche
  * Kollision mit dem iOS-Sonderfall in fcm-push bleibt aber ein Punkt, den
  * man bei kuenftigen Problemen mit iOS zuerst pruefen sollte.

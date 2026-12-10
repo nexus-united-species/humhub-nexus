@@ -10,7 +10,7 @@ use yii\web\BadRequestHttpException;
 /**
  * Sprachumschalter DE / EN / ES oben in der Kopfzeile (Josh, 25.09.2026).
  *
- * HumHub hat dafuer nur das Einstellungen-Formular, das neue Mitglieder
+ * HumHub hat dafuer nur das Einstellungen-Formular, das neue Mitgestalter
  * nicht finden (Tania musste suchen). Ein Klick setzt die Sprache des
  * eigenen Kontos und fuehrt zurueck auf dieselbe Seite.
  */
@@ -72,7 +72,7 @@ class SpracheController extends Controller
         $vorher = (string)$benutzer->language;
         $benutzer->updateAttributes(['language' => $sprache]);
 
-        // Kurze Meldung nach dem Umstellen (07.10.2026: ein Mitglied landete versehentlich auf Spanisch
+        // Kurze Meldung nach dem Umstellen (07.10.2026: ein Mitgestalter landete versehentlich auf Spanisch
         // und dachte, er haette nichts gemacht). In der NEUEN Sprache und in der BISHERIGEN -- wer sich
         // verklickt hat, versteht die neue Sprache womoeglich nicht.
         $meldung = self::MELDUNG[self::kurz($sprache)];

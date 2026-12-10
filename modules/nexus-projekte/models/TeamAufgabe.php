@@ -7,7 +7,7 @@ use humhub\modules\user\models\User;
 
 /**
  * Eine Aufgabe eines Teams: regelmaessig ("Vorstellungen beantworten") oder einmalig, mit zustaendiger Person
- * und Vertretung. Die Mitglieder tragen sich selbst ein.
+ * und Vertretung. Die Mitgestalter tragen sich selbst ein.
  *
  * @property int $id
  * @property int $team_id

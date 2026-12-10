@@ -6,7 +6,7 @@ use humhub\components\ActiveRecord;
 use humhub\modules\user\models\User;
 
 /**
- * Ein Vorschlag eines Kreis-Mitglieds: etwas ergaenzen oder aendern.
+ * Ein Vorschlag eines Kreis-Mitgestalters: etwas ergaenzen oder aendern.
  *
  * @property int $id
  * @property int $artikel_id

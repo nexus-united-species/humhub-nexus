@@ -6,7 +6,7 @@ use humhub\components\ActiveRecord;
 
 /**
  * Eingegangenes Geld. Frei (zweck_kachel_id NULL) oder zweckgebunden. Referenz und Notiz sind intern --
- * sie stehen nie auf der Ampel-Seite der Mitglieder und nie in den oeffentlichen Zahlen.
+ * sie stehen nie auf der Ampel-Seite der Mitgestalter und nie in den oeffentlichen Zahlen.
  *
  * @property int $id
  * @property string $datum

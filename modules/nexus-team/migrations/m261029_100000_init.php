@@ -3,8 +3,8 @@
 use humhub\components\Migration;
 
 /**
- * Wer hat ein neues Mitglied persoenlich begruesst? Eine Zeile je Mensch (die erste Begruessung zaehlt);
- * das Team sieht so, wen noch niemand begruesst hat. Speichert nichts ueber das Verhalten der Mitglieder.
+ * Wer hat ein neuer Mitgestalter persoenlich begruesst? Eine Zeile je Mensch (die erste Begruessung zaehlt);
+ * das Team sieht so, wen noch niemand begruesst hat. Speichert nichts ueber das Verhalten der Mitgestalter.
  */
 class m261029_100000_init extends Migration
 {

@@ -99,7 +99,7 @@ class TeilenController extends Controller
 
     /**
      * Admin-Vorschau vor dem Schaufenster: genau so, wie der Inhalt oeffentlich erscheint
-     * (anonymisiert), dazu gelb markiert alle Namen von Mitgliedern, die im Text stehen.
+     * (anonymisiert), dazu gelb markiert alle Namen von Mitgestaltern, die im Text stehen.
      */
     public function actionVorschau(int $id)
     {

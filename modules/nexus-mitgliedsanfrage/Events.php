@@ -12,10 +12,10 @@ use Yii;
 
 class Events
 {
-    public const TITEL = '👋 Neue Mitglieder';
+    public const TITEL = '👋 Neue Mitgestalter';
     public const ANGABE = 'nexus_anfrage';
     private const MAX_ZEICHEN = 1000;
-    /** So frisch muss eine Kreis-Mitgliedschaft sein, um als "gerade aus der Einladung" zu gelten */
+    /** So frisch muss eine Kreis-Teilnahme sein, um als "gerade aus der Einladung" zu gelten */
     private const NEU_SEKUNDEN = 900;
 
     /** Reihenfolge und Ueberschriften der Antworten in der Nachricht an die Admins. */
@@ -77,7 +77,7 @@ class Events
         }
 
         $text = self::nachricht($mensch, $sauber);
-        // Systemadmins UND das Community-Team (Modul nexus-team, seit 29.10.2026): wer neue Mitglieder
+        // Systemadmins UND das Community-Team (Modul nexus-team, seit 29.10.2026): wer neue Mitgestalter
         // begruesst, soll die Antworten auf die Kennenlern-Fragen auch bekommen.
         $empfaenger = [];
         foreach (ZeitService::admins() as $admin) {
@@ -124,7 +124,7 @@ class Events
     /**
      * Kreis, in den HumHub den Menschen beim Anlegen des Kontos aus einer Einladung aufgenommen hat
      * (User::setUpApproved) -- erkennbar daran, dass es kein Standard-Kreis fuer alle ist und die
-     * Mitgliedschaft gerade erst entstanden ist.
+     * Teilnahme gerade erst entstanden ist.
      */
     private static function eingeladenerKreis(User $mensch): ?Space
     {
@@ -189,7 +189,7 @@ class Events
     /** @param array<string, string> $antworten */
     private static function nachricht(User $mensch, array $antworten): string
     {
-        $zeilen = ['👋 **Neues Mitglied: ' . $mensch->displayName . '** (@' . $mensch->username . ')', ''];
+        $zeilen = ['👋 **Neuer Mitgestalter: ' . $mensch->displayName . '** (@' . $mensch->username . ')', ''];
         foreach (self::FRAGEN as $schluessel => $frage) {
             $antwort = $antworten[$schluessel] !== '' ? $antworten[$schluessel] : '(keine Angabe)';
             $zeilen[] = '**' . $frage . '**';

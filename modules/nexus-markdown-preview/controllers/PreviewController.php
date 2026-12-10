@@ -19,7 +19,7 @@ use yii\web\NotFoundHttpException;
  * Sicherheit: cebe/markdown laesst eingebettetes rohes HTML im Quelltext
  * standardmaessig durch (wie die meisten Markdown-Parser). Ohne Reinigung
  * koennte eine hochgeladene .md-Datei Skript-Code einschleusen, der beim
- * Ansehen durch ein ANDERES Mitglied ausgefuehrt wuerde -- deshalb IMMER
+ * Ansehen durch ein ANDERES Mitgestalter ausgefuehrt wuerde -- deshalb IMMER
  * durch HtmlPurifier (dieselbe Bibliothek, die auch HumHubs eigener
  * Rich-Text-Konverter nutzt) schicken, bevor irgendwas angezeigt wird.
  * Zugriff wird zusaetzlich ueber File::canView() geprueft -- der

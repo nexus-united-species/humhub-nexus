@@ -14,7 +14,7 @@ use Yii;
  * - Themen-Leiste ueber dem Feed jedes Kreises, der Themen hat: ein Klick filtert den Feed.
  * - Beim Schreiben eine sichtbare Auswahl "Thema" mit der Vorgabe "Allgemein".
  * Themen anlegen, umbenennen und sortieren die Kreis-Admins wie gehabt in HumHub (Kreis -> Zahnrad ->
- * Einstellungen -> Themen); Mitglieder koennen keine neuen Themen anlegen (HumHub-Recht AddTopic).
+ * Einstellungen -> Themen); Mitgestalter koennen keine neuen Themen anlegen (HumHub-Recht AddTopic).
  */
 class Module extends \humhub\components\Module
 {

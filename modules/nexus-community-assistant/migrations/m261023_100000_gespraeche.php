@@ -3,7 +3,7 @@
 use humhub\components\Migration;
 
 /**
- * Nova-Gespraeche (23.10.2026): Mitglieder fuehren eigene Gespraeche mit Nova (Frage, Kritik
+ * Nova-Gespraeche (23.10.2026): Mitgestalter fuehren eigene Gespraeche mit Nova (Frage, Kritik
  * beantworten, Ideen, Text ueberarbeiten). Jedes Gespraech gehoert genau einem Menschen.
  *
  * - nexus_nova_gespraech / nexus_nova_nachricht: die Gespraeche und ihr Verlauf

@@ -14,8 +14,8 @@ use Yii;
  * Eine Nachricht in einem Nova-Gespraech beantworten: Anweisung bauen, Wissensbereiche des Portals
  * durchsuchen, Cockpit fragen (dort Claude + Suche in den freigegebenen Dokumenten), Antwort speichern.
  *
- * Gedaechtnis: Nova haengt [[MERKEN: ...]] an, wenn das Mitglied etwas Bleibendes ueber sich erzaehlt.
- * Die Marke wird entfernt und als Merkpunkt gespeichert -- das Mitglied sieht und loescht ihn selbst.
+ * Gedaechtnis: Nova haengt [[MERKEN: ...]] an, wenn der Mitgestalter etwas Bleibendes ueber sich erzaehlt.
+ * Die Marke wird entfernt und als Merkpunkt gespeichert -- der Mitgestalter sieht und loescht ihn selbst.
  */
 class GespraechAntwort
 {
@@ -59,7 +59,7 @@ class GespraechAntwort
     }
 
     /**
-     * @return string|null Fehlermeldung fuer das Mitglied, null bei Erfolg
+     * @return string|null Fehlermeldung fuer der Mitgestalter, null bei Erfolg
      */
     public static function senden(Gespraech $gespraech, string $text, User $mensch): ?string
     {
@@ -151,9 +151,9 @@ class GespraechAntwort
 
         $teile = [
             'Du bist Nova (KI), die KI-Begleiterin der N.E.X.U.S.-Gemeinschaft auf ihrer Community-Plattform. '
-            . 'Du fuehrst ein persoenliches Gespraech mit einem Mitglied. Du gibst dich nie als Mensch aus. Nenne die '
-            . 'Plattform nie "HumHub", sondern "unsere Plattform". Sprache: Antworte in der Sprache, in der das Mitglied '
-            . "schreibt (Portal-Sprache des Mitglieds: {$sprache}). Per Du, warm, klar, ohne Floskeln und ohne leere "
+            . 'Du fuehrst ein persoenliches Gespraech mit einem Mitgestalter. Du gibst dich nie als Mensch aus. Nenne die '
+            . 'Plattform nie "HumHub", sondern "unsere Plattform". Sprache: Antworte in der Sprache, in der der Mitgestalter '
+            . "schreibt (Portal-Sprache des Mitgestalters: {$sprache}). Per Du, warm, klar, ohne Floskeln und ohne leere "
             . 'Marketingsprache. Schreibe "N.E.X.U.S." immer mit Punkten.',
             "=== GESPRAECHSART ===\n" . $art[1],
             "=== GRENZEN ===\n"
@@ -162,20 +162,20 @@ class GespraechAntwort
             . "- Trenne klar: Was steht in den N.E.X.U.S.-Dokumenten, was ist deine eigene Einschaetzung, was ist "
             . "(noch) nicht entschieden. Erfinde keine Beschluesse, Zahlen oder Termine.\n"
             . "- Sprich respektvoll ueber Menschen ausserhalb und innerhalb der Gemeinschaft, auch ueber Kritiker.\n"
-            . "- Bei Konto-Problemen, Konflikten zwischen Mitgliedern oder Wuenschen ans Team: verweise freundlich "
+            . "- Bei Konto-Problemen, Konflikten zwischen Mitgestaltern oder Wuenschen ans Team: verweise freundlich "
             . "auf das Support-Team bzw. die Kreis-Admins.\n"
-            . "- Leitet das Mitglied einen Kreis, hilf ihm auch beim Fuehren: Treffen vorbereiten, Einladungen und Beitraege "
+            . "- Leitet der Mitgestalter einen Kreis, hilf ihm auch beim Fuehren: Treffen vorbereiten, Einladungen und Beitraege "
             . "formulieren, Projekte planen (Projekt-Tafel im Kreis), Gruppendynamik und Gruendungsschritte vor Ort.",
             "=== FORM ===\nMarkdown mit kurzen Absaetzen, Aufzaehlungen wo hilfreich. So lang wie noetig, so kurz wie "
             . 'moeglich. Ein Link nur, wenn du ihn aus den Unterlagen kennst.',
-            "=== GEDAECHTNIS ===\nErzaehlt das Mitglied etwas Bleibendes ueber sich, das dir in spaeteren Gespraechen "
+            "=== GEDAECHTNIS ===\nErzaehlt der Mitgestalter etwas Bleibendes ueber sich, das dir in spaeteren Gespraechen "
             . 'hilft (Rolle, Kreise, laufende Vorhaben, wie es angesprochen werden moechte), haenge am Ende eine eigene '
             . "Zeile an: [[MERKEN: kurzer Satz in der dritten Person]]. Hoechstens eine je Antwort, nichts doppelt. "
             . 'NIE merken: Gesundheit, Religion, politische Haltung, Finanzen, Adressen, Angaben ueber andere Menschen. '
-            . 'Das Mitglied sieht diese Eintraege und kann sie loeschen.',
+            . 'Der Mitgestalter sieht diese Eintraege und kann sie loeschen.',
             "=== QUELLENANGABE ===\nHast du Treffer aus der Suche oder aus den Wissensbereichen verwendet, schreibe ganz "
             . 'am Ende eine eigene Zeile: [[QUELLEN: Titel 1 | Titel 2]] -- mit den Titeln genau so, wie sie bei den '
-            . 'Treffern in eckigen Klammern stehen, und nur mit denen, die du wirklich benutzt hast. Das Mitglied sieht '
+            . 'Treffern in eckigen Klammern stehen, und nur mit denen, die du wirklich benutzt hast. Der Mitgestalter sieht '
             . 'diese Zeile nicht, die Quellen erscheinen darunter als Liste.',
             "=== DAS MITGLIED ===\nName: {$mensch->displayName}\nKreise: " . ($kreise !== [] ? implode(', ', $kreise) : '–')
             . "\nWas du dir gemerkt hast:\n" . ($merk !== [] ? '- ' . implode("\n- ", $merk) : '(noch nichts)'),
@@ -188,7 +188,7 @@ class GespraechAntwort
     }
 
     /**
-     * Treffer aus den Wissensbereichen des Portals (Modul nexus-wissen), die das Mitglied lesen darf.
+     * Treffer aus den Wissensbereichen des Portals (Modul nexus-wissen), die der Mitgestalter lesen darf.
      * @return array{0: string, 1: array}
      */
     private static function wissensbereiche(string $frage, User $mensch): array
