@@ -28,6 +28,8 @@ use nexus\modules\agora\services\Zeit;
 /* @var $optionen \nexus\modules\agora\models\Option[] */
 /* @var $stichwahl Antrag|null */
 /* @var $ursprung Antrag|null */
+/* @var $meineUebertragung \nexus\modules\agora\models\Uebertragung|null */
+/* @var $anMich \nexus\modules\agora\models\Uebertragung[] */
 
 $optLabel = [];
 foreach ($optionen as $o) { $optLabel[(int)$o->id] = $o->label; }
@@ -118,6 +120,10 @@ $anzahlEdits = count($bearbeitungen);
                         <?= Html::endForm() ?>
                     <?php elseif ($istMitglied) : ?>
                         <p class="nx-ag-warnung"><?= Html::encode(Texte::t('spaeter_beigetreten')) ?></p>
+                    <?php endif; ?>
+                    <?php if (Regeln::darfAbstimmen($a, $ich)) : ?>
+                        <?= $this->render('_uebertragung', ['kreis' => $kreis, 'a' => $a, 'ich' => $ich, 'meine' => $meine,
+                            'meineUebertragung' => $meineUebertragung, 'anMich' => $anMich, 'berechtigt' => $berechtigt ?? [], 'personen' => $personen]) ?>
                     <?php endif; ?>
                     <p class="nx-ag-klein" style="margin-top:.6rem"><?= Html::encode(Texte::t('zaehler', ['{n}' => $gueltigAbgestimmt, '{m}' => $anzahlBerechtigt])) ?></p>
                 </div>
@@ -230,7 +236,7 @@ $anzahlEdits = count($bearbeitungen);
                                 <tr>
                                     <td><?= Html::encode($name($z['id'])) ?></td>
                                     <td><strong><?= Html::encode($wahlText($z['wahl'], $z['wahl'] === 'ABSTAIN' ? null : $z['opt'])) ?></strong></td>
-                                    <td><?= Html::encode((string)$z['begr']) ?></td>
+                                    <td><?= $z['via'] !== null ? '<em>' . Html::encode(Texte::t('ld_uebertragen_von', ['{name}' => $name((int)$z['via'])])) . '</em>' : Html::encode((string)$z['begr']) ?></td>
                                 </tr>
                             <?php endforeach; ?>
                             </tbody>
@@ -271,6 +277,8 @@ $anzahlEdits = count($bearbeitungen);
                         'PROPOSAL_EDITED' => Texte::t('h_PROPOSAL_EDITED', ['{vb}' => $d['versionBefore'] ?? '?', '{va}' => $d['versionAfter'] ?? '?']),
                         'PROPOSAL_STATUS_CHANGED' => Texte::t('h_PROPOSAL_STATUS_CHANGED', ['{von}' => Texte::status((string)($d['from'] ?? '')), '{nach}' => Texte::status((string)($d['to'] ?? ''))]),
                         'RESULT_CALCULATED' => Texte::t('h_RESULT_CALCULATED', ['{ergebnis}' => Texte::t('e_' . ($d['result'] ?? 'invalid'))]),
+                        'DELEGATION_CREATED', 'DELEGATION_REVOKED', 'DELEGATION_REVOKED_BY_DIRECT_VOTE', 'DELEGATION_SUPERSEDED', 'DELEGATION_EXPIRED', 'DELEGATION_INVALIDATED'
+                            => Texte::t('h_' . $h->eventType, ['{von}' => (string)($d['delegatorName'] ?? '?'), '{an}' => (string)($d['delegateName'] ?? '?')]),
                         default => Texte::t('h_' . $h->eventType) === 'h_' . $h->eventType ? $h->eventType : Texte::t('h_' . $h->eventType),
                     };
                     if ($istMitglied && $h->eventType === 'VOTE_CAST') {

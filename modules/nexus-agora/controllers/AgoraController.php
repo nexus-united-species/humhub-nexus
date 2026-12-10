@@ -13,6 +13,7 @@ use nexus\modules\agora\models\Beschluss;
 use nexus\modules\agora\models\Einstellung;
 use nexus\modules\agora\models\Historie;
 use nexus\modules\agora\models\Stimme;
+use nexus\modules\agora\models\Uebertragung;
 use nexus\modules\agora\Module;
 use nexus\modules\agora\services\Ablauf;
 use nexus\modules\agora\services\Fehler;
@@ -33,7 +34,7 @@ class AgoraController extends ContentContainerController
     {
         return [
             [ControllerAccess::RULE_LOGGED_IN_ONLY],
-            [ControllerAccess::RULE_POST => ['speichern', 'bearbeiten', 'schritt', 'stimme']],
+            [ControllerAccess::RULE_POST => ['speichern', 'bearbeiten', 'schritt', 'stimme', 'uebertragen', 'widerrufen']],
         ];
     }
 
@@ -205,6 +206,30 @@ class AgoraController extends ContentContainerController
         return $this->zurAnsicht($a);
     }
 
+    public function actionUebertragen(int $id)
+    {
+        $a = $this->antrag($id);
+        try {
+            Ablauf::uebertragen($a, $this->ich(), (int)Yii::$app->request->post('an', 0));
+            $this->meldung(Texte::t('gespeichert'));
+        } catch (Fehler $e) {
+            $this->meldung($e->getMessage(), true);
+        }
+        return $this->zurAnsicht($a);
+    }
+
+    public function actionWiderrufen(int $id)
+    {
+        $a = $this->antrag($id);
+        try {
+            Ablauf::widerrufen($a, $this->ich());
+            $this->meldung(Texte::t('gespeichert'));
+        } catch (Fehler $e) {
+            $this->meldung($e->getMessage(), true);
+        }
+        return $this->zurAnsicht($a);
+    }
+
     public function actionAnsicht(int $id, string $reiter = 'details')
     {
         Ablauf::faelligeAuswerten($this->kreis()->id);
@@ -233,6 +258,8 @@ class AgoraController extends ContentContainerController
             'historie' => $reiter === 'historie' ? Historie::find()->where(['proposalId' => $a->id])->orderBy(['id' => SORT_ASC])->all() : [],
             'beschluss' => Beschluss::findOne(['proposalId' => $a->id]),
             'optionen' => $a->optionen,
+            'meineUebertragung' => Uebertragung::aktiveVon((int)$a->id, (int)$ich->id),
+            'anMich' => Uebertragung::aktiveAn((int)$a->id, (int)$ich->id),
             'stichwahl' => Antrag::findOne(['runoffOfProposalId' => $a->id]),
             'ursprung' => $a->runoffOfProposalId ? Antrag::findOne(['id' => $a->runoffOfProposalId, 'cellId' => $a->cellId]) : null,
         ]);

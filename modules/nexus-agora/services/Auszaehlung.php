@@ -5,6 +5,7 @@ namespace nexus\modules\agora\services;
 use nexus\modules\agora\models\Antrag;
 use nexus\modules\agora\models\Option;
 use nexus\modules\agora\models\Stimme;
+use nexus\modules\agora\models\Uebertragung;
 
 /**
  * Auszaehlung (Uebergabe Abschnitt 6) -- Reihenfolge der Pruefungen GENAU wie in der OneApp.
@@ -43,7 +44,39 @@ class Auszaehlung
                 'delegatedVia' => null,
             ];
         }
-        // Etappe 3 (Stimmuebertragung) haengt hier die uebertragenen Stimmen an.
+        // Stimmuebertragungen (Abschnitt 7) -- nicht bei Kandidatenwahl und nicht bei Buergschaftspflicht.
+        // Feste Reihenfolge nach createdAt, dann id. NICHT weitergereicht: A -> B zaehlt nur, wenn B SELBST abstimmt.
+        $ereignisse = [];
+        if ($a->votingMode !== Antrag::CANDIDATE_CHOICE && (int)$a->requiredVouches === 0) {
+            $direkt = [];
+            foreach ($gezaehlt as $g) {
+                $direkt[$g['voterId']] = $g;
+            }
+            $aktiv = Uebertragung::find()->where(['proposalId' => $a->id, 'status' => Uebertragung::ACTIVE])
+                ->orderBy(['createdAt' => SORT_ASC, 'id' => SORT_ASC])->all();
+            foreach ($aktiv as $u) {
+                $von = (int)$u->delegatorId;
+                $an = (int)$u->delegateId;
+                if (!in_array($von, $berechtigt, true) || !in_array($an, $berechtigt, true)) {
+                    $ereignisse[] = ['DELEGATION_INVALIDATED', (int)$u->id];   // 1./2. Geber oder Empfaenger nicht stimmberechtigt
+                    continue;
+                }
+                if (isset($direkt[$von])) {
+                    continue;   // 3. eigene Stimme gilt
+                }
+                if (!isset($direkt[$an])) {
+                    $ereignisse[] = ['DELEGATION_EXPIRED', (int)$u->id];   // 4. Empfaenger hat nicht selbst abgestimmt
+                    continue;
+                }
+                $gezaehlt[] = [   // 5. zusaetzliche Stimme mit der Wahl des Empfaengers
+                    'voterId' => $von,
+                    'choice' => $direkt[$an]['choice'],
+                    'selectedOptionId' => $direkt[$an]['selectedOptionId'],
+                    'delegated' => true,
+                    'delegatedVia' => $an,
+                ];
+            }
+        }
 
         $ja = count(array_filter($gezaehlt, fn($g) => $g['choice'] === Stimme::YES));
         $nein = count(array_filter($gezaehlt, fn($g) => $g['choice'] === Stimme::NO));
@@ -54,7 +87,7 @@ class Auszaehlung
         $erg = [
             'result' => 'invalid', 'reason' => null, 'yes' => $ja, 'no' => $nein, 'abstain' => $enth,
             'participation' => $beteiligung, 'eligible' => count($berechtigt),
-            'optionResults' => null, 'tieOptionIds' => null, 'counted' => $gezaehlt,
+            'optionResults' => null, 'tieOptionIds' => null, 'counted' => $gezaehlt, 'delegationEvents' => $ereignisse,
         ];
 
         if ($a->votingMode === Antrag::YES_NO_ABSTAIN) {

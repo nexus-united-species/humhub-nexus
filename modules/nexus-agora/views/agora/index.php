@@ -5,6 +5,7 @@ use humhub\modules\space\models\Space;
 use humhub\modules\comment\models\Comment;
 use nexus\modules\agora\models\Antrag;
 use nexus\modules\agora\models\Stimme;
+use nexus\modules\agora\models\Uebertragung;
 use nexus\modules\agora\services\Texte;
 use nexus\modules\agora\services\Zeit;
 
@@ -53,6 +54,8 @@ if ($darfEinstellungen) {
                                     <?php if ($a->istStimmberechtigt((int)Yii::$app->user->id)) : ?>
                                         <?php if (Stimme::find()->where(['proposalId' => $a->id, 'voterId' => Yii::$app->user->id])->exists()) : ?>
                                             <span><?= Html::encode(Texte::t('liste_abgestimmt')) ?></span>
+                                        <?php elseif (Uebertragung::aktiveVon((int)$a->id, (int)Yii::$app->user->id) !== null) : ?>
+                                            <span><?= Html::encode(Texte::t('liste_delegiert')) ?></span>
                                         <?php else : ?>
                                             <span class="nx-ag-fehlt"><?= Html::encode(Texte::t('liste_fehlt')) ?></span>
                                         <?php endif; ?>

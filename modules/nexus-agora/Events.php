@@ -9,6 +9,7 @@ use humhub\helpers\Html;
 use nexus\modules\agora\assets\AgoraAsset;
 use nexus\modules\agora\models\Antrag;
 use nexus\modules\agora\models\Stimme;
+use nexus\modules\agora\models\Uebertragung;
 use nexus\modules\agora\services\Ablauf;
 use nexus\modules\agora\services\Regeln;
 use nexus\modules\agora\services\Texte;
@@ -65,7 +66,8 @@ class Events
             if ($abstimmungen !== []) {
                 $fehlt = 0;
                 foreach ($abstimmungen as $a) {
-                    if ($a->istStimmberechtigt((int)$ich->id) && !Stimme::find()->where(['proposalId' => $a->id, 'voterId' => $ich->id])->exists()) {
+                    if ($a->istStimmberechtigt((int)$ich->id) && !Stimme::find()->where(['proposalId' => $a->id, 'voterId' => $ich->id])->exists()
+                        && Uebertragung::aktiveVon((int)$a->id, (int)$ich->id) === null) {
                         $fehlt++;
                     }
                 }

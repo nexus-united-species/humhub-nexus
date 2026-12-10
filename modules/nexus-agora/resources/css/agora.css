@@ -61,3 +61,5 @@ a.nx-ag-kopf-fehlt .title strong { color: #c9a227; }
 .nx-agora .nx-ag-fehlt { color: #c9a227; font-weight: 700; }
 .nx-agora .nx-ag-optionen-anzeige { margin: 0 0 .5rem; padding-left: 1.4rem; }
 .nx-agora .nx-ag-optionen-anzeige li { margin: .2rem 0; }
+.nx-agora .nx-ag-ld { border-top: 1px solid var(--nx-ag-rand); margin-top: 1rem; padding-top: .8rem; }
+.nx-agora .nx-ag-ld h3 { font-size: 1rem; margin: 0 0 .5rem; }

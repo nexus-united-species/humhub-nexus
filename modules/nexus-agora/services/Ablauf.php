@@ -12,6 +12,8 @@ use nexus\modules\agora\models\Einstellung;
 use nexus\modules\agora\models\Historie;
 use nexus\modules\agora\models\Option;
 use nexus\modules\agora\models\Stimme;
+use nexus\modules\agora\models\Uebertragung;
+use humhub\modules\user\models\User as Konto;
 use nexus\modules\agora\Module;
 use nexus\modules\agora\notifications\AbstimmungBeendet;
 use nexus\modules\agora\notifications\AbstimmungGestartet;
@@ -249,9 +251,103 @@ class Ablauf
         $s->selectedOptionId = $optionId;
         $s->reasoning = $begruendung === '' ? null : mb_substr($begruendung, 0, 5000);
         $s->updatedAt = $jetzt;
-        $s->save(false);
-        $neu = ['choice' => $s->choice, 'selectedOptionId' => $s->selectedOptionId, 'reasoning' => $s->reasoning];
-        Historie::schreibe($a, $alt === null ? 'VOTE_CAST' : 'VOTE_CHANGED', $ich, $alt === null ? $neu : ['old' => $alt, 'new' => $neu]);
+        $tx = Yii::$app->db->beginTransaction();
+        try {
+            $s->save(false);
+            $neu = ['choice' => $s->choice, 'selectedOptionId' => $s->selectedOptionId, 'reasoning' => $s->reasoning];
+            Historie::schreibe($a, $alt === null ? 'VOTE_CAST' : 'VOTE_CHANGED', $ich, $alt === null ? $neu : ['old' => $alt, 'new' => $neu]);
+            // Die eigene Stimme hat immer Vorrang: eine aktive Uebertragung wird automatisch aufgehoben
+            $u = Uebertragung::aktiveVon((int)$a->id, (int)$ich->id);
+            if ($u !== null) {
+                $u->status = Uebertragung::REVOKED;
+                $u->updatedAt = $jetzt;
+                $u->save(false);
+                Historie::schreibe($a, 'DELEGATION_REVOKED_BY_DIRECT_VOTE', $ich, self::uebertragungDaten($u));
+            }
+            $tx->commit();
+        } catch (Throwable $e) {
+            $tx->rollBack();
+            throw $e;
+        }
+    }
+
+    /**
+     * Stimme uebertragen (Uebergabe Abschnitt 7): nur waehrend der Abstimmung, nicht bei Kandidatenwahl, nicht an sich
+     * selbst, nicht nach eigener Stimme; Geber und Empfaenger bestaetigte Mitgestalter. Eine bestehende Uebertragung an
+     * jemand anderes wird SUPERSEDED; an dieselbe Person passiert nichts.
+     */
+    public static function uebertragen(Antrag $a, User $ich, int $anId): void
+    {
+        self::uebertragungMoeglich($a);
+        if ($anId === (int)$ich->id) {
+            throw new Fehler(Texte::t('ue_nicht_selbst'));
+        }
+        if (Stimme::find()->where(['proposalId' => $a->id, 'voterId' => $ich->id])->exists()) {
+            throw new Fehler(Texte::t('ue_schon_abgestimmt'));
+        }
+        $an = Konto::findOne(['id' => $anId, 'status' => Konto::STATUS_ENABLED]);
+        if (!Regeln::istMitglied($a->kreis(), $ich) || $an === null || !Regeln::istMitglied($a->kreis(), $an)) {
+            throw new Fehler(Texte::t('ue_nur_mitgestalter'));
+        }
+        $tx = Yii::$app->db->beginTransaction();
+        try {
+            // Zeile sperren, damit zwei gleichzeitige Klicks nicht zwei aktive Uebertragungen erzeugen
+            Yii::$app->db->createCommand('SELECT id FROM nexus_agora_proposal WHERE id = :id FOR UPDATE', [':id' => $a->id])->queryScalar();
+            $jetzt = Zeit::jetzt();
+            $alt = Uebertragung::aktiveVon((int)$a->id, (int)$ich->id);
+            if ($alt !== null && (int)$alt->delegateId === $anId) {
+                $tx->rollBack();
+                return;   // an dieselbe Person: nichts tun
+            }
+            if ($alt !== null) {
+                $alt->status = Uebertragung::SUPERSEDED;
+                $alt->updatedAt = $jetzt;
+                $alt->save(false);
+                Historie::schreibe($a, 'DELEGATION_SUPERSEDED', $ich, self::uebertragungDaten($alt));
+            }
+            $u = new Uebertragung(['proposalId' => $a->id, 'cellId' => $a->cellId, 'delegatorId' => $ich->id, 'delegateId' => $anId,
+                'status' => Uebertragung::ACTIVE, 'createdAt' => $jetzt, 'updatedAt' => $jetzt]);
+            $u->insert(false);
+            Historie::schreibe($a, 'DELEGATION_CREATED', $ich, self::uebertragungDaten($u));
+            $tx->commit();
+        } catch (Throwable $e) {
+            $tx->rollBack();
+            throw $e;
+        }
+    }
+
+    /** Zuruecknehmen: nur ACTIVE, nur waehrend der Abstimmung vor dem Ende */
+    public static function widerrufen(Antrag $a, User $ich): void
+    {
+        self::uebertragungMoeglich($a);
+        $u = Uebertragung::aktiveVon((int)$a->id, (int)$ich->id);
+        if ($u === null) {
+            throw new Fehler(Texte::t('ue_keine'));
+        }
+        $u->status = Uebertragung::REVOKED;
+        $u->updatedAt = Zeit::jetzt();
+        $u->save(false);
+        Historie::schreibe($a, 'DELEGATION_REVOKED', $ich, self::uebertragungDaten($u));
+    }
+
+    private static function uebertragungMoeglich(Antrag $a): void
+    {
+        if ($a->status !== Antrag::VOTING || time() >= (Zeit::stempel($a->votingEndsAt) ?? 0)) {
+            throw new Fehler(Texte::t('ue_nur_abstimmung'));
+        }
+        if ($a->votingMode === Antrag::CANDIDATE_CHOICE) {
+            throw new Fehler(Texte::t('ue_nicht_kandidaten'));
+        }
+    }
+
+    public static function uebertragungDaten(Uebertragung $u): array
+    {
+        $namen = [];
+        foreach (Konto::find()->where(['id' => [$u->delegatorId, $u->delegateId]])->all() as $k) {
+            $namen[(int)$k->id] = $k->displayName;
+        }
+        return ['delegationId' => (int)$u->id, 'delegatorId' => (int)$u->delegatorId, 'delegatorName' => $namen[(int)$u->delegatorId] ?? null,
+            'delegateId' => (int)$u->delegateId, 'delegateName' => $namen[(int)$u->delegateId] ?? null];
     }
 
     public static function archivieren(Antrag $a, User $ich): void
@@ -323,6 +419,10 @@ class Ablauf
                 return false;
             }
             $ergebnis = Auszaehlung::zaehle($a);
+            foreach ($ergebnis['delegationEvents'] as [$ereignis, $uid]) {
+                $u = Uebertragung::findOne($uid);
+                Historie::schreibe($a, $ereignis, null, $u === null ? ['delegationId' => $uid] : self::uebertragungDaten($u), 'System');
+            }
             $jetzt = Zeit::jetzt();
             $a->status = Antrag::DECIDED;
             $a->decidedAt = $jetzt;
