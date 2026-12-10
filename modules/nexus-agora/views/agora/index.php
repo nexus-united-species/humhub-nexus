@@ -2,7 +2,9 @@
 
 use humhub\helpers\Html;
 use humhub\modules\space\models\Space;
+use humhub\modules\comment\models\Comment;
 use nexus\modules\agora\models\Antrag;
+use nexus\modules\agora\models\Stimme;
 use nexus\modules\agora\services\Texte;
 use nexus\modules\agora\services\Zeit;
 
@@ -48,6 +50,16 @@ if ($darfEinstellungen) {
                                 <?php if ($a->kategorieAnzeige() !== '') : ?><span><?= Html::encode($a->kategorieAnzeige()) ?></span><?php endif; ?>
                                 <?php if ($a->status === Antrag::VOTING) : ?>
                                     <span>🗳️ <?= Html::encode(Texte::t('endet_in', ['{rest}' => Zeit::rest($a->votingEndsAt)])) ?></span>
+                                    <?php if ($a->istStimmberechtigt((int)Yii::$app->user->id)) : ?>
+                                        <?php if (Stimme::find()->where(['proposalId' => $a->id, 'voterId' => Yii::$app->user->id])->exists()) : ?>
+                                            <span><?= Html::encode(Texte::t('liste_abgestimmt')) ?></span>
+                                        <?php else : ?>
+                                            <span class="nx-ag-fehlt"><?= Html::encode(Texte::t('liste_fehlt')) ?></span>
+                                        <?php endif; ?>
+                                    <?php endif; ?>
+                                <?php endif; ?>
+                                <?php if ($a->status !== Antrag::DRAFT) : ?>
+                                    <span><?= Html::encode(Texte::t('liste_beitraege', ['{n}' => (int)Comment::find()->where(['content_id' => $a->content->id])->count()])) ?></span>
                                 <?php endif; ?>
                             </div>
                         </a>

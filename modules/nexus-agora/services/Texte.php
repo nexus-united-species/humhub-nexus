@@ -44,6 +44,20 @@ class Texte
         'kat_umwelt' => 'Umwelt', 'kat_finanzen' => 'Finanzen', 'kat_it' => 'IT', 'kat_soziales' => 'Soziales',
         'kat_gesundheit' => 'Gesundheit', 'kat_bildung' => 'Bildung', 'kat_sonstiges' => 'Sonstiges',
 
+        // Kreiskopf
+        'kopf_abstimmung' => 'Abstimmung läuft',
+        'kopf_abstimmungen' => 'Abstimmungen laufen',
+        'kopf_stimm_ab' => 'stimm ab!',
+        'kopf_diskussion' => 'Antrag in Diskussion',
+        'kopf_titel_fehlt' => 'In der Agora läuft eine Abstimmung, und deine Stimme fehlt noch.',
+        'kopf_titel_abstimmung' => 'In der Agora läuft eine Abstimmung.',
+        'kopf_titel_diskussion' => 'In der Agora wird ein Antrag diskutiert – rede mit.',
+        'zur_diskussion' => 'Zur Diskussion ({n} Beiträge)',
+        'zur_diskussion_eins' => 'Zur Diskussion (1 Beitrag)',
+        'liste_abgestimmt' => '✓ Du hast abgestimmt',
+        'liste_fehlt' => 'Deine Stimme fehlt',
+        'liste_beitraege' => '💬 {n}',
+
         // Formular
         'titel' => 'Titel',
         'beschreibung' => 'Beschreibung',

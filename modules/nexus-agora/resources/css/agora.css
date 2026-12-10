@@ -52,3 +52,10 @@
 .nx-agora .nx-ag-warnung { background: rgba(201,162,39,.14); padding: .6rem .9rem; border-radius: 6px; margin: .6rem 0; }
 /* Diskussion: Kommentarfeld immer offen (HumHub blendet es sonst bis zum Klick auf "Kommentieren" aus) */
 .nx-agora .nx-ag-diskussion .comment-container.d-none { display: block !important; }
+/* Kreiskopf: laufende Abstimmung / Diskussion neben Beitraege/Mitgestalter/Follower */
+a.nx-ag-kopf-eintrag .entry { border-radius: 8px; padding: 0 .5rem; }
+a.nx-ag-kopf-eintrag:hover .entry, a.nx-ag-kopf-eintrag:focus .entry { background: rgba(201,162,39,.12); }
+a.nx-ag-kopf-fehlt .entry { background: rgba(201,162,39,.18); box-shadow: inset 0 0 0 2px #c9a227; }
+a.nx-ag-kopf-fehlt .title strong { color: #c9a227; }
+/* Liste: eigene Stimme */
+.nx-agora .nx-ag-fehlt { color: #c9a227; font-weight: 700; }

@@ -78,6 +78,35 @@ $anzahlEdits = count($bearbeitungen);
 
             <div class="nx-ag-text"><?= Html::encode($a->description) ?></div>
 
+            <?php if ($a->status === Antrag::VOTING) : ?>
+                <div class="nx-ag-kasten">
+                    <h2><?= Html::encode(Texte::t('abstimmen')) ?></h2>
+                    <?php if (Regeln::darfAbstimmen($a, $ich)) : ?>
+                        <?php if ($meine !== null) : ?><p class="nx-ag-klein"><?= Html::encode(Texte::t('schon_abgestimmt')) ?> <?= Html::encode(Texte::t('deine_stimme', ['{wahl}' => $wahlText($meine->choice)])) ?></p><?php endif; ?>
+                        <?= Html::beginForm($kreis->createUrl('/nexus-agora/agora/stimme', ['id' => $a->id]), 'post') ?>
+                            <div class="nx-ag-wahl" role="radiogroup">
+                                <?php foreach (['YES' => 'ja', 'NO' => 'nein', 'ABSTAIN' => 'enthaltung'] as $wert => $schluessel) : ?>
+                                    <input type="radio" name="wahl" id="ag-w-<?= $wert ?>" value="<?= $wert ?>" required<?= $meine !== null && $meine->choice === $wert ? ' checked' : '' ?>>
+                                    <label for="ag-w-<?= $wert ?>"><?= Html::encode(Texte::t($schluessel)) ?></label>
+                                <?php endforeach; ?>
+                            </div>
+                            <label class="form-label" for="ag-begr"><?= Html::encode(Texte::t('begruendung')) ?></label>
+                            <textarea id="ag-begr" class="form-control" name="begruendung" rows="3" maxlength="5000" placeholder="<?= Html::encode(Texte::t('begruendung_platzhalter')) ?>"><?= Html::encode($meine?->reasoning ?? '') ?></textarea>
+                            <div class="nx-ag-knoepfe"><button class="btn btn-primary" type="submit"><?= Html::encode(Texte::t($meine === null ? 'stimme_abgeben' : 'stimme_aktualisieren')) ?></button></div>
+                        <?= Html::endForm() ?>
+                    <?php elseif ($istMitglied) : ?>
+                        <p class="nx-ag-warnung"><?= Html::encode(Texte::t('spaeter_beigetreten')) ?></p>
+                    <?php endif; ?>
+                    <p class="nx-ag-klein" style="margin-top:.6rem"><?= Html::encode(Texte::t('zaehler', ['{n}' => $gueltigAbgestimmt, '{m}' => $anzahlBerechtigt])) ?></p>
+                </div>
+            <?php endif; ?>
+
+            <?php if ($istMitglied && $a->status !== Antrag::DRAFT) : ?>
+                <?php $nKomm = (int)\humhub\modules\comment\models\Comment::find()->where(['content_id' => $a->content->id])->count(); ?>
+                <p><?= Html::a('💬 ' . Html::encode($nKomm === 1 ? Texte::t('zur_diskussion_eins') : Texte::t('zur_diskussion', ['{n}' => $nKomm])),
+                    $kreis->createUrl('/nexus-agora/agora/ansicht', ['id' => $a->id, 'reiter' => 'diskussion']), ['class' => 'btn btn-light']) ?></p>
+            <?php endif; ?>
+
             <div class="nx-ag-kasten">
                 <h2><?= Html::encode(Texte::t('zeitplan')) ?></h2>
                 <dl class="nx-ag-zeitplan">
@@ -116,29 +145,6 @@ $anzahlEdits = count($bearbeitungen);
                 <?php if ($startSperre !== null) : ?><p class="nx-ag-klein" style="margin-top:.6rem"><?= Html::encode($startSperre) ?></p><?php endif; ?>
                 <?php if ($knoepfe !== '') : ?><div class="nx-ag-knoepfe"><?= $knoepfe ?></div><?php endif; ?>
             </div>
-
-            <?php if ($a->status === Antrag::VOTING) : ?>
-                <div class="nx-ag-kasten">
-                    <h2><?= Html::encode(Texte::t('abstimmen')) ?></h2>
-                    <?php if (Regeln::darfAbstimmen($a, $ich)) : ?>
-                        <?php if ($meine !== null) : ?><p class="nx-ag-klein"><?= Html::encode(Texte::t('schon_abgestimmt')) ?> <?= Html::encode(Texte::t('deine_stimme', ['{wahl}' => $wahlText($meine->choice)])) ?></p><?php endif; ?>
-                        <?= Html::beginForm($kreis->createUrl('/nexus-agora/agora/stimme', ['id' => $a->id]), 'post') ?>
-                            <div class="nx-ag-wahl" role="radiogroup">
-                                <?php foreach (['YES' => 'ja', 'NO' => 'nein', 'ABSTAIN' => 'enthaltung'] as $wert => $schluessel) : ?>
-                                    <input type="radio" name="wahl" id="ag-w-<?= $wert ?>" value="<?= $wert ?>" required<?= $meine !== null && $meine->choice === $wert ? ' checked' : '' ?>>
-                                    <label for="ag-w-<?= $wert ?>"><?= Html::encode(Texte::t($schluessel)) ?></label>
-                                <?php endforeach; ?>
-                            </div>
-                            <label class="form-label" for="ag-begr"><?= Html::encode(Texte::t('begruendung')) ?></label>
-                            <textarea id="ag-begr" class="form-control" name="begruendung" rows="3" maxlength="5000" placeholder="<?= Html::encode(Texte::t('begruendung_platzhalter')) ?>"><?= Html::encode($meine?->reasoning ?? '') ?></textarea>
-                            <div class="nx-ag-knoepfe"><button class="btn btn-primary" type="submit"><?= Html::encode(Texte::t($meine === null ? 'stimme_abgeben' : 'stimme_aktualisieren')) ?></button></div>
-                        <?= Html::endForm() ?>
-                    <?php elseif ($istMitglied) : ?>
-                        <p class="nx-ag-warnung"><?= Html::encode(Texte::t('spaeter_beigetreten')) ?></p>
-                    <?php endif; ?>
-                    <p class="nx-ag-klein" style="margin-top:.6rem"><?= Html::encode(Texte::t('zaehler', ['{n}' => $gueltigAbgestimmt, '{m}' => $anzahlBerechtigt])) ?></p>
-                </div>
-            <?php endif; ?>
 
             <?php if ($beschluss !== null) : ?>
                 <?php $gez = (int)$beschluss->yesVotes + (int)$beschluss->noVotes + (int)$beschluss->abstainVotes; ?>
