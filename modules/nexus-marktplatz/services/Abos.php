@@ -30,7 +30,7 @@ class Abos
             'kategorie_id' => isset(Kategorie::alle()[(int)($f['kategorie'] ?? 0)]) ? (int)$f['kategorie'] : null,
             'waehrung_id' => isset(Waehrung::alle()[(int)($f['waehrung'] ?? 0)]) ? (int)$f['waehrung'] : null,
             'wort' => trim(mb_substr((string)($f['q'] ?? ''), 0, 80)),
-            'km' => in_array((int)($f['km'] ?? 50), Suche::UMKREISE, true) ? (int)$f['km'] : 50,
+            'km' => in_array((int)($f['km'] ?? 0), Suche::UMKREISE, true) ? (int)$f['km'] : 50,
             'erstellt_am' => gmdate('Y-m-d H:i:s'),
         ]);
         $ort = trim(mb_substr((string)($f['ort'] ?? ''), 0, 120));
