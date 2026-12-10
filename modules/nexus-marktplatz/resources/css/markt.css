@@ -146,3 +146,8 @@
     .nx-mk-karte-gross { height: 380px; }
     .nx-mk-raster { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
 }
+
+/* "hidden" muss immer gewinnen -- sonst heben display-Regeln (auch .form-control von Bootstrap) es auf */
+.nx-mk [hidden], .nx-mk-kachel [hidden] { display: none !important; }
+.nx-mk-folie-bild.nx-mk-ohne-bild { display: flex; aspect-ratio: 16 / 10; }
+.nx-mk-karte-link, .nx-mk-karte-link:hover, .nx-mk-folie, .nx-mk-folie:hover { text-decoration: none; }

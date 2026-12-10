@@ -15,7 +15,7 @@ use yii\helpers\Url;
         <?php else : ?>
             <div class="nx-mk-rotation" data-nx-mk-rotation aria-live="polite">
                 <?php foreach ($anzeigen as $i => $a) : ?>
-                    <a class="nx-mk-folie<?= $i === 0 ? ' nx-mk-aktiv' : '' ?>" href="<?= Html::encode($a->getUrl()) ?>"<?= $i === 0 ? '' : ' hidden' ?>>
+                    <a class="nx-mk-folie" href="<?= Html::encode($a->getUrl()) ?>"<?= $i === 0 ? '' : ' hidden' ?>>
                         <?= Darstellung::vorschaubild($a, 'nx-mk-folie-bild') ?>
                         <span class="nx-mk-folie-text">
                             <?= Darstellung::artMarke($a) ?>
