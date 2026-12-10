@@ -20,15 +20,15 @@ class AbstimmungBeendet extends BaseNotification
 
     public function html()
     {
-        return $this->text(true);
+        return $this->satz(true);
     }
 
     public function getMailSubject()
     {
-        return strip_tags($this->text(false));
+        return strip_tags($this->satz(false));
     }
 
-    private function text(bool $html): string
+    private function satz(bool $html): string
     {
         /** @var Antrag|null $a */
         $a = $this->source;
