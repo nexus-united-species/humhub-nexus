@@ -43,6 +43,7 @@ class Markt
         if ($neu) {
             $a = new Anzeige($kreis, Content::VISIBILITY_PUBLIC);
             $a->user_id = $ich->id;
+            $a->content->created_by = $ich->id;   // nicht vom angemeldeten Menschen abhaengen (Konsole, Uebernahme)
             $a->stand = Anzeige::VERFUEGBAR;
             $a->erstellt_am = gmdate('Y-m-d H:i:s');
         } elseif (!Rechte::darfBearbeiten($a, $ich)) {
