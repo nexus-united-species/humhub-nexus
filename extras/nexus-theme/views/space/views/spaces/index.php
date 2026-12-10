@@ -9,6 +9,9 @@
  * Datum sortiert, sieht die normale Kachelreihe.
  *
  * Grenzen anpassen: $gruppen unten (ab welcher Sortierzahl beginnt welche Gruppe).
+ *
+ * Kreise ab Sortierzahl $ablageAb sind reine Ablagen (z. B. der Kreis hinter dem Marktplatz-Modul): Sie erscheinen
+ * hier nie, auch nicht bei anderer Sortierung. Erreichbar bleiben sie ueber ihre Adresse.
  */
 
 use humhub\assets\CardsAsset;
@@ -41,6 +44,9 @@ $gruppen = [
     300 => 'Themen',
     900 => 'Intern',
 ];
+
+// Ab dieser Sortierzahl: Ablage-Kreis, nie in der Uebersicht
+$ablageAb = 9000;
 
 $gruppeVon = static function (int $sortOrder) use ($gruppen): string {
     $name = '';
@@ -98,6 +104,9 @@ $letzteGruppe = null;
         <?php endif; ?>
 
         <?php foreach ($spaces->with('contentContainerRecord')->all() as $space) : ?>
+            <?php if ((int)$space->sort_order >= $ablageAb) {
+                continue;
+            } ?>
             <?php if ($mitGruppen) : ?>
                 <?php $gruppe = $gruppeVon((int)$space->sort_order); ?>
                 <?php if ($gruppe !== '' && $gruppe !== $letzteGruppe) : ?>

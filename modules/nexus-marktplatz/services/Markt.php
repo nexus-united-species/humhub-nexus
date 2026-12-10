@@ -99,7 +99,6 @@ class Markt
             $dateien[] = $name;
         }
 
-        self::mitgliedWerden($kreis, $ich);
         $tx = Yii::$app->db->beginTransaction();
         try {
             if (!$a->save(false)) {
@@ -160,19 +159,6 @@ class Markt
     {
         $tage = max(1, min(Module::MAX_LAUFZEIT_TAGE, $tage));
         return gmdate('Y-m-d', time() + $tage * 86400);
-    }
-
-    /** Marktplatz-Kreis still beitreten, damit Kommentare gehen (alle Konten sind ohnehin dabei) */
-    private static function mitgliedWerden(Space $kreis, User $ich): void
-    {
-        if ($kreis->isMember($ich->id)) {
-            return;
-        }
-        try {
-            $kreis->addMember($ich->id, 1, true);
-        } catch (Throwable $e) {
-            Yii::warning('nexus-marktplatz: Beitritt Marktplatz-Kreis: ' . $e->getMessage(), 'nexus-marktplatz');
-        }
     }
 
     /** @return array<int, Space> Orts-Kreise, in denen der Mensch Mitgestalter ist (fuer "auch dort zeigen") */

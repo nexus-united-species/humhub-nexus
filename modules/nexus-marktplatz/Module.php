@@ -15,7 +15,8 @@ use Yii;
  * Zahlungen abwickelt, braucht schnell eine Erlaubnis als Zahlungsdienst.
  *
  * Eine Anzeige ist ein Inhalt im Marktplatz-Kreis (Einstellung "kreis"), damit Kommentare und Suche wie gewohnt
- * laufen. Sie erscheint nicht im Stream des Kreises.
+ * laufen. Sie erscheint nicht im Stream des Kreises. Der Kreis ist eine reine Ablage (Josh, 10.12.2026): niemand muss
+ * Mitglied sein -- kommentieren duerfen in HumHub auch angemeldete Nicht-Mitglieder (CreateComment, USERGROUP_USER).
  */
 class Module extends BaseModule
 {
