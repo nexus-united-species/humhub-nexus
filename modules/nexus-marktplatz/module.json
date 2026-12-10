@@ -1,0 +1,8 @@
+{
+    "id": "nexus-marktplatz",
+    "name": "N.E.X.U.S. Marktplatz",
+    "description": "Classified ads for a community: offer and search goods, services, knowledge, rooms, rides and food. Accepts any number of currencies (set up by the admins) – no money flows through the platform. Map, filters, bookmarks, comments, translation, moderation.",
+    "keywords": ["marketplace", "classifieds", "exchange", "currencies", "nexus"],
+    "version": "1.0.0",
+    "humhub": { "minVersion": "1.18" }
+}

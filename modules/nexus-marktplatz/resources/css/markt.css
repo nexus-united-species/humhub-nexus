@@ -1,0 +1,148 @@
+/* Marktplatz -- Farben ueber durchsichtige Toenungen und "inherit", damit auch der dunkle Modus lesbar bleibt */
+.nx-mk { --nx-mk-gold: #c9a227; --nx-mk-gruen: #2f7d4f; --nx-mk-ocker: #b27a12; --nx-mk-ton: rgba(127, 127, 127, .12); --nx-mk-rand: rgba(127, 127, 127, .28); padding-bottom: 40px; }
+.nx-mk h1 { margin: 0; font-size: 1.8rem; }
+.nx-mk h2 { font-size: 1.35rem; margin-top: 1.6rem; }
+.nx-mk h3 { font-size: 1.1rem; }
+.nx-mk-leise { opacity: .72; font-size: .9em; }
+.nx-mk-inline { display: inline-flex; gap: 6px; align-items: center; margin: 0; }
+.nx-mk-schmal { width: auto; display: inline-block; }
+.nx-mk-meldung { margin-top: 10px; }
+
+/* Kopf */
+.nx-mk-kopf { margin: 10px 0 14px; }
+.nx-mk-kopf-zeile { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.nx-mk-unterzeile { margin: 4px 0 10px; opacity: .8; }
+.nx-mk-reiter { display: flex; gap: 4px; border-bottom: 2px solid var(--nx-mk-rand); flex-wrap: wrap; }
+.nx-mk-reiter a { padding: 8px 14px; border-radius: 8px 8px 0 0; color: inherit; text-decoration: none; margin-bottom: -2px; border-bottom: 3px solid transparent; }
+.nx-mk-reiter a:hover, .nx-mk-reiter a:focus-visible { background: var(--nx-mk-ton); }
+.nx-mk-reiter a.nx-mk-reiter-aktiv { border-bottom-color: var(--nx-mk-gold); font-weight: 600; }
+
+/* Filter */
+.nx-mk-filter { background: var(--nx-mk-ton); border-radius: 12px; padding: 12px; display: grid; gap: 10px; margin-bottom: 12px; }
+.nx-mk-filter-felder { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; position: relative; }
+.nx-mk-filter .nx-mk-ortsfilter { grid-template-columns: 2fr 1fr auto; }
+.nx-mk-art-wahl { display: flex; gap: 6px; flex-wrap: wrap; }
+.nx-mk-art-wahl label { margin: 0; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--nx-mk-rand); cursor: pointer; font-weight: 500; }
+.nx-mk-art-wahl label:hover { border-color: var(--nx-mk-gold); }
+.nx-mk-art-wahl label.nx-mk-gewaehlt { background: var(--nx-mk-gold); border-color: var(--nx-mk-gold); color: #1d1d1d; }
+.nx-mk-art-wahl input { position: absolute; opacity: 0; pointer-events: none; }
+.nx-mk-art-wahl label:focus-within { outline: 2px solid var(--nx-mk-gold); outline-offset: 2px; }
+.nx-mk-art-gross label { padding: 10px 20px; font-size: 1.05em; }
+.nx-mk-ort-treffer { list-style: none; margin: 4px 0 0; padding: 6px; border: 1px solid var(--nx-mk-rand); border-radius: 8px; background: var(--bs-body-bg, #fff); grid-column: 1 / -1; z-index: 5; }
+.nx-mk-ort-treffer li { padding: 4px 6px; }
+.nx-mk-ort-treffer a { display: block; }
+.nx-mk-ort-zeile { display: flex; gap: 8px; }
+.nx-mk-ergebnis-kopf { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 10px; }
+.nx-mk-ansicht { display: inline-flex; border: 1px solid var(--nx-mk-rand); border-radius: 8px; overflow: hidden; }
+.nx-mk-ansicht a { padding: 5px 12px; color: inherit; text-decoration: none; }
+.nx-mk-ansicht a.nx-mk-gewaehlt { background: var(--nx-mk-gold); color: #1d1d1d; font-weight: 600; }
+.nx-mk-hinweis { background: var(--nx-mk-ton); border-left: 4px solid var(--nx-mk-gold); padding: 8px 12px; border-radius: 6px; margin: 10px 0; }
+
+/* Karten-Raster */
+.nx-mk-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.nx-mk-karte { border: 1px solid var(--nx-mk-rand); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: transform .15s ease, box-shadow .15s ease; background: var(--bs-body-bg, transparent); }
+.nx-mk-karte:hover, .nx-mk-karte:focus-within { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0, 0, 0, .14); }
+.nx-mk-karte-link { position: relative; display: block; aspect-ratio: 4 / 3; background: var(--nx-mk-ton); }
+.nx-mk-karte-bild { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nx-mk-ohne-bild { display: flex; align-items: center; justify-content: center; font-size: 3.2rem; width: 100%; height: 100%; }
+.nx-mk-karte-marken { position: absolute; top: 8px; left: 8px; display: flex; gap: 4px; flex-wrap: wrap; }
+.nx-mk-karte-marken.nx-mk-statisch { position: static; margin-bottom: 6px; }
+.nx-mk-merk-marke { position: absolute; top: 6px; right: 10px; color: var(--nx-mk-gold); font-size: 1.4rem; text-shadow: 0 1px 3px rgba(0, 0, 0, .5); }
+.nx-mk-art, .nx-mk-stand { font-size: .75rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; color: #fff; }
+.nx-mk-biete { background: var(--nx-mk-gruen); }
+.nx-mk-suche { background: var(--nx-mk-ocker); }
+.nx-mk-stand-reserviert { background: #6b5bd6; }
+.nx-mk-stand-erledigt, .nx-mk-stand-aus { background: #6f6f6f; }
+.nx-mk-karte-text { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 3px; }
+.nx-mk-karte-text h3 { margin: 2px 0; font-size: 1.02rem; line-height: 1.3; }
+.nx-mk-karte-text h3 a { color: inherit; }
+.nx-mk-karte-text p { margin: 0; }
+.nx-mk-kategorie { font-size: .8rem; opacity: .75; }
+.nx-mk-annahme-kurz { font-weight: 600; color: var(--nx-mk-gold); }
+.nx-mk-karte-blass { opacity: .55; }
+.nx-mk-leer { text-align: center; padding: 40px 10px; border: 2px dashed var(--nx-mk-rand); border-radius: 14px; }
+.nx-mk-karte-gross { height: 520px; border-radius: 14px; border: 1px solid var(--nx-mk-rand); }
+.nx-mk-fusshinweis { margin-top: 24px; font-size: .85em; opacity: .7; }
+
+/* Anzeige */
+.nx-mk-anzeige { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.nx-mk-galerie-gross { width: 100%; max-height: 480px; object-fit: contain; border-radius: 14px; background: var(--nx-mk-ton); aspect-ratio: 4 / 3; display: block; }
+.nx-mk-galerie-gross.nx-mk-ohne-bild { font-size: 5rem; }
+.nx-mk-galerie-leiste { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.nx-mk-daumen { padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; width: 72px; height: 72px; background: none; }
+.nx-mk-daumen img { width: 100%; height: 100%; object-fit: cover; }
+.nx-mk-daumen.nx-mk-gewaehlt, .nx-mk-daumen:focus-visible { border-color: var(--nx-mk-gold); }
+.nx-mk-info h2 { margin: 4px 0 12px; font-size: 1.6rem; }
+.nx-mk-annahme { background: var(--nx-mk-ton); border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; }
+.nx-mk-annahme ul { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 4px; }
+.nx-mk-waehrung { font-weight: 600; }
+.nx-mk-preis { font-size: 1.15em; font-weight: 700; color: var(--nx-mk-gold); margin-left: 6px; }
+.nx-mk-was { font-size: .82em; margin-left: 8px; }
+.nx-mk-fakten { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0 0 12px; }
+.nx-mk-fakten dt { font-weight: 600; opacity: .75; }
+.nx-mk-fakten dd { margin: 0; }
+.nx-mk-anbieter { display: flex; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--nx-mk-rand); }
+.nx-mk-vertrauen { font-size: .88em; opacity: .85; }
+.nx-mk-gewerblich { border: 1px solid var(--nx-mk-rand); border-radius: 10px; padding: 8px 12px; margin: 8px 0; font-size: .92em; }
+.nx-mk-knoepfe { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
+.nx-mk-beschreibung, .nx-mk-eigene-aktionen, .nx-mk-kommentare { margin-top: 24px; }
+.nx-mk-beschreibung > div { font-size: 1.02em; line-height: 1.6; }
+.nx-mk-ausklapp { margin-top: 12px; }
+.nx-mk-ausklapp summary { cursor: pointer; opacity: .8; }
+.nx-mk-ausklapp form { display: grid; gap: 6px; max-width: 520px; margin-top: 8px; }
+
+/* Formular */
+.nx-mk-formular fieldset { border: 1px solid var(--nx-mk-rand); border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; }
+.nx-mk-formular legend { font-size: 1.05rem; font-weight: 700; padding: 0 6px; width: auto; border: 0; margin: 0; }
+.nx-mk-formular label { display: block; margin: 10px 0 4px; font-weight: 600; }
+.nx-mk-formular label.nx-mk-check, .nx-mk-art-wahl label { display: inline-flex; gap: 6px; align-items: center; font-weight: 500; }
+.nx-mk-check { margin-right: 14px; }
+.nx-mk-waehrungen { display: grid; gap: 6px; }
+.nx-mk-waehrung-zeile { display: grid; grid-template-columns: minmax(180px, 220px) minmax(140px, 260px) 1fr; gap: 8px; align-items: center; }
+.nx-mk-waehrung-zeile label { margin: 0; font-weight: 500; display: inline-flex; gap: 6px; align-items: center; }
+.nx-mk-bilder-alt, .nx-mk-bilder-vorschau { display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0; }
+.nx-mk-bild-alt { display: flex !important; flex-direction: column; align-items: center; font-weight: 400 !important; }
+.nx-mk-bild-alt img, .nx-mk-bilder-vorschau img { width: 96px; height: 96px; object-fit: cover; border-radius: 8px; }
+.nx-mk-gewerblich-felder { padding-left: 14px; border-left: 3px solid var(--nx-mk-gold); }
+
+/* Meine */
+.nx-mk-meine-liste { display: grid; gap: 14px; }
+.nx-mk-meine-zeile { display: grid; grid-template-columns: 260px 1fr; gap: 14px; align-items: start; }
+.nx-mk-meine-aktionen { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding-top: 6px; }
+
+/* Verwaltung */
+.nx-mk-verw-liste { display: grid; gap: 10px; padding-left: 18px; }
+.nx-mk-verw-eintrag { border: 1px solid var(--nx-mk-rand); border-radius: 10px; padding: 8px 12px; margin-bottom: 8px; }
+.nx-mk-verw-eintrag summary { cursor: pointer; font-weight: 600; }
+.nx-mk-verw-formular { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-end; margin: 8px 0; }
+.nx-mk-verw-formular label { display: flex; flex-direction: column; gap: 2px; font-weight: 500; margin: 0; }
+.nx-mk-verw-breit { flex: 1 1 260px; }
+.nx-mk-verw-zeile { align-items: center; border-bottom: 1px solid var(--nx-mk-rand); padding-bottom: 8px; }
+.nx-mk-verw-zeile input[type=text] { width: auto; }
+.nx-mk-symbol-feld { width: 64px !important; text-align: center; }
+.nx-mk-zahl-feld { width: 80px !important; }
+
+/* Kachel auf der Startseite */
+.nx-mk-kachel .panel-body { padding-top: 4px; }
+.nx-mk-folie { display: block; color: inherit; text-decoration: none; border-radius: 12px; overflow: hidden; border: 1px solid var(--nx-mk-rand); }
+.nx-mk-folie.nx-mk-aktiv { animation: nx-mk-ein .45s ease; }
+.nx-mk-folie-bild { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: var(--nx-mk-ton); }
+.nx-mk-folie-bild.nx-mk-ohne-bild { height: auto; font-size: 2.6rem; }
+.nx-mk-folie-text { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; }
+.nx-mk-folie-text .nx-mk-art { align-self: flex-start; }
+.nx-mk-punkte { display: flex; justify-content: center; gap: 5px; margin: 8px 0 2px; }
+.nx-mk-punkte span { width: 6px; height: 6px; border-radius: 50%; background: var(--nx-mk-rand); }
+.nx-mk-punkte span.nx-mk-aktiv { background: var(--nx-mk-gold); }
+.nx-mk-kachel-fuss { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.nx-mk-kachel { --nx-mk-gold: #c9a227; --nx-mk-gruen: #2f7d4f; --nx-mk-ocker: #b27a12; --nx-mk-ton: rgba(127, 127, 127, .12); --nx-mk-rand: rgba(127, 127, 127, .28); }
+@keyframes nx-mk-ein { from { opacity: 0; transform: translateX(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .nx-mk-folie.nx-mk-aktiv { animation: none; } .nx-mk-karte { transition: none; } }
+
+@media (max-width: 767px) {
+    .nx-mk-filter-felder, .nx-mk-filter .nx-mk-ortsfilter { grid-template-columns: 1fr; }
+    .nx-mk-anzeige { grid-template-columns: 1fr; }
+    .nx-mk-waehrung-zeile { grid-template-columns: 1fr; }
+    .nx-mk-meine-zeile { grid-template-columns: 1fr; }
+    .nx-mk-karte-gross { height: 380px; }
+    .nx-mk-raster { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+}
