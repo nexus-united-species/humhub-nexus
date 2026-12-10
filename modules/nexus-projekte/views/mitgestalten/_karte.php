@@ -19,7 +19,7 @@ $status = $meine?->status;
 <article class="nx-mg-karte" data-nx-mg-typen="<?= Html::encode((string)$aufgabe->archetypen) ?>">
     <h3><?= Html::encode($aufgabe->titel) ?></h3>
     <?php if ($aufgabe->beschreibung) : ?><p><?= Html::encode($aufgabe->beschreibung) ?></p><?php endif; ?>
-    <?= $this->render('/team/_merkmale', ['aufgabe' => $aufgabe]) ?>
+    <?= $this->render('@nexus-projekte/views/team/_merkmale', ['aufgabe' => $aufgabe]) ?>
     <div class="nx-mg-fuss">
         <span class="nx-pj-leise">
             <?php if ($kontakt !== null) : ?>

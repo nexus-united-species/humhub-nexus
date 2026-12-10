@@ -18,7 +18,7 @@ use nexus\modules\projekte\services\Texte;
 <div class="container">
 <div class="panel panel-default nx-pj nx-mg">
     <div class="panel-body">
-        <?= $this->render('_reiter', ['aktiv' => 'mitgestalten', 'meineAnzahl' => $meineAnzahl]) ?>
+        <?= $this->render('@nexus-projekte/views/mitgestalten/_reiter', ['aktiv' => 'mitgestalten', 'meineAnzahl' => $meineAnzahl]) ?>
 
         <h1 class="nx-mg-titel"><?= Html::encode(Texte::t('mg_titel')) ?></h1>
         <p class="nx-mg-einleitung"><?= Html::encode(Texte::t('mg_einleitung')) ?></p>
@@ -42,7 +42,7 @@ use nexus\modules\projekte\services\Texte;
         <?php else : ?>
             <div class="nx-mg-raster" data-nx-mg-liste>
                 <?php foreach ($aufgaben as $e) : ?>
-                    <?= $this->render('_karte', $e + ['ich' => $ich]) ?>
+                    <?= $this->render('@nexus-projekte/views/mitgestalten/_karte', $e + ['ich' => $ich]) ?>
                 <?php endforeach; ?>
             </div>
             <p class="nx-pj-hinweis" data-nx-mg-leer hidden><?= Html::encode(Texte::t('mg_filter_leer')) ?></p>
@@ -79,7 +79,7 @@ use nexus\modules\projekte\services\Texte;
             <h2 class="nx-pj-abschnitt"><i class="fa fa-users"></i> <?= Html::encode(Texte::t('mg_teams')) ?></h2>
             <div class="nx-pj-raster">
                 <?php foreach ($teams as $team) : ?>
-                    <?= $this->render('/team/_kachel', ['team' => $team, 'kreisZeigen' => true]) ?>
+                    <?= $this->render('@nexus-projekte/views/team/_kachel', ['team' => $team, 'kreisZeigen' => true]) ?>
                 <?php endforeach; ?>
             </div>
         <?php endif; ?>
