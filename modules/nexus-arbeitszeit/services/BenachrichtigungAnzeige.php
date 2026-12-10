@@ -47,6 +47,10 @@ class BenachrichtigungAnzeige
             'nl' => '💬 In de kaart antwoorden',
             'el' => '💬 Απάντηση στην κάρτα'],
         'anfrage' => ['de' => '🆘 Zur Anfrage', 'en' => '🆘 Open the request', 'es' => '🆘 Ir a la solicitud', 'ru' => '🆘 Открыть запрос', 'fr' => '🆘 Ouvrir la demande', 'nl' => '🆘 Naar de vraag', 'el' => '🆘 Στο αίτημα'],
+        'team' => [
+            'de' => '👥 Zur Team-Liste: Wer begrüßt?', 'en' => '👥 Team list: who welcomes?', 'es' => '👥 Lista del equipo: ¿quién da la bienvenida?',
+            'ru' => '👥 Список команды: кто приветствует?', 'fr' => '👥 Liste de l’équipe : qui accueille ?',
+            'nl' => '👥 Teamlijst: wie verwelkomt?', 'el' => '👥 Λίστα ομάδας: ποιος καλωσορίζει;'],
         'oeffnen' => ['de' => '🔗 Öffnen', 'en' => '🔗 Open', 'es' => '🔗 Abrir', 'ru' => '🔗 Открыть', 'fr' => '🔗 Ouvrir', 'nl' => '🔗 Openen', 'el' => '🔗 Άνοιγμα'],
         'person' => [
             'de' => '✉️ %s direkt schreiben', 'en' => '✉️ Write to %s directly', 'es' => '✉️ Escribir a %s directamente',
@@ -156,7 +160,7 @@ class BenachrichtigungAnzeige
         if (!preg_match('#^(https?://|/)#', $url)) {
             return '';
         }
-        $art = in_array($k['art'] ?? '', ['kachel', 'antworten', 'anfrage'], true) ? $k['art'] : 'oeffnen';
+        $art = in_array($k['art'] ?? '', ['kachel', 'antworten', 'anfrage', 'team'], true) ? $k['art'] : 'oeffnen';
         return Html::a(Html::encode(self::t($art)), $url, ['class' => 'btn btn-sm btn-primary nx-bn-knopf', 'data-pjax-prevent' => 1]);
     }
 

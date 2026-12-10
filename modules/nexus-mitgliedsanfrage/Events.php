@@ -89,8 +89,11 @@ class Events
                 $empfaenger[(int)$teamMensch->id] = $teamMensch;
             }
         }
+        // Mit Team-Modul: Knopf zur Team-Liste. Dort sieht man, ob schon jemand die Begruessung uebernommen hat --
+        // bei mehreren Begruessenden schreibt so niemand doppelt (Wunsch der Admins, 10.12.2026).
+        $knoepfe = $team !== null ? [['link' => '/nexus-team/ueberblick/index', 'art' => 'team']] : [];
         foreach ($empfaenger as $id => $empfaengerMensch) {
-            Benachrichtigung::senden($id, self::TITEL, $text);
+            Benachrichtigung::senden($id, self::TITEL, $text, $knoepfe);
         }
         return true;
     }
