@@ -22,4 +22,25 @@
             if (form.requestSubmit) { form.requestSubmit(); } else { form.submit(); }
         });
     }, true);
+    // Formular: Optionen nur bei "Auswahl aus Optionen" zeigen, weitere Option hinzufuegen
+    document.addEventListener('change', function (e) {
+        var r = e.target;
+        if (!r.matches || !r.matches('[data-agora-art]')) { return; }
+        var box = r.form && r.form.querySelector('.nx-ag-optionen');
+        if (box) { box.hidden = r.value !== 'SINGLE_CHOICE'; }
+    });
+    document.addEventListener('click', function (e) {
+        var k = e.target.closest && e.target.closest('[data-agora-option-dazu]');
+        if (!k) { return; }
+        var liste = k.parentNode.querySelector('.nx-ag-optionsliste');
+        var felder = liste.querySelectorAll('input');
+        if (felder.length >= 20) { return; }
+        var neu = felder[0].cloneNode(false);
+        neu.value = '';
+        var text = (k.getAttribute('data-agora-platzhalter') || '').replace('{n}', felder.length + 1);
+        neu.setAttribute('placeholder', text);
+        neu.setAttribute('aria-label', text);
+        liste.appendChild(neu);
+        neu.focus();
+    });
 })();

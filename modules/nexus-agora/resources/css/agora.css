@@ -59,3 +59,5 @@ a.nx-ag-kopf-fehlt .entry { background: rgba(201,162,39,.18); box-shadow: inset 
 a.nx-ag-kopf-fehlt .title strong { color: #c9a227; }
 /* Liste: eigene Stimme */
 .nx-agora .nx-ag-fehlt { color: #c9a227; font-weight: 700; }
+.nx-agora .nx-ag-optionen-anzeige { margin: 0 0 .5rem; padding-left: 1.4rem; }
+.nx-agora .nx-ag-optionen-anzeige li { margin: .2rem 0; }

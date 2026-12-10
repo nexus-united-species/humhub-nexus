@@ -10,6 +10,7 @@ use nexus\modules\agora\models\Bearbeitung;
 use nexus\modules\agora\models\Beschluss;
 use nexus\modules\agora\models\Einstellung;
 use nexus\modules\agora\models\Historie;
+use nexus\modules\agora\models\Option;
 use nexus\modules\agora\models\Stimme;
 use nexus\modules\agora\Module;
 use nexus\modules\agora\notifications\AbstimmungBeendet;
@@ -44,9 +45,17 @@ class Ablauf
         $a->gracePeriodHours = Module::NACHFRIST_STUNDEN;
         $a->version = 1;
         $a->votingMode = Antrag::YES_NO_ABSTAIN;
-        self::uebernimm($a, $daten);
-        if (!$a->save()) {
-            throw new Fehler(implode(' ', $a->getErrorSummary(false)));
+        $optionen = self::uebernimm($a, $daten);
+        $tx = Yii::$app->db->beginTransaction();
+        try {
+            if (!$a->save()) {
+                throw new Fehler(implode(' ', $a->getErrorSummary(false)));
+            }
+            self::optionenSchreiben($a, $optionen);
+            $tx->commit();
+        } catch (Throwable $e) {
+            $tx->rollBack();
+            throw $e;
         }
         return $a;
     }
@@ -56,20 +65,65 @@ class Ablauf
         if (!Regeln::darfEntwurfAendern($a, $ich)) {
             throw new Fehler(Texte::t('nicht_erlaubt'));
         }
-        self::uebernimm($a, $daten);
-        if (!$a->save()) {
-            throw new Fehler(implode(' ', $a->getErrorSummary(false)));
+        $optionen = self::uebernimm($a, $daten);
+        $tx = Yii::$app->db->beginTransaction();
+        try {
+            if (!$a->save()) {
+                throw new Fehler(implode(' ', $a->getErrorSummary(false)));
+            }
+            self::optionenSchreiben($a, $optionen);
+            $tx->commit();
+        } catch (Throwable $e) {
+            $tx->rollBack();
+            throw $e;
         }
     }
 
-    private static function uebernimm(Antrag $a, array $daten): void
+    /**
+     * Uebernimmt Titel, Text, Kategorie, Abstimmungsart. Liefert die Optionen (nur bei Auswahl):
+     * leere Optionen werden vorher entfernt, mindestens 2 noetig; bei Ja/Nein/Enthaltung keine Optionen.
+     * Eine Kandidatenwahl ist (wie in der OneApp) nicht anlegbar.
+     * @return string[]
+     */
+    private static function uebernimm(Antrag $a, array $daten): array
     {
         $a->title = (string)($daten['title'] ?? '');
         $a->description = (string)($daten['description'] ?? '');
         $kat = (string)($daten['category'] ?? '');
         $a->category = $kat === '' ? null : $kat;
-        // Etappe 1: nur Ja / Nein / Enthaltung
-        $a->votingMode = Antrag::YES_NO_ABSTAIN;
+        $art = (string)($daten['votingMode'] ?? Antrag::YES_NO_ABSTAIN);
+        $a->votingMode = $art === Antrag::SINGLE_CHOICE ? Antrag::SINGLE_CHOICE : Antrag::YES_NO_ABSTAIN;
+        if ($a->votingMode === Antrag::YES_NO_ABSTAIN) {
+            return [];
+        }
+        $optionen = [];
+        foreach ((array)($daten['options'] ?? []) as $o) {
+            $o = trim((string)$o);
+            if ($o !== '') {
+                $optionen[] = mb_substr($o, 0, 190);
+            }
+        }
+        if (count($optionen) < 2) {
+            throw new Fehler(Texte::t('optionen_mindestens'));
+        }
+        if (count($optionen) > self::MAX_OPTIONEN) {
+            throw new Fehler(Texte::t('optionen_hoechstens', ['{n}' => self::MAX_OPTIONEN]));
+        }
+        if (count(array_unique(array_map('mb_strtolower', $optionen))) !== count($optionen)) {
+            throw new Fehler(Texte::t('optionen_doppelt'));
+        }
+        return $optionen;
+    }
+
+    private const MAX_OPTIONEN = 20;
+
+    /** Optionen eines Entwurfs ersetzen (nur im Entwurf aenderbar) */
+    private static function optionenSchreiben(Antrag $a, array $labels): void
+    {
+        Option::deleteAll(['proposalId' => $a->id]);
+        foreach (array_values($labels) as $i => $label) {
+            (new Option(['uid' => Antrag::neueUid(), 'proposalId' => $a->id, 'position' => $i, 'label' => $label, 'status' => 'ACTIVE']))->insert(false);
+        }
     }
 
     public static function entwurfLoeschen(Antrag $a, User $ich): void
@@ -91,7 +145,8 @@ class Ablauf
         $a->content->state = Content::STATE_PUBLISHED;
         $a->save(false);
         $a->content->save(false);
-        Historie::schreibe($a, 'PROPOSAL_CREATED', $ich, ['title' => $a->title, 'votingMode' => $a->votingMode, 'category' => $a->category]);
+        Historie::schreibe($a, 'PROPOSAL_CREATED', $ich, ['title' => $a->title, 'votingMode' => $a->votingMode, 'category' => $a->category,
+            'options' => array_map(fn(Option $o) => $o->label, $a->optionen)]);
         Historie::schreibe($a, 'PROPOSAL_STATUS_CHANGED', $ich, ['from' => Antrag::DRAFT, 'to' => Antrag::DISCUSSION]);
         self::benachrichtige(AntragNeu::class, $a, $ich);
     }
@@ -170,8 +225,18 @@ class Ablauf
         if (!Regeln::darfAbstimmen($a, $ich)) {
             throw new Fehler(Texte::t('nicht_stimmberechtigt'));
         }
-        if (!in_array($wahl, [Stimme::YES, Stimme::NO, Stimme::ABSTAIN], true)) {
-            throw new Fehler(Texte::t('wahl_fehlt'));
+        if ($a->votingMode === Antrag::YES_NO_ABSTAIN) {
+            if (!in_array($wahl, [Stimme::YES, Stimme::NO, Stimme::ABSTAIN], true) || $optionId !== null) {
+                throw new Fehler(Texte::t('wahl_fehlt'));
+            }
+        } elseif ($wahl === Stimme::ABSTAIN) {
+            $optionId = null;   // Enthaltung = ABSTAIN ohne Option
+        } else {
+            // Stimme fuer eine Option: nur eine aktive Option DIESES Antrags
+            if ($optionId === null || !Option::find()->where(['id' => $optionId, 'proposalId' => $a->id, 'status' => 'ACTIVE'])->exists()) {
+                throw new Fehler(Texte::t('wahl_fehlt_option'));
+            }
+            $wahl = Stimme::YES;
         }
         $begruendung = trim($begruendung);
         $jetzt = Zeit::jetzt();
@@ -232,6 +297,7 @@ class Ablauf
         $db = Yii::$app->db;
         $tx = $db->beginTransaction();
         $ergebnis = null;
+        $stichwahl = null;
         try {
             $status = $db->createCommand('SELECT status, votingEndsAt FROM nexus_agora_proposal WHERE id = :id FOR UPDATE', [':id' => $id])->queryOne();
             if ($status === false) {
@@ -274,13 +340,61 @@ class Ablauf
                 'optionResults' => $ergebnis['optionResults'], 'tieOptionIds' => $ergebnis['tieOptionIds'],
             ], 'System');
             Historie::schreibe($a, 'PROPOSAL_STATUS_CHANGED', null, ['from' => Antrag::VOTING_ENDED, 'to' => Antrag::DECIDED], 'System');
+            $stichwahl = $ergebnis['reason'] === 'TIE_REQUIRES_RUNOFF' ? self::stichwahlAnlegen($a, $ergebnis['tieOptionIds']) : null;
             $tx->commit();
         } catch (Throwable $e) {
             $tx->rollBack();
             throw $e;
         }
         self::benachrichtige(AbstimmungBeendet::class, $a, null);
+        if ($stichwahl !== null) {
+            self::benachrichtige(AntragNeu::class, $stichwahl, null);
+        }
         return true;
+    }
+
+    public const STICHWAHL_SYSTEM = 'Stichwahl-System';
+
+    /**
+     * Stichwahl (Uebergabe 6.4): neuer Antrag "Stichwahl: <Titel>", Auswahl aus genau den gleichauf liegenden Optionen,
+     * startet direkt in der Diskussion, verweist auf den Ursprung. Je Ursprungsantrag nur EINE (eindeutiger Schluessel
+     * runoffOfProposalId). Laeuft in derselben Transaktion wie die Auszaehlung.
+     */
+    private static function stichwahlAnlegen(Antrag $ursprung, array $gleichauf): ?Antrag
+    {
+        if (Antrag::find()->where(['runoffOfProposalId' => $ursprung->id])->exists()) {
+            return null;
+        }
+        $labels = [];
+        foreach (Option::find()->where(['id' => $gleichauf, 'proposalId' => $ursprung->id])->orderBy(['position' => SORT_ASC])->all() as $o) {
+            $labels[] = $o->label;
+        }
+        $kreis = $ursprung->kreis();
+        $s = new Antrag($kreis, Content::VISIBILITY_PRIVATE);
+        $s->content->state = Content::STATE_PUBLISHED;
+        $s->content->created_by = (int)$kreis->created_by;   // technischer Inhaber = Gruender; Ersteller ist das System
+        $s->uid = Antrag::neueUid();
+        $s->cellId = $kreis->id;
+        $s->creatorId = null;
+        $s->creatorName = self::STICHWAHL_SYSTEM;
+        $s->title = mb_substr('Stichwahl: ' . $ursprung->title, 0, 190);
+        $s->description = "Diese Stichwahl folgt aus einer unentschiedenen Abstimmung im Original-Antrag.\n\n"
+            . "Zur Auswahl stehen die unentschiedenen Kandidaten/Optionen:\n" . implode("\n", array_map(fn($l) => '• ' . $l, $labels));
+        $s->category = $ursprung->category;
+        $s->votingMode = Antrag::SINGLE_CHOICE;
+        $s->status = Antrag::DISCUSSION;
+        $s->createdAt = Zeit::jetzt();
+        $s->discussionStartedAt = $s->createdAt;
+        $s->quorumRequired = Module::QUORUM;
+        $s->gracePeriodHours = Module::NACHFRIST_STUNDEN;
+        $s->version = 1;
+        $s->runoffOfProposalId = $ursprung->id;
+        $s->save(false);
+        self::optionenSchreiben($s, $labels);
+        Historie::schreibe($s, 'PROPOSAL_CREATED', null, ['title' => $s->title, 'votingMode' => $s->votingMode, 'options' => $labels,
+            'runoffOfProposalId' => $ursprung->id], self::STICHWAHL_SYSTEM);
+        Historie::schreibe($s, 'PROPOSAL_STATUS_CHANGED', null, ['from' => Antrag::DRAFT, 'to' => Antrag::DISCUSSION], self::STICHWAHL_SYSTEM);
+        return $s;
     }
 
     private static function beschlussSchreiben(Antrag $a, array $e): void

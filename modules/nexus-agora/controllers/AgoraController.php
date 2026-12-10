@@ -190,7 +190,14 @@ class AgoraController extends ContentContainerController
     {
         $a = $this->antrag($id);
         try {
-            Ablauf::abstimmen($a, $this->ich(), (string)Yii::$app->request->post('wahl', ''), null, (string)Yii::$app->request->post('begruendung', ''));
+            // Auswahl: "O<Nummer>" = Option, "ABSTAIN" = Enthaltung; Ja/Nein/Enthaltung wie gehabt
+            $wahl = (string)Yii::$app->request->post('wahl', '');
+            $optionId = null;
+            if (preg_match('/^O(\d+)$/', $wahl, $m)) {
+                $optionId = (int)$m[1];
+                $wahl = Stimme::YES;
+            }
+            Ablauf::abstimmen($a, $this->ich(), $wahl, $optionId, (string)Yii::$app->request->post('begruendung', ''));
             $this->meldung(Texte::t('stimme_gespeichert'));
         } catch (Fehler $e) {
             $this->meldung($e->getMessage(), true);
@@ -225,6 +232,9 @@ class AgoraController extends ContentContainerController
             'bearbeitungen' => Bearbeitung::find()->where(['proposalId' => $a->id])->orderBy(['id' => SORT_ASC])->all(),
             'historie' => $reiter === 'historie' ? Historie::find()->where(['proposalId' => $a->id])->orderBy(['id' => SORT_ASC])->all() : [],
             'beschluss' => Beschluss::findOne(['proposalId' => $a->id]),
+            'optionen' => $a->optionen,
+            'stichwahl' => Antrag::findOne(['runoffOfProposalId' => $a->id]),
+            'ursprung' => $a->runoffOfProposalId ? Antrag::findOne(['id' => $a->runoffOfProposalId, 'cellId' => $a->cellId]) : null,
         ]);
     }
 

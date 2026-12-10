@@ -46,8 +46,23 @@ $zurueck = $a->isNewRecord ? $kreis->createUrl('/nexus-agora/agora/index') : $a-
                 </div>
                 <fieldset class="mb-3">
                     <legend class="form-label" style="font-size:inherit"><?= Html::encode(Texte::t('abstimmungsart')) ?></legend>
-                    <label><input type="radio" name="Antrag[votingMode]" value="YES_NO_ABSTAIN" checked> <?= Html::encode(Texte::t('art_YES_NO_ABSTAIN')) ?></label>
-                    <p class="nx-ag-klein"><?= Html::encode(Texte::t('art_spaeter')) ?></p>
+                    <?php $istAuswahl = $a->votingMode === Antrag::SINGLE_CHOICE; ?>
+                    <div><label><input type="radio" name="Antrag[votingMode]" value="YES_NO_ABSTAIN" data-agora-art<?= $istAuswahl ? '' : ' checked' ?>> <?= Html::encode(Texte::t('art_YES_NO_ABSTAIN')) ?></label></div>
+                    <div><label><input type="radio" name="Antrag[votingMode]" value="SINGLE_CHOICE" data-agora-art<?= $istAuswahl ? ' checked' : '' ?>> <?= Html::encode(Texte::t('art_SINGLE_CHOICE')) ?></label></div>
+                </fieldset>
+                <?php
+                $optionen = $a->isNewRecord ? [] : array_map(fn($o) => $o->label, $a->optionen);
+                while (count($optionen) < 2) { $optionen[] = ''; }
+                ?>
+                <fieldset class="mb-3 nx-ag-optionen"<?= $istAuswahl ? '' : ' hidden' ?>>
+                    <legend class="form-label" style="font-size:inherit"><?= Html::encode(Texte::t('optionen')) ?> *</legend>
+                    <p class="nx-ag-klein"><?= Html::encode(Texte::t('optionen_hilfe')) ?></p>
+                    <div class="nx-ag-optionsliste">
+                        <?php foreach ($optionen as $i => $label) : ?>
+                            <input class="form-control mb-2" name="Antrag[options][]" maxlength="190" value="<?= Html::encode($label) ?>" placeholder="<?= Html::encode(Texte::t('option_platzhalter', ['{n}' => $i + 1])) ?>" aria-label="<?= Html::encode(Texte::t('option_platzhalter', ['{n}' => $i + 1])) ?>">
+                        <?php endforeach; ?>
+                    </div>
+                    <button type="button" class="btn btn-light btn-sm" data-agora-option-dazu data-agora-platzhalter="<?= Html::encode(Texte::t('option_platzhalter', ['{n}' => '{n}'])) ?>">＋ <?= Html::encode(Texte::t('option_hinzufuegen')) ?></button>
                 </fieldset>
                 <p class="nx-ag-hinweis"><?= Html::encode(Texte::t('entwurf_hinweis')) ?></p>
                 <button class="btn btn-primary" type="submit"><?= Html::encode(Texte::t('als_entwurf')) ?></button>

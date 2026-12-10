@@ -25,8 +25,15 @@ use nexus\modules\agora\services\Zeit;
 /* @var $bearbeitungen Bearbeitung[] */
 /* @var $historie Historie[] */
 /* @var $beschluss Beschluss|null */
+/* @var $optionen \nexus\modules\agora\models\Option[] */
+/* @var $stichwahl Antrag|null */
+/* @var $ursprung Antrag|null */
 
-$wahlText = fn(?string $c) => match ($c) { 'YES' => Texte::t('ja'), 'NO' => Texte::t('nein'), 'ABSTAIN' => Texte::t('enthaltung'), default => '–' };
+$optLabel = [];
+foreach ($optionen as $o) { $optLabel[(int)$o->id] = $o->label; }
+$istAuswahl = $a->votingMode === Antrag::SINGLE_CHOICE;
+$wahlText = fn(?string $c, $opt = null) => $opt !== null && isset($optLabel[(int)$opt]) ? $optLabel[(int)$opt]
+    : match ($c) { 'YES' => Texte::t('ja'), 'NO' => Texte::t('nein'), 'ABSTAIN' => Texte::t('enthaltung'), default => '–' };
 $name = fn(int $id, ?string $ersatz = null) => isset($personen[$id]) ? $personen[$id]->displayName : ($ersatz ?? '#' . $id);
 $schritt = function (string $s, string $text, string $frage, string $klasse = 'btn-light') use ($kreis, $a) {
     return Html::beginForm($kreis->createUrl('/nexus-agora/agora/schritt', ['id' => $a->id, 'schritt' => $s]), 'post', ['data-agora-frage' => $frage])
@@ -77,17 +84,32 @@ $anzahlEdits = count($bearbeitungen);
             <?php if (!$istMitglied) : ?><p class="nx-ag-warnung"><?= Html::encode(Texte::t('nicht_mitglied_sicht')) ?></p><?php endif; ?>
 
             <div class="nx-ag-text"><?= Html::encode($a->description) ?></div>
+            <?php if ($ursprung !== null) : ?>
+                <p class="nx-ag-hinweis"><?= strtr(Html::encode(Texte::t('ursprung_link')), ['{titel}' => Html::a(Html::encode($ursprung->title), $ursprung->getUrl())]) ?></p>
+            <?php endif; ?>
+            <?php if ($istAuswahl && $optionen !== []) : ?>
+                <div class="nx-ag-kasten">
+                    <h2><?= Html::encode(Texte::t('optionen')) ?></h2>
+                    <ol class="nx-ag-optionen-anzeige"><?php foreach ($optionen as $o) : ?><li><?= Html::encode($o->label) ?></li><?php endforeach; ?></ol>
+                </div>
+            <?php endif; ?>
 
             <?php if ($a->status === Antrag::VOTING) : ?>
                 <div class="nx-ag-kasten">
                     <h2><?= Html::encode(Texte::t('abstimmen')) ?></h2>
                     <?php if (Regeln::darfAbstimmen($a, $ich)) : ?>
-                        <?php if ($meine !== null) : ?><p class="nx-ag-klein"><?= Html::encode(Texte::t('schon_abgestimmt')) ?> <?= Html::encode(Texte::t('deine_stimme', ['{wahl}' => $wahlText($meine->choice)])) ?></p><?php endif; ?>
+                        <?php if ($meine !== null) : ?><p class="nx-ag-klein"><?= Html::encode(Texte::t('schon_abgestimmt')) ?> <?= Html::encode(Texte::t('deine_stimme', ['{wahl}' => $wahlText($meine->choice, $meine->selectedOptionId)])) ?></p><?php endif; ?>
                         <?= Html::beginForm($kreis->createUrl('/nexus-agora/agora/stimme', ['id' => $a->id]), 'post') ?>
                             <div class="nx-ag-wahl" role="radiogroup">
-                                <?php foreach (['YES' => 'ja', 'NO' => 'nein', 'ABSTAIN' => 'enthaltung'] as $wert => $schluessel) : ?>
-                                    <input type="radio" name="wahl" id="ag-w-<?= $wert ?>" value="<?= $wert ?>" required<?= $meine !== null && $meine->choice === $wert ? ' checked' : '' ?>>
-                                    <label for="ag-w-<?= $wert ?>"><?= Html::encode(Texte::t($schluessel)) ?></label>
+                                <?php
+                                $auswahl = $istAuswahl
+                                    ? array_merge(array_map(fn($o) => ['wert' => 'O' . $o->id, 'text' => $o->label, 'an' => $meine !== null && (int)$meine->selectedOptionId === (int)$o->id && $meine->choice !== 'ABSTAIN'], $optionen),
+                                        [['wert' => 'ABSTAIN', 'text' => Texte::t('enthaltung'), 'an' => $meine !== null && $meine->choice === 'ABSTAIN']])
+                                    : array_map(fn($w, $s) => ['wert' => $w, 'text' => Texte::t($s), 'an' => $meine !== null && $meine->choice === $w], ['YES', 'NO', 'ABSTAIN'], ['ja', 'nein', 'enthaltung']);
+                                ?>
+                                <?php foreach ($auswahl as $w) : ?>
+                                    <input type="radio" name="wahl" id="ag-w-<?= Html::encode($w['wert']) ?>" value="<?= Html::encode($w['wert']) ?>" required<?= $w['an'] ? ' checked' : '' ?>>
+                                    <label for="ag-w-<?= Html::encode($w['wert']) ?>"><?= Html::encode($w['text']) ?></label>
                                 <?php endforeach; ?>
                             </div>
                             <label class="form-label" for="ag-begr"><?= Html::encode(Texte::t('begruendung')) ?></label>
@@ -156,7 +178,25 @@ $anzahlEdits = count($bearbeitungen);
                     <?php elseif ($beschluss->result === 'rejected' && (int)$beschluss->yesVotes === (int)$beschluss->noVotes) : ?>
                         <p><?= Html::encode(Texte::t('r_rejected_gleich')) ?></p>
                     <?php endif; ?>
-                    <p><?= Html::encode(Texte::t('stimmen_je', ['{ja}' => (int)$beschluss->yesVotes, '{nein}' => (int)$beschluss->noVotes, '{enth}' => (int)$beschluss->abstainVotes])) ?></p>
+                    <?php $jeOption = $beschluss->optionResults !== null ? json_decode($beschluss->optionResults, true) : null; ?>
+                    <?php if (is_array($jeOption)) : ?>
+                        <?php $hoechst = $jeOption === [] ? 0 : max($jeOption); ?>
+                        <?php if ($beschluss->result === 'approved') : ?>
+                            <?php foreach ($jeOption as $oid => $n) { if ($n === $hoechst) { echo '<p><strong>' . Html::encode(Texte::t('gewinner', ['{option}' => $optLabel[(int)$oid] ?? '#' . $oid])) . '</strong></p>'; } } ?>
+                        <?php endif; ?>
+                        <ul class="nx-ag-optionen-anzeige">
+                            <?php foreach ($optionen as $o) : ?>
+                                <?php $n = (int)($jeOption[$o->id] ?? $jeOption[(string)$o->id] ?? 0); ?>
+                                <li><?= Html::encode($o->label) ?>: <?= Html::encode($n === 1 ? Texte::t('stimmen_option_eins') : Texte::t('stimmen_option', ['{n}' => $n])) ?></li>
+                            <?php endforeach; ?>
+                        </ul>
+                        <p><?= Html::encode(Texte::t('enthaltungen', ['{n}' => (int)$beschluss->abstainVotes])) ?></p>
+                    <?php else : ?>
+                        <p><?= Html::encode(Texte::t('stimmen_je', ['{ja}' => (int)$beschluss->yesVotes, '{nein}' => (int)$beschluss->noVotes, '{enth}' => (int)$beschluss->abstainVotes])) ?></p>
+                    <?php endif; ?>
+                    <?php if ($stichwahl !== null) : ?>
+                        <p><?= Html::a('➜ ' . Html::encode(Texte::t('stichwahl_link', ['{titel}' => $stichwahl->title])), $stichwahl->getUrl(), ['class' => 'btn btn-primary']) ?></p>
+                    <?php endif; ?>
                     <p><?= Html::encode($beteiligungText($gez, (int)$beschluss->eligibleVotersCount, (float)$beschluss->participation)) ?></p>
                     <p class="nx-ag-klein"><?= Html::encode(Texte::t('beschluss_hash', ['{kurz}' => substr($beschluss->hash, 0, 12)])) ?></p>
                 </div>
@@ -167,7 +207,7 @@ $anzahlEdits = count($bearbeitungen);
                     <h2><?= Html::encode(Texte::t('wer_wie')) ?></h2>
                     <?php
                     if ($beschluss !== null) {
-                        $zeilen = array_map(fn($g) => ['id' => (int)$g['voterId'], 'wahl' => $g['choice'], 'begr' => null, 'via' => $g['delegatedVia'] ?? null], $beschluss->gezaehlt());
+                        $zeilen = array_map(fn($g) => ['id' => (int)$g['voterId'], 'wahl' => $g['choice'], 'opt' => $g['selectedOptionId'] ?? null, 'begr' => null, 'via' => $g['delegatedVia'] ?? null], $beschluss->gezaehlt());
                         $begr = [];
                         foreach ($stimmen as $s) { $begr[(int)$s->voterId] = $s->reasoning; }
                         foreach ($zeilen as &$z) { $z['begr'] = $z['via'] === null ? ($begr[$z['id']] ?? null) : null; }
@@ -176,7 +216,7 @@ $anzahlEdits = count($bearbeitungen);
                         $zeilen = [];
                         foreach ($stimmen as $s) {
                             if ($berechtigt !== null && in_array((int)$s->voterId, $berechtigt, true)) {
-                                $zeilen[] = ['id' => (int)$s->voterId, 'wahl' => $s->choice, 'begr' => $s->reasoning, 'via' => null];
+                                $zeilen[] = ['id' => (int)$s->voterId, 'wahl' => $s->choice, 'opt' => $s->selectedOptionId, 'begr' => $s->reasoning, 'via' => null];
                             }
                         }
                     }
@@ -189,7 +229,7 @@ $anzahlEdits = count($bearbeitungen);
                             <?php foreach ($zeilen as $z) : ?>
                                 <tr>
                                     <td><?= Html::encode($name($z['id'])) ?></td>
-                                    <td><strong><?= Html::encode($wahlText($z['wahl'])) ?></strong></td>
+                                    <td><strong><?= Html::encode($wahlText($z['wahl'], $z['wahl'] === 'ABSTAIN' ? null : $z['opt'])) ?></strong></td>
                                     <td><?= Html::encode((string)$z['begr']) ?></td>
                                 </tr>
                             <?php endforeach; ?>
@@ -234,9 +274,10 @@ $anzahlEdits = count($bearbeitungen);
                         default => Texte::t('h_' . $h->eventType) === 'h_' . $h->eventType ? $h->eventType : Texte::t('h_' . $h->eventType),
                     };
                     if ($istMitglied && $h->eventType === 'VOTE_CAST') {
-                        $text .= ': ' . $wahlText($d['choice'] ?? null);
+                        $text .= ': ' . $wahlText($d['choice'] ?? null, ($d['choice'] ?? '') === 'ABSTAIN' ? null : ($d['selectedOptionId'] ?? null));
                     } elseif ($istMitglied && $h->eventType === 'VOTE_CHANGED') {
-                        $text .= ': ' . $wahlText($d['old']['choice'] ?? null) . ' → ' . $wahlText($d['new']['choice'] ?? null);
+                        $text .= ': ' . $wahlText($d['old']['choice'] ?? null, ($d['old']['choice'] ?? '') === 'ABSTAIN' ? null : ($d['old']['selectedOptionId'] ?? null))
+                            . ' → ' . $wahlText($d['new']['choice'] ?? null, ($d['new']['choice'] ?? '') === 'ABSTAIN' ? null : ($d['new']['selectedOptionId'] ?? null));
                     }
                     ?>
                     <li><time><?= Html::encode(Zeit::anzeige($h->timestamp)) ?></time><strong><?= Html::encode((string)$h->actorName) ?></strong> · <?= Html::encode($text) ?></li>
