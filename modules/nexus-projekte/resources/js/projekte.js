@@ -26,6 +26,21 @@
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') { hilfeZu(null); }
     });
+    // Auswahlfelder mit data-nx-pj-sofort speichern beim Aendern (Zustaendig/Vertretung auf der Teamseite)
+    document.addEventListener('change', function (e) {
+        var feld = e.target.closest('select[data-nx-pj-sofort]');
+        if (feld && feld.form) {
+            if (typeof feld.form.requestSubmit === 'function') { feld.form.requestSubmit(); } else { feld.form.submit(); }
+        }
+    });
+    // Mitgestalten: "Neues Team ausschreiben" fuehrt zum Formular im gewaehlten Kreis
+    document.addEventListener('submit', function (e) {
+        var form = e.target.closest('[data-nx-mg-neu]');
+        if (!form) { return; }
+        e.preventDefault();
+        var wahl = form.querySelector('[data-nx-mg-neu-kreis]');
+        if (wahl && wahl.value) { window.location.href = wahl.value; }
+    });
     // Mitgestalten: Filter nach Archetyp -- blendet Karten aus, die die Gabe nicht tragen
     document.addEventListener('click', function (e) {
         var knopf = e.target.closest('[data-nx-mg-typ]');

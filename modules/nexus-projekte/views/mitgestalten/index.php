@@ -8,6 +8,7 @@
  * @var $ohneKoordination nexus\modules\projekte\models\Team[]
  * @var $teams nexus\modules\projekte\models\Team[]
  * @var $meineAnzahl int
+ * @var $ausschreibbar humhub\modules\space\models\Space[]
  */
 
 use humhub\helpers\Html;
@@ -22,6 +23,21 @@ use nexus\modules\projekte\services\Texte;
 
         <h1 class="nx-mg-titel"><?= Html::encode(Texte::t('mg_titel')) ?></h1>
         <p class="nx-mg-einleitung"><?= Html::encode(Texte::t('mg_einleitung')) ?></p>
+
+        <?php if ($ausschreibbar !== []) : ?>
+            <form class="nx-mg-neu" method="get" data-nx-mg-neu>
+                <span>✏️ <?= Html::encode(Texte::t('mg_team_neu_hilfe')) ?></span>
+                <span class="nx-mg-neu-zeile">
+                    <label for="nx-mg-neu-kreis"><?= Html::encode(Texte::t('mg_team_neu')) ?> <?= Html::encode(Texte::t('mg_team_neu_in')) ?></label>
+                    <select id="nx-mg-neu-kreis" class="form-control form-control-sm" data-nx-mg-neu-kreis>
+                        <?php foreach ($ausschreibbar as $kreis) : ?>
+                            <option value="<?= Html::encode($kreis->createUrl('/nexus-projekte/team/formular')) ?>"><?= Html::encode($kreis->name) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                    <button type="submit" class="btn btn-light btn-sm"><i class="fa fa-plus"></i> <?= Html::encode(Texte::t('mg_team_neu')) ?></button>
+                </span>
+            </form>
+        <?php endif; ?>
 
         <section class="nx-mg-gaben" aria-labelledby="nx-mg-gaben-titel">
             <h2 id="nx-mg-gaben-titel" class="nx-pj-abschnitt"><?= Html::encode(Texte::t('mg_gabe_frage')) ?></h2>

@@ -30,7 +30,7 @@ class TeamController extends ContentContainerController
     {
         return [
             [ControllerAccess::RULE_LOGGED_IN_ONLY],
-            [ControllerAccess::RULE_POST => ['speichern', 'loeschen', 'mitmachen', 'entscheiden', 'aufgabe', 'erledigt', 'arbeitsweise',
+            [ControllerAccess::RULE_POST => ['speichern', 'loeschen', 'mitmachen', 'entscheiden', 'hinzufuegen', 'aufgabe', 'erledigt', 'arbeitsweise',
                 'koordination', 'status', 'weg', 'aufhoeren', 'schreiben', 'uebergeben', 'post', 'nova']],
         ];
     }
@@ -136,7 +136,27 @@ class TeamController extends ContentContainerController
         return $this->zurTeamseite($team, Texte::t($aufnehmen ? 'team_aufgenommen' : 'team_abgesagt'));
     }
 
-    /** Selbst eintragen (zustaendig/Vertretung) oder austragen; die Leitung darf auch austragen */
+    /** Die Leitung nimmt jemanden aus dem Kreis direkt ins Team auf (Personenauswahl, eine oder mehrere) */
+    public function actionHinzufuegen(int $t)
+    {
+        $team = $this->team($t);
+        $ich = $this->ich();
+        $this->pruefe(Teams::darfLeiten($team, $ich));
+        $namen = [];
+        foreach ((array)Yii::$app->request->post('personen', []) as $guid) {
+            $mensch = User::findOne(['guid' => (string)$guid, 'status' => User::STATUS_ENABLED]);
+            if ($mensch !== null && $team->kreis->isMember($mensch->id)) {
+                Teams::direktAufnehmen($team, $mensch, $ich);
+                $namen[] = $mensch->displayName;
+            }
+        }
+        return $this->zurTeamseite($team, $namen === [] ? null : sprintf(Texte::t('team_hinzugefuegt'), implode(', ', $namen)));
+    }
+
+    /**
+     * Selbst eintragen (zustaendig/Vertretung) oder austragen; die Leitung darf austragen und (seit 10.12.2026) jeden
+     * aus dem Team eintragen (Feld "person", 0 = frei).
+     */
     public function actionAufgabe(int $t, int $a)
     {
         $team = $this->team($t);
@@ -145,6 +165,14 @@ class TeamController extends ContentContainerController
         $rolle = Yii::$app->request->post('rolle') === 'vertretung' ? 'vertretung' : 'zustaendig';
         $an = (string)Yii::$app->request->post('an') === '1';
         $spalte = $rolle === 'vertretung' ? 'vertretung_id' : 'zustaendig_id';
+        $person = Yii::$app->request->post('person');
+        if ($person !== null) {
+            $this->pruefe(Teams::darfLeiten($team, $ich));
+            $id = (int)$person;
+            $this->pruefe($id === 0 || in_array($id, $team->mitgliedIds(), true));
+            Teams::aufgabeEintragen($aufgabe, $rolle, $id ?: null);
+            return $this->zurTeamseite($team, Texte::t('gespeichert'));
+        }
         if ($an) {
             $this->pruefe(Teams::istMitglied($team, $ich) && $aufgabe->$spalte === null);
             Teams::aufgabeEintragen($aufgabe, $rolle, (int)$ich->id);

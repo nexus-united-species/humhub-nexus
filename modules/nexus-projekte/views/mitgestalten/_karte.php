@@ -11,13 +11,17 @@
 
 use humhub\helpers\Html;
 use nexus\modules\projekte\services\Mitgestalten;
+use nexus\modules\projekte\services\Teams;
 use nexus\modules\projekte\services\Texte;
 
 $kontakt = Mitgestalten::ansprechpartner($team);
 $status = $meine?->status;
 ?>
 <article class="nx-mg-karte" data-nx-mg-typen="<?= Html::encode((string)$aufgabe->archetypen) ?>">
-    <h3><?= Html::encode($aufgabe->titel) ?></h3>
+    <h3><?= Html::encode($aufgabe->titel) ?>
+        <?php if (Teams::darfLeiten($team, $ich)) : ?>
+            <a class="nx-mg-stift" href="<?= Html::encode($team->url('formular')) ?>" title="<?= Html::encode(Texte::t('mg_bearbeiten')) ?>" aria-label="<?= Html::encode(Texte::t('mg_bearbeiten') . ': ' . $team->titel) ?>">✏️</a>
+        <?php endif; ?></h3>
     <?php if ($aufgabe->beschreibung) : ?><p><?= Html::encode($aufgabe->beschreibung) ?></p><?php endif; ?>
     <?= $this->render('@nexus-projekte/views/team/_merkmale', ['aufgabe' => $aufgabe]) ?>
     <div class="nx-mg-fuss">

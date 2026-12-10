@@ -4,10 +4,13 @@ namespace nexus\modules\projekte\controllers;
 
 use humhub\components\access\ControllerAccess;
 use humhub\components\Controller;
+use humhub\modules\space\models\Space;
 use humhub\modules\user\models\User;
 use nexus\modules\projekte\assets\ProjekteAsset;
+use nexus\modules\projekte\Module;
 use nexus\modules\projekte\services\MeineAufgaben;
 use nexus\modules\projekte\services\Mitgestalten;
+use nexus\modules\projekte\services\Teams;
 use nexus\modules\projekte\services\Texte;
 use Yii;
 
@@ -34,6 +37,19 @@ class MitgestaltenController extends Controller
             'ohneKoordination' => Mitgestalten::ohneKoordination($ich),
             'teams' => Mitgestalten::sichtbareTeams($ich),
             'meineAnzahl' => MeineAufgaben::anzahl($ich),
+            'ausschreibbar' => $this->ausschreibbareKreise($ich),
         ]);
+    }
+
+    /** @return Space[] Kreise, in denen der Mensch ein Team ausschreiben darf (fuer den Knopf "Neues Team ausschreiben") */
+    private function ausschreibbareKreise(User $ich): array
+    {
+        $liste = [];
+        foreach (Space::find()->where(['status' => Space::STATUS_ENABLED])->orderBy(['sort_order' => SORT_ASC, 'name' => SORT_ASC])->all() as $kreis) {
+            if (Module::istAn($kreis) && Teams::darfAusschreiben($kreis, $ich)) {
+                $liste[] = $kreis;
+            }
+        }
+        return $liste;
     }
 }

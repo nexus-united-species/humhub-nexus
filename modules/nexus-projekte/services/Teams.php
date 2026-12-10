@@ -208,6 +208,25 @@ class Teams
         }
     }
 
+    /**
+     * Die Leitung nimmt jemanden direkt auf, ohne Anfrage (10.12.2026: z. B. eine Vertretung, die schon abgesprochen
+     * ist). Nur Menschen aus dem Kreis. Wie bei der Aufnahme: Projekt-Tafel und Willkommensnachricht.
+     */
+    public static function direktAufnehmen(Team $team, User $mensch, User $ich): TeamMitglied
+    {
+        $m = $team->mitgliedschaft((int)$mensch->id) ?? new TeamMitglied(['team_id' => $team->id, 'user_id' => $mensch->id,
+            'created_at' => date('Y-m-d H:i:s')]);
+        if ($m->status === 'dabei') {
+            return $m;
+        }
+        $m->status = 'angefragt';
+        $m->aufgaben = null;
+        $m->koordination_angebot = 0;
+        $m->save(false);
+        self::entscheiden($team, $m, true, $ich);
+        return $m;
+    }
+
     // ── Im Team ─────────────────────────────────────────────────────────────
 
     public static function aufgabeEintragen(TeamAufgabe $a, string $rolle, ?int $userId): void

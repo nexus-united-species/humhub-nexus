@@ -16,6 +16,7 @@
 
 use humhub\helpers\Html;
 use humhub\modules\user\models\User;
+use humhub\modules\user\widgets\UserPickerField;
 use nexus\modules\projekte\models\Projekt;
 use nexus\modules\projekte\services\Teams;
 use nexus\modules\projekte\services\Texte;
@@ -102,8 +103,8 @@ $knopf = static function (string $url, string $text, array $felder = [], string 
                     </div>
                     <?php if ($team->koordination_id === null) : ?>
                         <div class="form-check" style="margin-top:.4rem">
-                            <input class="form-check-input" type="checkbox" name="koordination" value="1" id="nx-tm-koord" <?= $koordVorwahl ? 'checked' : '' ?>>
-                            <label class="form-check-label" for="nx-tm-koord">🧭 <?= Html::encode(Texte::t('mg_ich_koordiniere')) ?>
+                            <input class="form-check-input" type="checkbox" name="koordination" value="1" id="nx-tm-koord-angebot" <?= $koordVorwahl ? 'checked' : '' ?>>
+                            <label class="form-check-label" for="nx-tm-koord-angebot">🧭 <?= Html::encode(Texte::t('mg_ich_koordiniere')) ?>
                                 <br><span class="nx-pj-leise"><?= Html::encode(Texte::t('mg_koordination_was')) ?></span></label>
                         </div>
                     <?php endif; ?>
@@ -152,7 +153,19 @@ $knopf = static function (string $url, string $text, array $felder = [], string 
                                 <?php foreach (['zustaendig', 'vertretung'] as $rolle) : ?>
                                     <?php $wer = $rolle === 'vertretung' ? $a->vertretung : $a->zustaendig; ?>
                                     <span><?= Html::encode(Texte::t('team_' . $rolle)) ?>:
-                                        <?php if ($wer !== null) : ?>
+                                        <?php if ($darfLeiten && $mitglieder !== [] && !$a->erledigt) : ?>
+                                            <?= Html::beginForm($team->url('aufgabe', ['a' => $a->id]), 'post', ['class' => 'nx-mg-rolle']) ?>
+                                                <?= Html::hiddenInput('rolle', $rolle) ?>
+                                                <select name="person" class="form-control form-control-sm" data-nx-pj-sofort aria-label="<?= Html::encode(Texte::t('team_' . $rolle) . ': ' . $a->titel) ?>">
+                                                    <option value="0"><?= Html::encode(Texte::t('team_frei')) ?></option>
+                                                    <?php foreach ($mitglieder as $mm) : ?>
+                                                        <?php if ($mm->user === null) { continue; } ?>
+                                                        <option value="<?= (int)$mm->user_id ?>" <?= $wer !== null && (int)$wer->id === (int)$mm->user_id ? 'selected' : '' ?>><?= Html::encode($mm->user->displayName) ?></option>
+                                                    <?php endforeach; ?>
+                                                </select>
+                                                <noscript><button type="submit" class="btn btn-light btn-sm"><?= Html::encode(Texte::t('speichern')) ?></button></noscript>
+                                            <?= Html::endForm() ?>
+                                        <?php elseif ($wer !== null) : ?>
                                             <?= $person($wer) ?>
                                             <?php if ((int)$wer->id === (int)$ich->id || $darfLeiten) : ?>
                                                 <?= $knopf($team->url('aufgabe', ['a' => $a->id]), '×', ['rolle' => $rolle, 'an' => '0'], 'btn btn-link btn-sm nx-pj-team-weg', Texte::t('team_austragen_frage')) ?>
@@ -205,6 +218,18 @@ $knopf = static function (string $url, string $text, array $felder = [], string 
                 <?= Html::endForm() ?>
             </div>
             <p class="nx-pj-leise"><?= Html::encode(Texte::t('team_koordination_hilfe')) ?></p>
+
+            <?= Html::beginForm($team->url('hinzufuegen'), 'post', ['class' => 'nx-mg-hinzu']) ?>
+                <label class="nx-pj-label"><?= Html::encode(Texte::t('team_hinzufuegen')) ?></label>
+                <?= UserPickerField::widget([
+                    'name' => 'personen',
+                    'url' => $kreis->createUrl('/space/membership/search'),
+                    'maxSelection' => 10,
+                    'placeholder' => Texte::t('personen'),
+                ]) ?>
+                <button type="submit" class="btn btn-light btn-sm" style="margin-top:.4rem"><i class="fa fa-user-plus"></i> <?= Html::encode(Texte::t('team_hinzufuegen_knopf')) ?></button>
+                <p class="nx-pj-leise"><?= Html::encode(Texte::t('team_hinzufuegen_hilfe')) ?></p>
+            <?= Html::endForm() ?>
         <?php endif; ?>
 
         <?php /* ── Arbeitsweise ── */ ?>
