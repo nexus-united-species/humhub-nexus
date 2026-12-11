@@ -105,6 +105,11 @@ class Markt
             if (!$a->save(false)) {
                 throw new Fehler(implode(' ', $a->getErrorSummary(false)));
             }
+            // HumHub stellt neue Inhalte von Nicht-Mitgliedern still auf "privat" (fehlt CreatePublicContent im Kreis).
+            // Der Marktplatz-Kreis ist nur Ablage, niemand ist dort Mitglied -- Anzeigen sind fuer alle Angemeldeten da.
+            if ((int)$a->content->visibility !== Content::VISIBILITY_PUBLIC) {
+                $a->content->updateAttributes(['visibility' => Content::VISIBILITY_PUBLIC]);
+            }
             AnzeigeWaehrung::deleteAll(['anzeige_id' => $a->id]);
             foreach ($annahmen as $wid => $preis) {
                 (new AnzeigeWaehrung(['anzeige_id' => $a->id, 'waehrung_id' => $wid, 'preis' => $preis]))->save(false);
