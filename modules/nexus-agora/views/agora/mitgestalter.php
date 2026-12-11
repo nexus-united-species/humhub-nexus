@@ -4,6 +4,7 @@ use humhub\helpers\Html;
 use humhub\modules\space\models\Space;
 use humhub\modules\user\models\User;
 use nexus\modules\agora\services\Buergen;
+use nexus\modules\agora\services\Hilfe;
 use nexus\modules\agora\services\Texte;
 
 /* Mitgestalter-Liste des Kreises mit persoenlichen Bestaetigungen (Uebergabe Abschnitt 8) */
@@ -15,6 +16,7 @@ use nexus\modules\agora\services\Texte;
 /* @var $pflicht int */
 /* @var $anlegenGesperrt string|null */
 /* @var $darfEinstellungen bool */
+/* @var $darfExport bool */
 
 usort($personen, fn($x, $y) => strnatcasecmp($x->displayName, $y->displayName));
 $meine = array_map('intval', $meine);
@@ -25,6 +27,9 @@ if ($anlegenGesperrt === null) {
 if ($darfEinstellungen) {
     $knoepfe .= Html::a('⚙ ' . Html::encode(Texte::t('einstellungen')), $kreis->createUrl('/nexus-agora/agora/einstellungen'), ['class' => 'btn btn-light']);
 }
+if (!empty($darfExport)) {
+    $knoepfe .= Html::a('⬇ ' . Html::encode(Texte::t('export')), $kreis->createUrl('/nexus-agora/agora/export'), ['class' => 'btn btn-light', 'data-pjax-prevent' => '1', 'title' => Texte::t('hilfe_export')]);
+}
 $zurueck = $kreis->createUrl('/nexus-agora/agora/index', ['reiter' => 'mitgestalter']);
 ?>
 <div class="panel panel-default nx-agora">
@@ -32,7 +37,7 @@ $zurueck = $kreis->createUrl('/nexus-agora/agora/index', ['reiter' => 'mitgestal
         <?= $this->render('_kopf', ['kreis' => $kreis, 'titel' => Texte::t('agora'), 'knoepfe' => $knoepfe, 'mitHinweis' => false]) ?>
         <?= $this->render('_reiter', ['kreis' => $kreis, 'reiter' => 'mitgestalter']) ?>
         <p class="nx-ag-hinweis"><?= Html::encode($pflicht > 0 ? Texte::t('bg_pflicht_an', ['{n}' => $pflicht]) : Texte::t('bg_pflicht_aus')) ?>
-            <?= Html::encode(Texte::t('bg_liste_hilfe')) ?></p>
+            <?= Html::encode(Texte::t('bg_liste_hilfe')) ?> <?= Hilfe::info('buergschaft') ?></p>
         <table class="nx-ag-wer">
             <tbody>
             <?php foreach ($personen as $p) : ?>

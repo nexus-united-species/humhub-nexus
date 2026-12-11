@@ -7,7 +7,7 @@ use Yii;
 
 /**
  * Texte der Agora. Begriffe wie in der OneApp (Uebergabe Abschnitt 1, 12), Anrede "du".
- * Etappe 1: Deutsch. Die uebrigen Portalsprachen kommen in Etappe 5; bis dahin faellt alles auf Deutsch zurueck.
+ * Deutsch hier, die uebrigen sechs Portalsprachen in TexteUebersetzt (Etappe 5). Fehlt ein Text: Englisch, dann Deutsch.
  */
 class Texte
 {
@@ -242,6 +242,40 @@ class Texte
         'nicht_erlaubt' => 'Dieser Schritt ist für dich oder in diesem Zustand nicht möglich.',
         'nicht_stimmberechtigt' => 'Du bist in dieser Abstimmung nicht stimmberechtigt, oder sie ist schon beendet.',
 
+        // Etappe 5: Hilfe-Symbole (Texte nach der OneApp, lib/l10n/app_*.arb; Begriffe des Portals: Kreis, Mitgestalter)
+        'hilfe_label' => 'Was heißt das?',
+        'hilfe_agora' => 'Die Agora ist der Ort der demokratischen Mitbestimmung – benannt nach dem Versammlungsplatz im alten Griechenland. Hier kann jeder Mitgestalter des Kreises Anträge einbringen, diskutieren und abstimmen. Gemeinsam entscheidet der Kreis, nicht eine einzelne Person.',
+        'hilfe_antrag' => 'Ein Antrag ist ein Vorschlag, über den der Kreis gemeinsam entscheidet. Jeder Mitgestalter kann einen Antrag einbringen – zum Beispiel für eine neue Regel, ein gemeinsames Projekt oder eine wichtige Entscheidung. Erst wird diskutiert, dann abgestimmt.
+
+Dein Antrag wird zunächst als Entwurf gespeichert. Erst wenn du ihn zur Diskussion stellst, sehen ihn die anderen.',
+        'hilfe_status' => 'Ein Antrag durchläuft mehrere Phasen: „Entwurf“ – noch nicht veröffentlicht. „Diskussion“ – alle können ihre Meinung einbringen. „Abstimmung“ – jetzt zählen die Stimmen (7 Tage). „Entschieden“ – das Ergebnis steht fest. „Archiviert“ – der Antrag ist abgeschlossen. „Zurückgezogen“ – die Person, die ihn gestellt hat, hat ihn vor der Abstimmung zurückgenommen.',
+        'hilfe_quorum' => 'Das Quorum ist der Mindestanteil an Mitgestaltern, der abstimmen muss, damit ein Ergebnis gültig ist. In der Agora ist das die Hälfte der Stimmberechtigten; Enthaltungen zählen mit. Wenn zu wenige abstimmen, wird der Antrag als „Ungültig“ gewertet – nicht weil die Mehrheit dagegen ist, sondern weil die Beteiligung zu gering war.',
+        'hilfe_transparent' => 'Bei uns ist jede Abstimmung transparent: Wer wie abgestimmt hat, ist für alle Mitgestalter des Kreises sichtbar. Das schafft Vertrauen und verhindert Manipulation. Du kannst deine Stimme ändern, solange die Abstimmung läuft – es zählt die letzte.',
+        'hilfe_begruendung' => 'Eine Begründung hilft deinem Kreis zu verstehen, warum du so abstimmst. Sie ist freiwillig, aber wertvoll – besonders bei knappen Entscheidungen. Deine Begründung steht bei „Wer hat wie abgestimmt“.',
+        'hilfe_bearbeiten' => 'Während der Diskussion kann der Antrag noch angepasst werden – zum Beispiel um Tippfehler zu korrigieren oder Argumente zu schärfen. Alle Änderungen werden hier festgehalten, damit jeder nachvollziehen kann, wie der Antrag sich entwickelt hat. Sobald die Abstimmung läuft, ist der Text fest.',
+        'hilfe_historie' => 'Die Historie ist unveränderlich. Jede Aktion – vom ersten Entwurf bis zur Entscheidung – wird dauerhaft gespeichert. Das ist das Gedächtnis unserer Gemeinschaft: transparent, nachvollziehbar und manipulationssicher.',
+        'hilfe_zurueckziehen' => 'Als Ersteller kannst du deinen Antrag zurückziehen – solange die Abstimmung noch nicht begonnen hat. Zurückgezogene Anträge werden nicht gelöscht, sondern als „Zurückgezogen“ markiert und in der Historie festgehalten.',
+        'hilfe_stichwahl' => '„Ja / Nein / Enthaltung“: Angenommen ist der Antrag mit mehr Ja als Nein. „Auswahl aus Optionen“: Es gewinnt die Möglichkeit mit den meisten Stimmen. Liegen zwei oder mehr vorn gleichauf, ist das Ergebnis ungültig, und das Portal legt von selbst eine Stichwahl nur zwischen ihnen an. In jedem Fall muss das Quorum erreicht werden.',
+        'hilfe_uebertragen' => 'Du kannst deine Stimme zu diesem Antrag an einen anderen Mitgestalter des Kreises übertragen. Diese Person stimmt dann auch in deinem Namen ab – mit derselben Wahl, die sie selbst trifft.
+
+Wichtige Regeln:
+• Die Übertragung gilt nur für diesen einen Antrag.
+• Du kannst sie jederzeit während der Abstimmung widerrufen.
+• Stimmst du doch selbst ab, wird deine Übertragung automatisch aufgehoben.
+• Stimmt die Person selbst nicht ab, verfällt deine Stimme – sie wird nicht weitergereicht.',
+        'hilfe_eingehend' => 'Andere Mitgestalter haben dir ihre Stimme übertragen. Wenn du in dieser Abstimmung selbst abstimmst, zählt deine Stimme auch für sie.
+
+Wichtige Regeln:
+• Wenn du nicht selbst abstimmst, verfallen die übertragenen Stimmen.
+• Du kannst die Übertragung nicht widerrufen – das kann nur die Person, die übertragen hat.
+• Du triffst deine eigene Wahl – die übertragenen Stimmen zählen mit dir.',
+        'hilfe_buergschaft' => 'Mit „Persönlich getroffen“ bestätigst du, dass du einen Menschen wirklich kennst – vor Ort oder aus einem Video-Call, in dem ihr euch gesehen und miteinander gesprochen habt. Das schützt vor Mehrfach-Identitäten und ist ein erster Schritt zum Netz des Vertrauens (Web of Trust) der OneApp.
+
+Ein Kreis kann festlegen, dass eine Stimme nur mit 1, 2 oder 3 solchen Bestätigungen zählt; dann werden Stimmübertragungen nicht gezählt. Deine Bestätigungen sehen die Mitgestalter deiner Kreise, und du kannst sie jederzeit zurückziehen.',
+        'hilfe_export' => 'Lädt alles aus der Agora dieses Kreises als Datei herunter (Anträge, Stimmen, Übertragungen, Bestätigungen, Historie, Beschlüsse) – für den späteren Umzug in die N.E.X.U.S. OneApp. Entwürfe und E-Mail-Adressen sind nicht dabei.',
+        'export' => 'Export',
+        'keine_rechte' => 'Das darfst du hier nicht.',
+
         // Benachrichtigungen (Uebergabe Abschnitt 11)
         'n_AntragNeu' => 'Neuer Antrag: {wer}: {titel}',
         'n_AntragBearbeitet' => 'Antrag bearbeitet: {wer} hat {titel} bearbeitet',
@@ -251,8 +285,9 @@ class Texte
 
     public static function t(string $schluessel, array $werte = []): string
     {
-        $tabelle = self::DE;   // Etappe 5: Sprache waehlen (substr(Yii::$app->language, 0, 2))
-        $text = $tabelle[$schluessel] ?? $schluessel;
+        $sprache = self::sprache();
+        $text = ($sprache === 'de' ? null : (TexteUebersetzt::TEXTE[$sprache][$schluessel] ?? TexteUebersetzt::TEXTE['en'][$schluessel] ?? null))
+            ?? self::DE[$schluessel] ?? $schluessel;
         return $werte === [] ? $text : strtr($text, array_map('strval', $werte));
     }
 

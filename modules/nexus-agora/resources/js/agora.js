@@ -3,6 +3,27 @@
 (function () {
     if (window.nexusAgoraGeladen) { return; }
     window.nexusAgoraGeladen = true;
+    // Hilfe-Symbole: Antippen klappt die Erklaerung auf bzw. zu, ein Klick daneben oder Esc schliesst sie
+    function hilfeZu(ausser) {
+        document.querySelectorAll('.nx-ag-info.offen').forEach(function (h) {
+            if (h !== ausser) {
+                h.classList.remove('offen');
+                var k = h.querySelector('.nx-ag-info-knopf');
+                if (k) { k.setAttribute('aria-expanded', 'false'); }
+            }
+        });
+    }
+    document.addEventListener('click', function (e) {
+        var hk = e.target.closest ? e.target.closest('.nx-ag-info-knopf') : null;
+        var h = hk ? hk.parentNode : null;
+        hilfeZu(h);
+        if (h) {
+            e.preventDefault();
+            var offen = h.classList.toggle('offen');
+            hk.setAttribute('aria-expanded', offen ? 'true' : 'false');
+        }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { hilfeZu(null); } });
     function rueckfrage(frage) {
         try {
             var modal = window.humhub && humhub.require('ui.modal');

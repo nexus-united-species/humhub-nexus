@@ -123,6 +123,13 @@ class Regeln
             && $a->istStimmberechtigt((int)$u->id);
     }
 
+    /** Export (Uebergabe Abschnitt 15): Gruender des Kreises oder Systemadmin (Josh, 10.12.2026) -- die Datei zeigt, wer wie
+     *  abgestimmt und wen bestaetigt hat */
+    public static function darfExport(Space $kreis, ?User $u): bool
+    {
+        return $u !== null && (self::istGruender($kreis, $u) || $u->isSystemAdmin());
+    }
+
     public static function darfEinstellungen(Space $kreis, ?User $u): bool
     {
         return self::istGruender($kreis, $u);

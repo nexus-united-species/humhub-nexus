@@ -63,3 +63,16 @@ a.nx-ag-kopf-fehlt .title strong { color: #c9a227; }
 .nx-agora .nx-ag-optionen-anzeige li { margin: .2rem 0; }
 .nx-agora .nx-ag-ld { border-top: 1px solid var(--nx-ag-rand); margin-top: 1rem; padding-top: .8rem; }
 .nx-agora .nx-ag-ld h3 { font-size: 1rem; margin: 0 0 .5rem; }
+
+/* Hilfe-Symbole (wie das ?-Symbol der OneApp): am PC draufzeigen, am Handy antippen */
+.nx-ag-info { position: relative; display: inline-block; vertical-align: middle; margin-left: .2rem; font-size: 1rem; font-weight: normal; }
+.nx-ag-info-knopf { background: none; border: 0; padding: .1rem .2rem; cursor: help; line-height: 1; }
+.nx-ag-info-knopf .fa { color: #b8901f; font-size: 1.25rem; vertical-align: middle; }
+[data-bs-theme=dark] .nx-ag-info-knopf .fa { color: #e0bb3f; }
+.nx-ag-info-knopf:hover .fa, .nx-ag-info-knopf:focus-visible .fa, .nx-ag-info.offen .nx-ag-info-knopf .fa { color: #8f6f12; }
+[data-bs-theme=dark] .nx-ag-info-knopf:hover .fa, [data-bs-theme=dark] .nx-ag-info.offen .nx-ag-info-knopf .fa { color: #f2d774; }
+.nx-ag-info-text { display: none; position: absolute; z-index: 60; left: 0; top: 1.7rem; width: min(24rem, 82vw); padding: .65rem .8rem;
+    border: 1px solid rgba(127, 127, 127, .35); border-radius: .5rem; background: var(--bs-body-bg, #fff); color: var(--bs-body-color, #212529);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .18); font-size: .88rem; font-weight: normal; line-height: 1.45; text-align: left; white-space: normal; text-transform: none; letter-spacing: normal; }
+.nx-ag-info:hover .nx-ag-info-text, .nx-ag-info.offen .nx-ag-info-text { display: block; }
+@media (max-width: 575px) { .nx-ag-info-text { position: fixed; left: 4vw; right: 4vw; top: auto; bottom: 1rem; width: auto; } }

@@ -99,6 +99,7 @@ class AgoraController extends ContentContainerController
                 'pflicht' => (int)Einstellung::fuer($this->kreis()->id)->requiredVouches,
                 'anlegenGesperrt' => Regeln::anlegenGesperrt($this->kreis(), $ich),
                 'darfEinstellungen' => Regeln::darfEinstellungen($this->kreis(), $ich),
+                'darfExport' => Regeln::darfExport($this->kreis(), $ich),
             ]);
         } elseif ($reiter === 'abgeschlossen') {
             $q->andWhere(['status' => [Antrag::DECIDED, Antrag::ARCHIVED, Antrag::WITHDRAWN]]);
@@ -113,6 +114,7 @@ class AgoraController extends ContentContainerController
             'antraege' => $antraege,
             'anlegenGesperrt' => Regeln::anlegenGesperrt($this->kreis(), $ich),
             'darfEinstellungen' => Regeln::darfEinstellungen($this->kreis(), $ich),
+            'darfExport' => Regeln::darfExport($this->kreis(), $ich),
         ]);
     }
 
@@ -277,6 +279,23 @@ class AgoraController extends ContentContainerController
             'stichwahl' => Antrag::findOne(['runoffOfProposalId' => $a->id]),
             'ursprung' => $a->runoffOfProposalId ? Antrag::findOne(['id' => $a->runoffOfProposalId, 'cellId' => $a->cellId]) : null,
         ]);
+    }
+
+    /** Export der Agora dieses Kreises (Gruender oder Systemadmin) -- fuer die spaetere Uebernahme in die OneApp */
+    public function actionExport()
+    {
+        $kreis = $this->kreis();
+        $ich = $this->ich();
+        if (!Regeln::darfExport($kreis, $ich)) {
+            throw new \yii\web\ForbiddenHttpException(Texte::t('keine_rechte'));
+        }
+        $daten = \nexus\modules\agora\services\Export::daten($kreis);
+        $name = 'agora-' . preg_replace('/[^a-z0-9-]+/', '-', strtolower((string)$kreis->url)) . '-' . gmdate('Y-m-d') . '.json';
+        return Yii::$app->response->sendContentAsFile(
+            json_encode($daten, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+            $name,
+            ['mimeType' => 'application/json']
+        );
     }
 
     public function actionEinstellungen()

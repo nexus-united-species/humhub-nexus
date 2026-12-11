@@ -14,6 +14,7 @@ use nexus\modules\agora\services\Zeit;
 /* @var $antraege Antrag[] */
 /* @var $anlegenGesperrt string|null */
 /* @var $darfEinstellungen bool */
+/* @var $darfExport bool */
 
 $knoepfe = '';
 if ($anlegenGesperrt === null) {
@@ -21,6 +22,9 @@ if ($anlegenGesperrt === null) {
 }
 if ($darfEinstellungen) {
     $knoepfe .= Html::a('⚙ ' . Html::encode(Texte::t('einstellungen')), $kreis->createUrl('/nexus-agora/agora/einstellungen'), ['class' => 'btn btn-light']);
+}
+if (!empty($darfExport)) {
+    $knoepfe .= Html::a('⬇ ' . Html::encode(Texte::t('export')), $kreis->createUrl('/nexus-agora/agora/export'), ['class' => 'btn btn-light', 'data-pjax-prevent' => '1', 'title' => Texte::t('hilfe_export')]);
 }
 ?>
 <div class="panel panel-default nx-agora">

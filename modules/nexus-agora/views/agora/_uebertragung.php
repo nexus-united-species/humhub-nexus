@@ -6,6 +6,7 @@ use humhub\modules\user\models\User;
 use nexus\modules\agora\models\Antrag;
 use nexus\modules\agora\models\Stimme;
 use nexus\modules\agora\models\Uebertragung;
+use nexus\modules\agora\services\Hilfe;
 use nexus\modules\agora\services\Texte;
 
 /* Bereich "Liquid Democracy" (Uebergabe Abschnitt 7 und 12) -- nur fuer eingefrorene Stimmberechtigte. */
@@ -26,7 +27,7 @@ $nameVon = function (int $id): string {
 };
 ?>
 <div class="nx-ag-ld">
-    <h3><?= Html::encode(Texte::t('ld_titel')) ?></h3>
+    <h3><?= Html::encode(Texte::t('ld_titel')) ?> <?= Hilfe::info('uebertragen') ?></h3>
     <?php if ((int)$a->requiredVouches > 0) : ?>
         <p class="nx-ag-klein"><?= Html::encode(Texte::t('ld_buergschaft')) ?></p>
     <?php elseif ($meine !== null) : ?>
@@ -60,7 +61,7 @@ $nameVon = function (int $id): string {
         <?php endif; ?>
     <?php endif; ?>
     <?php if ($anMich !== [] && (int)$a->requiredVouches === 0) : ?>
-        <p style="margin-top:.6rem"><strong><?= Html::encode(count($anMich) === 1 ? Texte::t('ld_eingehend_eins') : Texte::t('ld_eingehend', ['{n}' => count($anMich)])) ?></strong>
+        <p style="margin-top:.6rem"><strong><?= Html::encode(count($anMich) === 1 ? Texte::t('ld_eingehend_eins') : Texte::t('ld_eingehend', ['{n}' => count($anMich)])) ?></strong> <?= Hilfe::info('eingehend') ?>
             (<?= Html::encode(implode(', ', array_map(fn($u) => $nameVon((int)$u->delegatorId), $anMich))) ?>)</p>
         <p class="nx-ag-klein"><?= Html::encode(Texte::t('ld_empfaenger_hinweis')) ?></p>
     <?php endif; ?>

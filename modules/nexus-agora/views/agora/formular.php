@@ -3,6 +3,7 @@
 use humhub\helpers\Html;
 use humhub\modules\space\models\Space;
 use nexus\modules\agora\models\Antrag;
+use nexus\modules\agora\services\Hilfe;
 use nexus\modules\agora\services\Texte;
 
 /* @var $kreis Space */
@@ -17,7 +18,7 @@ $zurueck = $a->isNewRecord ? $kreis->createUrl('/nexus-agora/agora/index') : $a-
 ?>
 <div class="panel panel-default nx-agora">
     <div class="panel-body">
-        <?= $this->render('_kopf', ['kreis' => $kreis, 'titel' => $titel, 'knoepfe' => null]) ?>
+        <?= $this->render('_kopf', ['kreis' => $kreis, 'titel' => $titel, 'knoepfe' => null, 'hilfe' => 'antrag']) ?>
         <?= Html::beginForm($ziel, 'post') ?>
             <div class="mb-3">
                 <label class="form-label" for="ag-titel"><?= Html::encode(Texte::t('titel')) ?> *</label>
@@ -45,7 +46,7 @@ $zurueck = $a->isNewRecord ? $kreis->createUrl('/nexus-agora/agora/index') : $a-
                     </select>
                 </div>
                 <fieldset class="mb-3">
-                    <legend class="form-label" style="font-size:inherit"><?= Html::encode(Texte::t('abstimmungsart')) ?></legend>
+                    <legend class="form-label" style="font-size:inherit"><?= Html::encode(Texte::t('abstimmungsart')) ?> <?= Hilfe::info('stichwahl') ?></legend>
                     <?php $istAuswahl = $a->votingMode === Antrag::SINGLE_CHOICE; ?>
                     <div><label><input type="radio" name="Antrag[votingMode]" value="YES_NO_ABSTAIN" data-agora-art<?= $istAuswahl ? '' : ' checked' ?>> <?= Html::encode(Texte::t('art_YES_NO_ABSTAIN')) ?></label></div>
                     <div><label><input type="radio" name="Antrag[votingMode]" value="SINGLE_CHOICE" data-agora-art<?= $istAuswahl ? ' checked' : '' ?>> <?= Html::encode(Texte::t('art_SINGLE_CHOICE')) ?></label></div>

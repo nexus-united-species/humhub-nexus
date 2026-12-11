@@ -4,6 +4,7 @@ use humhub\helpers\Html;
 use humhub\modules\user\models\User;
 use nexus\modules\agora\controllers\AgoraController;
 use nexus\modules\agora\services\Buergen;
+use nexus\modules\agora\services\Hilfe;
 use nexus\modules\agora\services\Texte;
 use yii\helpers\Url;
 
@@ -14,7 +15,7 @@ use yii\helpers\Url;
 $meldung = Yii::$app->session->getFlash(AgoraController::FLASH);
 ?>
 <div class="panel panel-default nx-agora nx-ag-profil">
-    <div class="panel-heading"><strong>🤝 <?= Html::encode(Texte::t('bg_titel')) ?></strong></div>
+    <div class="panel-heading"><strong>🤝 <?= Html::encode(Texte::t('bg_titel')) ?></strong> <span class="nx-ag"><?= Hilfe::info('buergschaft') ?></span></div>
     <div class="panel-body">
         <?php if (is_array($meldung) && ($meldung['text'] ?? '') !== '') : ?>
             <div class="nx-ag-meldung<?= !empty($meldung['fehler']) ? ' fehler' : '' ?>" role="status"><?= Html::encode($meldung['text']) ?></div>

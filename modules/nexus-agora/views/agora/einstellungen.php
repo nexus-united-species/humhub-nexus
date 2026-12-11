@@ -3,6 +3,7 @@
 use humhub\helpers\Html;
 use humhub\modules\space\models\Space;
 use nexus\modules\agora\models\Einstellung;
+use nexus\modules\agora\services\Hilfe;
 use nexus\modules\agora\services\Texte;
 
 /* @var $kreis Space */
@@ -20,7 +21,7 @@ use nexus\modules\agora\services\Texte;
                 <p class="nx-ag-klein"><?= Html::encode(Texte::t('einst_warte_hilfe')) ?></p>
             </div>
             <div class="mb-3">
-                <label class="form-label" for="ag-bg"><?= Html::encode(Texte::t('einst_buergen')) ?></label>
+                <label class="form-label" for="ag-bg"><?= Html::encode(Texte::t('einst_buergen')) ?></label> <?= Hilfe::info('buergschaft') ?>
                 <select id="ag-bg" class="form-select form-control" style="max-width:14rem" name="requiredVouches"<?= $darf ? '' : ' disabled' ?>>
                     <?php foreach ([0 => Texte::t('einst_buergen_keine'), 1 => '1', 2 => '2', 3 => '3'] as $wert => $text) : ?>
                         <option value="<?= $wert ?>"<?= (int)$e->requiredVouches === $wert ? ' selected' : '' ?>><?= Html::encode($text) ?></option>

@@ -4,6 +4,7 @@ use humhub\helpers\Html;
 use humhub\modules\space\models\Space;
 use nexus\modules\agora\controllers\AgoraController;
 use nexus\modules\agora\Module;
+use nexus\modules\agora\services\Hilfe;
 use nexus\modules\agora\services\Texte;
 
 /* @var $kreis Space */
@@ -16,7 +17,7 @@ $fuerAlle = $fuerAlleId ? Space::findOne(['id' => $fuerAlleId]) : null;
 ?>
 <div class="nx-ag-kopf">
     <div>
-        <h1>🏛️ <?= Html::encode($titel) ?></h1>
+        <h1>🏛️ <?= Html::encode($titel) ?> <?= Hilfe::info($hilfe ?? 'agora') ?></h1>
         <p class="nx-ag-unter"><?= Html::encode(Texte::t('untertitel')) ?></p>
     </div>
     <?php if (!empty($knoepfe)) : ?><div class="nx-ag-knoepfe"><?= $knoepfe ?></div><?php endif; ?>

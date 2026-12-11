@@ -11,6 +11,7 @@ use nexus\modules\agora\models\Beschluss;
 use nexus\modules\agora\models\Historie;
 use nexus\modules\agora\models\Stimme;
 use nexus\modules\agora\services\Regeln;
+use nexus\modules\agora\services\Hilfe;
 use nexus\modules\agora\services\Texte;
 use nexus\modules\agora\services\Zeit;
 
@@ -61,7 +62,7 @@ $anzahlEdits = count($bearbeitungen);
             <div class="nx-ag-meldung<?= !empty($meldung['fehler']) ? ' fehler' : '' ?>" role="status"><?= Html::encode($meldung['text']) ?></div>
         <?php endif; ?>
 
-        <?= $this->render('_status', ['status' => $a->status]) ?>
+        <?= $this->render('_status', ['status' => $a->status]) ?> <?= Hilfe::info('status') ?>
         <h1 style="font-size:1.45rem;margin:.4rem 0"><?= Html::encode($a->title) ?></h1>
         <div class="nx-ag-meta">
             <span><?= Html::encode(Texte::t('von', ['{name}' => $a->creatorName])) ?></span>
@@ -98,7 +99,7 @@ $anzahlEdits = count($bearbeitungen);
 
             <?php if ($a->status === Antrag::VOTING) : ?>
                 <div class="nx-ag-kasten">
-                    <h2><?= Html::encode(Texte::t('abstimmen')) ?></h2>
+                    <h2><?= Html::encode(Texte::t('abstimmen')) ?> <?= Hilfe::info('transparent') ?></h2>
                     <?php if (Regeln::darfAbstimmen($a, $ich) && (int)$a->requiredVouches > 0) : ?>
                         <?php $hab = count(array_diff(array_unique(array_intersect(\nexus\modules\agora\services\Buergen::buergenVon((int)$ich->id), $berechtigt ?? [])), [(int)$ich->id])); ?>
                         <?php if ($hab < (int)$a->requiredVouches) : ?>
@@ -122,7 +123,7 @@ $anzahlEdits = count($bearbeitungen);
                                     <label for="ag-w-<?= Html::encode($w['wert']) ?>"><?= Html::encode($w['text']) ?></label>
                                 <?php endforeach; ?>
                             </div>
-                            <label class="form-label" for="ag-begr"><?= Html::encode(Texte::t('begruendung')) ?></label>
+                            <label class="form-label" for="ag-begr"><?= Html::encode(Texte::t('begruendung')) ?></label> <?= Hilfe::info('begruendung') ?>
                             <textarea id="ag-begr" class="form-control" name="begruendung" rows="3" maxlength="5000" placeholder="<?= Html::encode(Texte::t('begruendung_platzhalter')) ?>"><?= Html::encode($meine?->reasoning ?? '') ?></textarea>
                             <div class="nx-ag-knoepfe"><button class="btn btn-primary" type="submit"><?= Html::encode(Texte::t($meine === null ? 'stimme_abgeben' : 'stimme_aktualisieren')) ?></button></div>
                         <?= Html::endForm() ?>
@@ -133,7 +134,7 @@ $anzahlEdits = count($bearbeitungen);
                         <?= $this->render('_uebertragung', ['kreis' => $kreis, 'a' => $a, 'ich' => $ich, 'meine' => $meine,
                             'meineUebertragung' => $meineUebertragung, 'anMich' => $anMich, 'berechtigt' => $berechtigt ?? [], 'personen' => $personen]) ?>
                     <?php endif; ?>
-                    <p class="nx-ag-klein" style="margin-top:.6rem"><?= Html::encode(Texte::t('zaehler', ['{n}' => $gueltigAbgestimmt, '{m}' => $anzahlBerechtigt])) ?></p>
+                    <p class="nx-ag-klein" style="margin-top:.6rem"><?= Html::encode(Texte::t('zaehler', ['{n}' => $gueltigAbgestimmt, '{m}' => $anzahlBerechtigt])) ?> <?= Hilfe::info('quorum') ?></p>
                 </div>
             <?php endif; ?>
 
@@ -179,13 +180,13 @@ $anzahlEdits = count($bearbeitungen);
                 }
                 ?>
                 <?php if ($startSperre !== null) : ?><p class="nx-ag-klein" style="margin-top:.6rem"><?= Html::encode($startSperre) ?></p><?php endif; ?>
-                <?php if ($knoepfe !== '') : ?><div class="nx-ag-knoepfe"><?= $knoepfe ?></div><?php endif; ?>
+                <?php if ($knoepfe !== '') : ?><div class="nx-ag-knoepfe"><?= $knoepfe ?><?= Regeln::darfZurueckziehen($a, $ich) ? Hilfe::info('zurueckziehen') : '' ?></div><?php endif; ?>
             </div>
 
             <?php if ($beschluss !== null) : ?>
                 <?php $gez = (int)$beschluss->yesVotes + (int)$beschluss->noVotes + (int)$beschluss->abstainVotes; ?>
                 <div class="nx-ag-kasten">
-                    <h2><?= Html::encode(Texte::t('ergebnis')) ?></h2>
+                    <h2><?= Html::encode(Texte::t('ergebnis')) ?> <?= Hilfe::info($beschluss->resultReason === 'TIE_REQUIRES_RUNOFF' ? 'stichwahl' : 'quorum') ?></h2>
                     <p class="nx-ag-ergebnis <?= Html::encode($beschluss->result) ?>"><?= Html::encode(Texte::t('e_' . $beschluss->result)) ?></p>
                     <?php if ($beschluss->resultReason !== null) : ?>
                         <p><?= Html::encode(Texte::t('r_' . $beschluss->resultReason)) ?></p>
@@ -255,7 +256,7 @@ $anzahlEdits = count($bearbeitungen);
 
             <?php if ($anzahlEdits > 0) : ?>
                 <div class="nx-ag-kasten" id="nx-ag-edits">
-                    <h2><?= Html::encode(Texte::t('edit_verlauf')) ?></h2>
+                    <h2><?= Html::encode(Texte::t('edit_verlauf')) ?> <?= Hilfe::info('bearbeiten') ?></h2>
                     <?php foreach ($bearbeitungen as $b) : ?>
                         <div class="nx-ag-edit">
                             <p class="nx-ag-klein"><?= Html::encode(Zeit::anzeige($b->editedAt)) ?> · <?= Html::encode(Texte::t('h_PROPOSAL_EDITED', ['{vb}' => $b->versionBefore, '{va}' => $b->versionAfter])) ?><?= $b->editReason !== null ? ' · ' . Html::encode(Texte::t('edit_grund', ['{grund}' => $b->editReason])) : '' ?></p>
@@ -276,7 +277,7 @@ $anzahlEdits = count($bearbeitungen);
                 <?= Comments::widget(['content' => $a->content, 'viewMode' => Comments::VIEW_MODE_FULL]) ?>
             </div>
         <?php else : ?>
-            <p class="nx-ag-hinweis"><?= Html::encode(Texte::t('historie_hinweis')) ?></p>
+            <p class="nx-ag-hinweis"><?= Html::encode(Texte::t('historie_hinweis')) ?> <?= Hilfe::info('historie') ?></p>
             <ul class="nx-ag-historie">
                 <?php foreach ($historie as $h) : ?>
                     <?php
