@@ -14,6 +14,7 @@ use nexus\modules\projekte\models\TeamPost;
 use nexus\modules\projekte\Module;
 use nexus\modules\projekte\services\Teams;
 use nexus\modules\projekte\services\Texte;
+use nexus\modules\projekte\services\Uebersetzen;
 use Yii;
 use yii\web\ForbiddenHttpException;
 use yii\web\NotFoundHttpException;
@@ -198,6 +199,7 @@ class TeamController extends ContentContainerController
         $this->pruefe(Teams::darfPostfach($team, $this->ich()));
         $team->arbeitsweise = mb_substr(trim((string)Yii::$app->request->post('arbeitsweise')), 0, 10000) ?: null;
         $team->save(false);
+        Uebersetzen::teamImHintergrund($team);
         return $this->zurTeamseite($team, Texte::t('gespeichert'));
     }
 

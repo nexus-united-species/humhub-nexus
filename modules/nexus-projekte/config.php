@@ -19,6 +19,8 @@ return [
         // ... und rechts in der Seitenleiste jedes Kreises (nur die Aufgaben dieses Kreises)
         ['class' => KreisSeitenleiste::class, 'event' => KreisSeitenleiste::EVENT_INIT, 'callback' => ['nexus\modules\projekte\Events', 'onKreisSeitenleiste']],
         // Taeglich: Fristen und Abstimmungen erinnern
+        // Stuendlich: Texte der Teams uebersetzen, die noch fehlen (Rueckfall, falls der Hintergrund-Auftrag ausfiel)
+        ['class' => CronController::class, 'event' => CronController::EVENT_ON_HOURLY_RUN, 'callback' => ['nexus\modules\projekte\Events', 'onStuendlich']],
         ['class' => CronController::class, 'event' => CronController::EVENT_ON_DAILY_RUN, 'callback' => ['nexus\modules\projekte\Events', 'onTaeglich']],
     ],
 ];

@@ -82,6 +82,17 @@ class Events
     }
 
     /** Taeglich: Fristen und Abstimmungen erinnern -- jede Erinnerung genau einmal */
+    public static function onStuendlich($event): void
+    {
+        try {
+            foreach (\nexus\modules\projekte\models\Team::find()->each() as $team) {
+                \nexus\modules\projekte\services\Uebersetzen::teamVorbereiten($team);
+            }
+        } catch (\Throwable $e) {
+            Yii::error('nexus-projekte: Team-Uebersetzung: ' . $e->getMessage(), 'nexus-projekte');
+        }
+    }
+
     public static function onTaeglich($event): void
     {
         $heute = date('Y-m-d');

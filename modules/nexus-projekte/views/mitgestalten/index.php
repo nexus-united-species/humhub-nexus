@@ -15,6 +15,7 @@ use humhub\helpers\Html;
 use nexus\modules\projekte\services\Archetypen;
 use nexus\modules\projekte\services\Mitgestalten;
 use nexus\modules\projekte\services\Texte;
+use nexus\modules\projekte\services\Uebersetzen;
 ?>
 <div class="container">
 <div class="panel panel-default nx-pj nx-mg">
@@ -71,7 +72,7 @@ use nexus\modules\projekte\services\Texte;
                 <?php foreach ($ohneKoordination as $team) : ?>
                     <?php $meine = $team->mitgliedschaft((int)$ich->id); $kontakt = Mitgestalten::ansprechpartner($team); ?>
                     <article class="nx-mg-karte nx-mg-koord" data-nx-mg-typen="brueckenbauer,architekt">
-                        <h3><?= Html::encode(sprintf(Texte::t('mg_koordination_fuer'), $team->titel)) ?></h3>
+                        <h3><?= Html::encode(sprintf(Texte::t('mg_koordination_fuer'), Uebersetzen::team($team, 'titel'))) ?></h3>
                         <p><?= Html::encode(Texte::t('mg_koordination_satz')) ?></p>
                         <span class="nx-mg-chips"><span class="nx-mg-chip">⏱ <?= Html::encode(Texte::t('mg_koordination_zeit')) ?></span>
                             <span class="nx-mg-chip nx-mg-typ"><?= Html::encode(Archetypen::etikett('brueckenbauer')) ?></span>

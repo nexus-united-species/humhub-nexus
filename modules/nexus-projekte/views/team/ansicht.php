@@ -20,8 +20,9 @@ use humhub\modules\user\widgets\UserPickerField;
 use nexus\modules\projekte\models\Projekt;
 use nexus\modules\projekte\services\Teams;
 use nexus\modules\projekte\services\Texte;
+use nexus\modules\projekte\services\Uebersetzen;
 
-$this->title = $team->titel;
+$this->title = Uebersetzen::team($team, 'titel');
 $darfLeiten = Teams::darfLeiten($team, $ich);
 $istMitglied = Teams::istMitglied($team, $ich);
 $darfPostfach = Teams::darfPostfach($team, $ich);
@@ -52,7 +53,7 @@ $knopf = static function (string $url, string $text, array $felder = [], string 
         <div class="nx-pj-kopf">
             <div>
                 <span class="nx-pj-team-status nx-pj-team-<?= Html::encode($team->status) ?>"><?= Html::encode(Texte::t('team_status_' . $team->status)) ?></span>
-                <h1><i class="fa fa-users"></i> <?= Html::encode($team->titel) ?></h1>
+                <h1><i class="fa fa-users"></i> <?= Html::encode(Uebersetzen::team($team, 'titel')) ?></h1>
                 <span class="nx-pj-leise">
                     <?= Html::encode(Texte::t('leitung')) ?>: <?= implode(', ', array_map($person, $leitung)) ?: '–' ?>
                     <?php if ($projekt !== null) : ?> · <a href="<?= Html::encode($projekt->url()) ?>"><i class="fa fa-columns"></i> <?= Html::encode(Texte::t('team_tafel')) ?></a><?php endif; ?>
@@ -73,7 +74,7 @@ $knopf = static function (string $url, string $text, array $felder = [], string 
 
         <?php if ($team->auftrag) : ?>
             <h2 class="nx-pj-abschnitt"><?= Html::encode(Texte::t('team_auftrag')) ?></h2>
-            <div class="nx-pj-roh"><?= Html::encode($team->auftrag) ?></div>
+            <div class="nx-pj-roh"><?= Html::encode(Uebersetzen::team($team, 'auftrag')) ?></div>
         <?php endif; ?>
 
         <?php /* ── Mitmachen ── */ ?>
@@ -89,9 +90,9 @@ $knopf = static function (string $url, string $text, array $felder = [], string 
                             <?php if ($a->erledigt) { continue; } ?>
                             <div class="form-check">
                                 <input class="form-check-input" type="checkbox" name="aufgaben[]" value="<?= (int)$a->id ?>" id="nx-tm-a<?= (int)$a->id ?>" <?= $vorwahl === (int)$a->id ? 'checked' : '' ?>>
-                                <label class="form-check-label" for="nx-tm-a<?= (int)$a->id ?>"><?= Html::encode($a->titel) ?>
-                                    <span class="nx-pj-leise">(<?= Html::encode(Texte::t('team_art_' . $a->art)) ?><?= $a->aufwand ? ', ' . Html::encode($a->aufwand) : '' ?><?= $a->zustaendig_id ? ', ' . Html::encode(Texte::t('team_schon_vergeben')) : '' ?>)</span>
-                                    <?php if ($a->beschreibung) : ?><br><span class="nx-pj-leise"><?= Html::encode($a->beschreibung) ?></span><?php endif; ?></label>
+                                <label class="form-check-label" for="nx-tm-a<?= (int)$a->id ?>"><?= Html::encode(Uebersetzen::aufgabe($a, 'titel')) ?>
+                                    <span class="nx-pj-leise">(<?= Html::encode(Texte::t('team_art_' . $a->art)) ?><?= $a->aufwand ? ', ' . Html::encode(Uebersetzen::aufgabe($a, 'aufwand')) : '' ?><?= $a->zustaendig_id ? ', ' . Html::encode(Texte::t('team_schon_vergeben')) : '' ?>)</span>
+                                    <?php if ($a->beschreibung) : ?><br><span class="nx-pj-leise"><?= Html::encode(Uebersetzen::aufgabe($a, 'beschreibung')) ?></span><?php endif; ?></label>
                             </div>
                         <?php endforeach; ?>
                     <?php endif; ?>
@@ -124,7 +125,7 @@ $knopf = static function (string $url, string $text, array $felder = [], string 
                 <?php $wunsch = array_filter($aufgaben, static fn($a) => in_array((int)$a->id, $m->aufgabenIds(), true)); ?>
                 <div class="nx-pj-abstimmung">
                     <strong><?= $person($m->user) ?></strong> <span class="nx-pj-leise">· <?= Html::encode(Texte::datum($m->created_at)) ?></span>
-                    <div><?= Html::encode(Texte::t('team_aufgaben')) ?>: <?= Html::encode($wunsch === [] ? '–' : implode(', ', array_map(static fn($a) => $a->titel, $wunsch))) ?></div>
+                    <div><?= Html::encode(Texte::t('team_aufgaben')) ?>: <?= Html::encode($wunsch === [] ? '–' : implode(', ', array_map(static fn($a) => Uebersetzen::aufgabe($a, 'titel'), $wunsch))) ?></div>
                     <div><?= Html::encode(Texte::t('team_meine_zeit')) ?>: <?= Html::encode($m->zeit ?: '–') ?></div>
                     <?php if ($m->koordination_angebot) : ?><div>🧭 <?= Html::encode(Texte::t('mg_bietet_koordination')) ?></div><?php endif; ?>
                     <?php if ($m->nachricht) : ?><blockquote><?= Html::encode($m->nachricht) ?></blockquote><?php endif; ?>
@@ -145,9 +146,9 @@ $knopf = static function (string $url, string $text, array $felder = [], string 
                 <?php foreach ($aufgaben as $a) : ?>
                     <li class="<?= $a->erledigt ? 'nx-pj-durch' : '' ?>">
                         <div>
-                            <strong><?= Html::encode($a->titel) ?></strong>
-                            <span class="nx-pj-leise">· <?= Html::encode(Texte::t('team_art_' . $a->art)) ?><?= $a->aufwand ? ' · ' . Html::encode($a->aufwand) : '' ?><?= $a->erledigt ? ' · ' . Html::encode(Texte::t('team_erledigt')) : '' ?></span>
-                            <?php if ($a->beschreibung) : ?><div class="nx-pj-leise"><?= Html::encode($a->beschreibung) ?></div><?php endif; ?>
+                            <strong><?= Html::encode(Uebersetzen::aufgabe($a, 'titel')) ?></strong>
+                            <span class="nx-pj-leise">· <?= Html::encode(Texte::t('team_art_' . $a->art)) ?><?= $a->aufwand ? ' · ' . Html::encode(Uebersetzen::aufgabe($a, 'aufwand')) : '' ?><?= $a->erledigt ? ' · ' . Html::encode(Texte::t('team_erledigt')) : '' ?></span>
+                            <?php if ($a->beschreibung) : ?><div class="nx-pj-leise"><?= Html::encode(Uebersetzen::aufgabe($a, 'beschreibung')) ?></div><?php endif; ?>
                             <?php if ($a->faehigkeit || $a->archetypen) : ?><div><?= $this->render('_merkmale', ['aufgabe' => $a]) ?></div><?php endif; ?>
                             <div class="nx-pj-team-rollen">
                                 <?php foreach (['zustaendig', 'vertretung'] as $rolle) : ?>
@@ -156,7 +157,7 @@ $knopf = static function (string $url, string $text, array $felder = [], string 
                                         <?php if ($darfLeiten && $mitglieder !== [] && !$a->erledigt) : ?>
                                             <?= Html::beginForm($team->url('aufgabe', ['a' => $a->id]), 'post', ['class' => 'nx-mg-rolle']) ?>
                                                 <?= Html::hiddenInput('rolle', $rolle) ?>
-                                                <select name="person" class="form-control form-control-sm" data-nx-pj-sofort aria-label="<?= Html::encode(Texte::t('team_' . $rolle) . ': ' . $a->titel) ?>">
+                                                <select name="person" class="form-control form-control-sm" data-nx-pj-sofort aria-label="<?= Html::encode(Texte::t('team_' . $rolle) . ': ' . Uebersetzen::aufgabe($a, 'titel')) ?>">
                                                     <option value="0"><?= Html::encode(Texte::t('team_frei')) ?></option>
                                                     <?php foreach ($mitglieder as $mm) : ?>
                                                         <?php if ($mm->user === null) { continue; } ?>
@@ -241,7 +242,7 @@ $knopf = static function (string $url, string $text, array $felder = [], string 
                     <span class="nx-pj-leise"><?= Html::encode(Texte::t('team_arbeitsweise_hilfe')) ?></span></div>
             <?= Html::endForm() ?>
         <?php elseif ($team->arbeitsweise) : ?>
-            <div class="nx-pj-roh"><?= Html::encode($team->arbeitsweise) ?></div>
+            <div class="nx-pj-roh"><?= Html::encode(Uebersetzen::team($team, 'arbeitsweise')) ?></div>
         <?php else : ?>
             <p class="nx-pj-leise"><?= Html::encode(Texte::t('team_arbeitsweise_leer')) ?></p>
         <?php endif; ?>

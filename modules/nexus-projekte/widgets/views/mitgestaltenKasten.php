@@ -8,6 +8,7 @@
 use humhub\helpers\Html;
 use nexus\modules\projekte\services\Archetypen;
 use nexus\modules\projekte\services\Texte;
+use nexus\modules\projekte\services\Uebersetzen;
 use yii\helpers\Url;
 ?>
 <div class="panel panel-default nx-pj nx-mg-kasten">
@@ -17,10 +18,10 @@ use yii\helpers\Url;
             <?php foreach ($auswahl as $e) : ?>
                 <?php $a = $e['aufgabe']; ?>
                 <li>
-                    <a href="<?= Html::encode($e['team']->url('ansicht', ['aufgabe' => $a->id]) . '#mitmachen') ?>"><strong><?= Html::encode($a->titel) ?></strong></a>
+                    <a href="<?= Html::encode($e['team']->url('ansicht', ['aufgabe' => $a->id]) . '#mitmachen') ?>"><strong><?= Html::encode(Uebersetzen::aufgabe($a, 'titel')) ?></strong></a>
                     <span class="nx-pj-leise">
                         <?php foreach ($a->archetypenListe() as $typ) : ?><span title="<?= Html::encode(Archetypen::name($typ)) ?>"><?= Archetypen::symbol($typ) ?></span> <?php endforeach; ?>
-                        <?= $a->aufwand ? '⏱ ' . Html::encode($a->aufwand) . ' · ' : '' ?><?= Html::encode($e['team']->titel) ?>
+                        <?= $a->aufwand ? '⏱ ' . Html::encode(Uebersetzen::aufgabe($a, 'aufwand')) . ' · ' : '' ?><?= Html::encode(Uebersetzen::team($e['team'], 'titel')) ?>
                     </span>
                 </li>
             <?php endforeach; ?>

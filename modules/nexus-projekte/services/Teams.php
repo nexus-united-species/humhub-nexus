@@ -112,6 +112,7 @@ class Teams
             }
         }
         self::aufgabenSpeichern($team, $aufgaben);
+        Uebersetzen::teamImHintergrund($team);
     }
 
     /** Bekannte Aufgaben behalten Zustaendigkeit und Vertretung; leere Zeilen fallen weg */
