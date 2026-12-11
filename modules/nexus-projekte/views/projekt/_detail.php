@@ -272,6 +272,11 @@ $name = fn($s) => $s->autor ? $s->autor->displayName : '?';
     <?php endif; ?>
 
     <div class="nx-pj-knoepfe">
+        <?php if (Rechte::darfMithelfen($karte, $ich)) : ?>
+            <?= Html::beginForm($url('mithelfen'), 'post') ?>
+                <button type="submit" class="btn btn-default btn-sm">🤝 <?= Html::encode(Texte::t('mithelfen')) ?></button>
+            <?= Html::endForm() ?>
+        <?php endif; ?>
         <?php if (Rechte::darfUebernehmen($karte, $ich) && !$istVorschlag) : ?>
             <?= Html::beginForm($url('uebernehmen'), 'post') ?>
                 <button type="submit" class="btn btn-primary btn-sm"><i class="fa fa-hand-paper-o"></i> <?= Html::encode(Texte::t('uebernehmen')) ?></button><?= Hilfe::info('uebernehmen') ?>

@@ -22,7 +22,19 @@ class Regeln
 
     public static function istMitglied(Space $kreis, ?User $u): bool
     {
-        return $u !== null && self::mitgliedschaft($kreis, $u->id) !== null;
+        return $u !== null && !self::istGast((int)$u->id) && self::mitgliedschaft($kreis, $u->id) !== null;
+    }
+
+    /** Gaeste (Modul nexus-gaeste) sind keine Mitgestalter: kein Antrag, keine Stimme, keine Buergschaft */
+    public static function istGast(int $userId): bool
+    {
+        return class_exists(\nexus\modules\gaeste\Gast::class) && \nexus\modules\gaeste\Gast::ist($userId);
+    }
+
+    /** @return int[] */
+    private static function gaeste(): array
+    {
+        return class_exists(\nexus\modules\gaeste\Gast::class) ? \nexus\modules\gaeste\Gast::ids() : [];
     }
 
     public static function istGruender(Space $kreis, ?User $u): bool
@@ -150,7 +162,7 @@ class Regeln
         if ($gruender !== null) {
             $ids[] = $gruender->id;
         }
-        $ohne = array_map('intval', Module::instanz()?->keineStimme ?? []);
+        $ohne = array_merge(array_map('intval', Module::instanz()?->keineStimme ?? []), self::gaeste());
         $ids = array_values(array_diff(array_unique(array_map('intval', $ids)), $ohne));
         sort($ids);
         return $ids;
@@ -163,7 +175,7 @@ class Regeln
         return User::find()->alias('u')
             ->innerJoin('space_membership m', 'm.user_id = u.id')
             ->where(['m.space_id' => $kreis->id, 'm.status' => Membership::STATUS_MEMBER, 'u.status' => User::STATUS_ENABLED])
-            ->andWhere(['not in', 'u.id', array_map('intval', Module::instanz()?->keineStimme ?? [])])
+            ->andWhere(['not in', 'u.id', array_merge(array_map('intval', Module::instanz()?->keineStimme ?? []), self::gaeste())])
             ->all();
     }
 }

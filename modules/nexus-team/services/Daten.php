@@ -34,12 +34,19 @@ class Daten
      * Ueberblick ueber ALLE Wochen: wie viele Mitgestalter sind noch nicht begruesst, und in welchen Wochen?
      * @return array{aelteste: int, gesamt: int, unbegruesst: int, wochen: array<int, int>} wochen = Woche => Anzahl ohne Begruessung
      */
+    /** Gaeste (Modul nexus-gaeste) sind keine neuen Mitgestalter -- sie werden vom Kreis begruesst, der sie einlud */
+    private static function ohneGaeste(): string
+    {
+        return Yii::$app->db->getTableSchema('nexus_gast') !== null
+            ? ' AND NOT EXISTS (SELECT 1 FROM nexus_gast g WHERE g.user_id = u.id AND g.aufgestiegen_am IS NULL)' : '';
+    }
+
     public static function neueUebersicht(): array
     {
         $zeilen = Yii::$app->db->createCommand(
             'SELECT u.created_at, (b.user_id IS NULL) AS offen
                FROM user u LEFT JOIN nexus_team_begruesst b ON b.user_id = u.id
-              WHERE u.status = :s AND u.id <> :bot',
+              WHERE u.status = :s AND u.id <> :bot' . self::ohneGaeste(),
             [':s' => User::STATUS_ENABLED, ':bot' => self::botId()]
         )->queryAll();
         $jetzt = time();
@@ -70,7 +77,7 @@ class Daten
         $zeilen = $db->createCommand(
             'SELECT u.id, u.guid, u.username, u.language, u.created_at, u.last_login, p.firstname, p.lastname
                FROM user u LEFT JOIN profile p ON p.user_id = u.id
-              WHERE u.status = :s AND u.created_at >= :von AND u.created_at < :bis AND u.id <> :bot
+              WHERE u.status = :s AND u.created_at >= :von AND u.created_at < :bis AND u.id <> :bot' . self::ohneGaeste() . '
               ORDER BY u.created_at DESC',
             [':s' => User::STATUS_ENABLED, ':von' => date('Y-m-d H:i:s', $von), ':bis' => date('Y-m-d H:i:s', $bis), ':bot' => self::botId()]
         )->queryAll();

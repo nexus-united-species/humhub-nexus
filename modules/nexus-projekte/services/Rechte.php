@@ -21,7 +21,27 @@ class Rechte
 
     public static function istMitglied(Space $kreis, ?User $mensch): bool
     {
+        return $mensch !== null && !self::istGast($mensch) && ($kreis->isMember($mensch->id) || $mensch->isSystemAdmin());
+    }
+
+    /** Gast (Modul nexus-gaeste): darf lesen, antworten und mithelfen -- nicht abstimmen, nichts uebernehmen oder leiten */
+    public static function istGast(?User $mensch): bool
+    {
+        return $mensch !== null && class_exists(\nexus\modules\gaeste\Gast::class) && \nexus\modules\gaeste\Gast::ist((int)$mensch->id);
+    }
+
+    /** Mitgestalter ODER Gast des Kreises */
+    public static function istImKreis(Space $kreis, ?User $mensch): bool
+    {
         return $mensch !== null && ($kreis->isMember($mensch->id) || $mensch->isSystemAdmin());
+    }
+
+    /** "Ich helfe mit": sich selbst als Mithelfende eintragen (auch Gaeste) -- nur bei Aufgaben, nicht bei Abstimmungs-Kacheln */
+    public static function darfMithelfen(Karte $karte, ?User $mensch): bool
+    {
+        return $mensch !== null && $karte->projekt->status === 'aktiv' && $karte->spalte !== 'fertig'
+            && !$karte->istVorschlag() && !$karte->istAuswahl() && (int)$karte->verantwortlich_id !== (int)$mensch->id
+            && !$karte->istHelfer((int)$mensch->id) && self::istImKreis($karte->projekt->kreis, $mensch);
     }
 
     public static function darfProjektAnlegen(Space $kreis, ?User $mensch): bool
@@ -96,7 +116,7 @@ class Rechte
     /** Auf eine Rueckmeldung antworten: jedes Kreismitglied, in jeder Spalte (auch spaeter, in frueheren Runden) */
     public static function darfAntworten(Karte $karte, ?User $mensch): bool
     {
-        return !$karte->projekt->istStillgelegt() && self::istMitglied($karte->projekt->kreis, $mensch);
+        return !$karte->projekt->istStillgelegt() && self::istImKreis($karte->projekt->kreis, $mensch);
     }
 
     /** Vorschlaege bringt jedes Kreismitglied ein -- es wird damit verantwortlich fuer den eigenen Vorschlag */

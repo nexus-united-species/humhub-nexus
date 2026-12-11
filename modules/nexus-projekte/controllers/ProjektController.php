@@ -47,7 +47,7 @@ class ProjektController extends ContentContainerController
         return [
             [ControllerAccess::RULE_LOGGED_IN_ONLY],
             [ControllerAccess::RULE_POST => ['speichern', 'loeschen', 'mitmachen', 'karte-speichern', 'karte-loeschen',
-                'uebernehmen', 'verschieben', 'schritt', 'stimme', 'antwort', 'dateien', 'datei-loeschen', 'fassung-loeschen', 'uebersetzen']],
+                'uebernehmen', 'mithelfen', 'verschieben', 'schritt', 'stimme', 'antwort', 'dateien', 'datei-loeschen', 'fassung-loeschen', 'uebersetzen']],
         ];
     }
 
@@ -230,6 +230,9 @@ class ProjektController extends ContentContainerController
         }
         if ($darfZuweisen) {
             $v = $this->personen((array)$r->post('verantwortlich', []))[0] ?? null;
+            if (Rechte::istGast($v)) {
+                $v = null;   // Gaeste helfen mit, Verantwortung fuer eine Kachel uebernehmen sie nicht
+            }
             $karte->verantwortlich_id = $v?->id;
             if ($karte->spalte === 'offen' && $v !== null) {
                 $karte->spalte = 'arbeit';
@@ -383,6 +386,19 @@ class ProjektController extends ContentContainerController
         $projekt = $karte->projekt;
         $karte->delete();
         return $this->redirect($projekt->url());
+    }
+
+    /** "Ich helfe mit": sich selbst als Mithelfende eintragen (auch Gaeste des Kreises) */
+    public function actionMithelfen(int $k)
+    {
+        $karte = $this->karteImKreis($k);
+        $ich = $this->ich();
+        $this->pruefe(Rechte::darfMithelfen($karte, $ich));
+        $ids = array_map(fn($u) => (int)$u->id, $karte->helfer());
+        $ids[] = (int)$ich->id;
+        $karte->setzeHelfer(array_values(array_unique($ids)));
+        Yii::$app->session->setFlash(self::FLASH, Texte::t('mithelfen_ok'));
+        return $this->redirect($karte->url());
     }
 
     public function actionUebernehmen(int $k)

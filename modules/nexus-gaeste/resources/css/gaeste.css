@@ -1,0 +1,22 @@
+.nx-gs .nx-gs-kasten { border: 1px solid var(--bs-border-color, #ddd); border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; }
+.nx-gs .nx-gs-neu { border: 2px solid #c9a227; background: rgba(201, 162, 39, .08); }
+.nx-gs .nx-gs-link { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+.nx-gs .nx-gs-link input { flex: 1 1 260px; font-family: monospace; font-size: .85rem; }
+.nx-gs .nx-gs-regeln { display: grid; gap: 8px; grid-template-columns: 1fr 1fr; margin: 10px 0; }
+@media (max-width: 700px) { .nx-gs .nx-gs-regeln { grid-template-columns: 1fr; } }
+.nx-gs .nx-gs-regeln > div { border-radius: 8px; padding: 10px 12px; background: rgba(127, 127, 127, .08); }
+.nx-gs .nx-gs-gast { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 10px 0; border-top: 1px solid var(--bs-border-color, #eee); }
+.nx-gs .nx-gs-gast:first-child { border-top: 0; }
+.nx-gs .nx-gs-gast img { width: 32px; height: 32px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+.nx-gs .nx-gs-knoepfe { display: flex; gap: 6px; flex-wrap: wrap; }
+.nx-gs .nx-gs-knoepfe form { margin: 0; }
+.nx-gs .nx-gs-marke { display: inline-block; font-size: .78rem; padding: 1px 8px; border-radius: 10px; background: rgba(127, 127, 127, .15); }
+.nx-gs .nx-gs-marke.aktiv { background: rgba(40, 160, 80, .18); }
+.nx-gs .nx-gs-marke.ausgeladen, .nx-gs .nx-gs-marke.abgelaufen { background: rgba(200, 60, 60, .15); }
+.nx-gs .nx-gs-leise { opacity: .75; font-size: .88rem; }
+.nx-gs-zugang { max-width: 560px; margin: 0 auto; }
+.nx-gs-zugang .panel-body p { line-height: 1.5; }
+.nx-gs-zugang label.nx-gs-haken { display: flex; gap: 10px; align-items: flex-start; font-weight: normal; margin: 14px 0; cursor: pointer; }
+.nx-gs-zugang label.nx-gs-haken input { margin-top: 4px; transform: scale(1.3); }
+.nx-gs [hidden], .nx-gs-zugang [hidden] { display: none !important; }

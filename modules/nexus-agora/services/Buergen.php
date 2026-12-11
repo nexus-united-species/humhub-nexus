@@ -15,7 +15,7 @@ class Buergen
         if ((int)$ich->id === (int)$person->id) {
             throw new Fehler(Texte::t('bg_nicht_selbst'));
         }
-        if ((int)$person->status !== User::STATUS_ENABLED) {
+        if ((int)$person->status !== User::STATUS_ENABLED || Regeln::istGast((int)$ich->id) || Regeln::istGast((int)$person->id)) {
             throw new Fehler(Texte::t('nicht_erlaubt'));
         }
         $b = Buergschaft::findOne(['voucherId' => $ich->id, 'subjectId' => $person->id]);

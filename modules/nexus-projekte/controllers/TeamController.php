@@ -13,6 +13,7 @@ use nexus\modules\projekte\models\TeamMitglied;
 use nexus\modules\projekte\models\TeamPost;
 use nexus\modules\projekte\Module;
 use nexus\modules\projekte\services\Teams;
+use nexus\modules\projekte\services\Rechte;
 use nexus\modules\projekte\services\Texte;
 use nexus\modules\projekte\services\Uebersetzen;
 use Yii;
@@ -146,7 +147,7 @@ class TeamController extends ContentContainerController
         $namen = [];
         foreach ((array)Yii::$app->request->post('personen', []) as $guid) {
             $mensch = User::findOne(['guid' => (string)$guid, 'status' => User::STATUS_ENABLED]);
-            if ($mensch !== null && $team->kreis->isMember($mensch->id)) {
+            if ($mensch !== null && Rechte::istMitglied($team->kreis, $mensch)) {
                 Teams::direktAufnehmen($team, $mensch, $ich);
                 $namen[] = $mensch->displayName;
             }

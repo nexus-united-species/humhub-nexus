@@ -1,0 +1,8 @@
+{
+    "id": "nexus-gaeste",
+    "name": "N.E.X.U.S. Gäste",
+    "description": "Guest access for spaces: a member creates a personal guest key for one space. The guest opens the link and is in that space without registration -- can read, comment, join meetings and help on project tiles, but cannot vote, vouch or manage anything. Can upgrade to a full account later.",
+    "keywords": ["guests", "invitation", "space", "nexus"],
+    "version": "1.0.0",
+    "humhub": { "minVersion": "1.18" }
+}
