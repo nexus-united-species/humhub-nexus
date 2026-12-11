@@ -86,7 +86,7 @@ class KreisController extends ContentContainerController
         $r = Yii::$app->request;
         try {
             [$g, $schluessel] = Gaeste::einladen($this->kreis(), $this->ich(), (string)$r->post('name', ''), (string)$r->post('email', ''));
-            Yii::$app->session->setFlash(self::LINK, ['name' => $g->user->displayName, 'link' => Gaeste::link($schluessel)]);
+            Yii::$app->session->setFlash(self::LINK, ['name' => self::name($g), 'link' => Gaeste::link($schluessel)]);
         } catch (RuntimeException $e) {
             Yii::$app->session->setFlash(self::FLASH . '-fehler', $e->getMessage());
         }
@@ -108,7 +108,7 @@ class KreisController extends ContentContainerController
     {
         $g = $this->gast();
         $schluessel = Gaeste::neuerLink($g);
-        Yii::$app->session->setFlash(self::LINK, ['name' => $g->user->displayName, 'link' => Gaeste::link($schluessel), 'erneuert' => true]);
+        Yii::$app->session->setFlash(self::LINK, ['name' => self::name($g), 'link' => Gaeste::link($schluessel), 'erneuert' => true]);
         return $this->zurueck();
     }
 
@@ -121,7 +121,7 @@ class KreisController extends ContentContainerController
             '{datum}' => Yii::$app->formatter->asDate($g->gueltig_bis, 'medium')]));
         if ($warAusgeladen) {
             // Beim Ausladen wurde der alte Schluessel ungueltig -- der Gast braucht einen neuen Link
-            Yii::$app->session->setFlash(self::LINK, ['name' => $g->user->displayName, 'link' => Gaeste::link(Gaeste::neuerLink($g)), 'erneuert' => true]);
+            Yii::$app->session->setFlash(self::LINK, ['name' => self::name($g), 'link' => Gaeste::link(Gaeste::neuerLink($g)), 'erneuert' => true]);
         }
         return $this->zurueck();
     }
@@ -145,6 +145,12 @@ class KreisController extends ContentContainerController
             throw new ForbiddenHttpException();
         }
         return $g;
+    }
+
+    /** Name ohne den Zusatz "(Gast)" -- fuer die Hinweise an die einladende Person */
+    private static function name(GastEintrag $g): string
+    {
+        return trim(str_replace(Gaeste::MARKE, '', (string)$g->user->displayName));
     }
 
     private function zurueck()
