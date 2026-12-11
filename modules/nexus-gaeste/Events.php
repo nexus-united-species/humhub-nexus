@@ -25,6 +25,10 @@ class Events
         if (!Yii::$app instanceof \yii\web\Application || Yii::$app->user->isGuest) {
             return;
         }
+        // Die Fehlerseite selbst (z. B. nach einer Absage des Zauns) muss immer gezeigt werden duerfen
+        if (Yii::$app->errorHandler->exception !== null) {
+            return;
+        }
         $id = (int)Yii::$app->user->id;
         if (!Gast::ist($id)) {
             return;
