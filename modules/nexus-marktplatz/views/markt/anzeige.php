@@ -90,6 +90,7 @@ $csrf = Html::hiddenInput(Yii::$app->request->csrfParam, Yii::$app->request->csr
                     <dt><?= Html::encode(Texte::t('wo')) ?></dt><dd><?= Html::encode(Darstellung::kurzOrt($a)) ?></dd>
                 <?php endif; ?>
                 <dt><?= Html::encode(Texte::t('laeuft_bis')) ?></dt><dd><?= Html::encode(Texte::datum($a->bis)) ?></dd>
+                <dt><?= Html::encode(Texte::t('sichtbar')) ?></dt><dd><?= Darstellung::sichtMarke($a) ?></dd>
                 <?php if ($ortskreis !== null) : ?>
                     <dt><?= Html::encode(Texte::t('auch_im_kreis')) ?></dt>
                     <dd><a href="<?= Html::encode($ortskreis->getUrl()) ?>"><?= Html::encode($ortskreis->name) ?></a></dd>

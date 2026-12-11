@@ -142,6 +142,23 @@ $platzhalter = ['waehrung' => Texte::t('preis_platzhalter'), 'zeit' => Texte::t(
             <?php endif; ?>
         </fieldset>
 
+        <?php $web = (bool)$w('oeffentlich', 0); ?>
+        <fieldset>
+            <legend><?= Html::encode(Texte::t('f_sicht_titel')) ?></legend>
+            <div class="nx-mk-sicht-wahl" role="radiogroup" aria-label="<?= Html::encode(Texte::t('f_sicht_titel')) ?>">
+                <label class="<?= $web ? '' : 'nx-mk-gewaehlt' ?>">
+                    <input type="radio" name="Anzeige[oeffentlich]" value="0" <?= $web ? '' : 'checked' ?>>
+                    <strong><?= Html::encode(Texte::t('sicht_portal')) ?></strong>
+                    <span><?= Html::encode(Texte::t('f_sicht_portal_hilfe')) ?></span>
+                </label>
+                <label class="<?= $web ? 'nx-mk-gewaehlt' : '' ?>">
+                    <input type="radio" name="Anzeige[oeffentlich]" value="1" <?= $web ? 'checked' : '' ?>>
+                    <strong><?= Html::encode(Texte::t('sicht_web')) ?></strong>
+                    <span><?= Html::encode(Texte::t('f_sicht_web_hilfe')) ?></span>
+                </label>
+            </div>
+        </fieldset>
+
         <fieldset>
             <legend><?= Html::encode(Texte::t('f_mehr')) ?></legend>
             <label for="nx-mk-laufzeit"><?= Html::encode(Texte::t('f_laufzeit')) ?></label>
@@ -165,8 +182,6 @@ $platzhalter = ['waehrung' => Texte::t('preis_platzhalter'), 'zeit' => Texte::t(
                 <input id="nx-mk-an-email" type="email" name="Anzeige[anbieter_email]" class="form-control" maxlength="160" value="<?= Html::encode((string)$w('anbieter_email')) ?>">
             </div>
 
-            <label class="nx-mk-check"><input type="checkbox" name="Anzeige[oeffentlich]" value="1" <?= $w('oeffentlich', 0) ? 'checked' : '' ?>> 🌍 <?= Html::encode(Texte::t('f_oeffentlich')) ?></label>
-            <p class="nx-mk-leise"><?= Html::encode(Texte::t('f_oeffentlich_hilfe')) ?></p>
         </fieldset>
 
         <p class="nx-mk-hinweis">🤝 <?= Html::encode(Texte::t('hinweis_bezahlen')) ?></p>

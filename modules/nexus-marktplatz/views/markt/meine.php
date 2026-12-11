@@ -31,6 +31,7 @@ $csrf = Html::hiddenInput(Yii::$app->request->csrfParam, Yii::$app->request->csr
                 <div class="nx-mk-meine-zeile">
                     <?= $this->render('_karte', ['a' => $a]) ?>
                     <div class="nx-mk-meine-aktionen">
+                        <?= Darstellung::sichtMarke($a) ?>
                         <span class="nx-mk-leise"><?= Html::encode(Texte::t('laeuft_bis')) ?>: <?= Html::encode(Texte::datum($a->bis)) ?></span>
                         <?php if (!$a->ausgeblendet) : ?>
                             <a class="btn btn-sm btn-default" href="<?= Html::encode(Url::to(['/nexus-marktplatz/markt/formular', 'id' => $a->id])) ?>">✏️ <?= Html::encode(Texte::t('bearbeiten')) ?></a>

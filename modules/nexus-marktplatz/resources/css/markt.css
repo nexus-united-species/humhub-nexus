@@ -153,3 +153,18 @@
 .nx-mk-karte-link, .nx-mk-karte-link:hover, .nx-mk-folie, .nx-mk-folie:hover { text-decoration: none; }
 
 .nx-mk-abo-zeile { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 0 0 12px; }
+
+/* Wer sieht die Anzeige? Zwei grosse Felder statt eines kleinen Haekchens */
+.nx-mk-sicht-wahl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.nx-mk-sicht-wahl label { display: flex !important; flex-direction: column; gap: 4px; margin: 0 !important; padding: 12px 14px; border: 2px solid var(--nx-mk-rand); border-radius: 12px; cursor: pointer; font-weight: 400 !important; }
+.nx-mk-sicht-wahl label:hover { border-color: var(--nx-mk-gold); }
+.nx-mk-sicht-wahl label.nx-mk-gewaehlt { border-color: var(--nx-mk-gold); background: rgba(201, 162, 39, .12); }
+.nx-mk-sicht-wahl label:focus-within { outline: 2px solid var(--nx-mk-gold); outline-offset: 2px; }
+.nx-mk-sicht-wahl input { position: absolute; opacity: 0; pointer-events: none; }
+.nx-mk-sicht-wahl strong { font-size: 1.05em; }
+.nx-mk-sicht-wahl span { font-size: .88em; opacity: .8; }
+.nx-mk-sicht { font-size: .8rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.nx-mk-sicht-portal { background: var(--nx-mk-ton); }
+.nx-mk-sicht-web { background: #2c6e9e; color: #fff; }
+.nx-mk-karte-marken .nx-mk-sicht { padding: 2px 7px; }
+@media (max-width: 767px) { .nx-mk-sicht-wahl { grid-template-columns: 1fr; } }

@@ -16,7 +16,7 @@ $gemerkt = $gemerkt ?? false;
 <article class="nx-mk-karte<?= $a->laeuft() ? '' : ' nx-mk-karte-blass' ?>">
     <a class="nx-mk-karte-link" href="<?= Html::encode($a->getUrl()) ?>">
         <?= Darstellung::vorschaubild($a, 'nx-mk-karte-bild') ?>
-        <span class="nx-mk-karte-marken"><?= Darstellung::artMarke($a) ?><?= Darstellung::standMarke($a) ?></span>
+        <span class="nx-mk-karte-marken"><?= Darstellung::artMarke($a) ?><?= Darstellung::standMarke($a) ?><?= $a->oeffentlich ? Darstellung::sichtMarke($a, true) : '' ?></span>
         <?php if ($gemerkt) : ?><span class="nx-mk-merk-marke" aria-hidden="true">★</span><?php endif; ?>
     </a>
     <div class="nx-mk-karte-text">

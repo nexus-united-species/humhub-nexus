@@ -41,6 +41,17 @@ class Darstellung
         return '';
     }
 
+    /** Wo die Anzeige zu sehen ist: nur im Portal oder auch auf der Webseite */
+    public static function sichtMarke(Anzeige $a, bool $kurz = false): string
+    {
+        $web = (bool)$a->oeffentlich;
+        $text = Texte::t($web ? 'sicht_web' : 'sicht_portal');
+        return Html::tag('span', Html::encode($kurz ? ($web ? '🌍' : '👥') : $text), [
+            'class' => 'nx-mk-sicht ' . ($web ? 'nx-mk-sicht-web' : 'nx-mk-sicht-portal'),
+            'title' => $text,
+        ]);
+    }
+
     public static function kurzOrt(Anzeige $a): string
     {
         $teile = array_filter([$a->ort !== '' ? '📍 ' . $a->ort : '', $a->online ? '🌐 ' . Texte::t('online_kurz') : '']);

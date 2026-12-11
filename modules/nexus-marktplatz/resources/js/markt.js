@@ -63,8 +63,8 @@
             absenden(el.form);
             return;
         }
-        if (el.type === 'radio' && el.closest('.nx-mk-art-wahl')) {
-            alle('label', el.closest('.nx-mk-art-wahl')).forEach(function (l) {
+        if (el.type === 'radio' && el.closest('.nx-mk-art-wahl, .nx-mk-sicht-wahl')) {
+            alle('label', el.closest('.nx-mk-art-wahl, .nx-mk-sicht-wahl')).forEach(function (l) {
                 l.classList.toggle('nx-mk-gewaehlt', l.contains(el) && el.checked);
             });
         }
