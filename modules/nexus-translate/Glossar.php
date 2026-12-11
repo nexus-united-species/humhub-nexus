@@ -29,6 +29,10 @@ class Glossar
         ['de' => 'Gemeinschaft', 'en' => 'community', 'es' => 'comunidad', 'ru' => 'сообщество', 'fr' => 'communauté', 'nl' => 'gemeenschap', 'el' => 'κοινότητα'],
         ['de' => 'Gemeinschaften', 'en' => 'communities', 'es' => 'comunidades', 'ru' => 'сообщества', 'fr' => 'communautés', 'nl' => 'gemeenschappen', 'el' => 'κοινότητες'],
         ['de' => 'Unterstützer', 'en' => 'Supporters', 'es' => 'Colaboradores', 'ru' => 'Сторонники', 'fr' => 'Contributeurs', 'nl' => 'Supporters', 'el' => 'Υποστηρικτές'],
+        // Seit 10.12.2026 heissen Mitglieder im Portal "Mitgestalter" (Josh). Ohne diese Zeile wurde es im Spanischen zu
+        // "colaboradores" -- das ist oben schon "Unterstuetzer". VERSION bewusst nicht erhoeht (sonst entstuenden alle
+        // gespeicherten Uebersetzungen neu); gilt fuer neue und geaenderte Texte.
+        ['de' => 'Mitgestalter', 'en' => 'co-creators', 'es' => 'cocreadores', 'ru' => 'соавторы', 'fr' => 'co-créateurs', 'nl' => 'medevormers', 'el' => 'συνδημιουργοί'],
         ['de' => 'Entwicklungsrat', 'en' => 'Development Council', 'es' => 'Consejo de Desarrollo', 'ru' => 'Совет по развитию', 'fr' => 'Conseil de développement', 'nl' => 'Ontwikkelingsraad', 'el' => 'Συμβούλιο Ανάπτυξης'],
         ['de' => 'Hauptgruppe', 'en' => 'Main Group', 'es' => 'Grupo principal', 'ru' => 'Основная группа', 'fr' => 'Groupe principal', 'nl' => 'Hoofdgroep', 'el' => 'Κύρια ομάδα'],
         ['de' => 'Ortsgruppe', 'en' => 'local group', 'es' => 'grupo local', 'ru' => 'местная группа', 'fr' => 'groupe local', 'nl' => 'lokale groep', 'el' => 'τοπική ομάδα'],
