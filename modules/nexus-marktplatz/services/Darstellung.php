@@ -52,6 +52,15 @@ class Darstellung
         ]);
     }
 
+    /** Name fuer die Karte in der Uebersicht: bei gewerblichen Anzeigen die Firma, sonst der Anzeigename im Portal */
+    public static function anbieterKurz(Anzeige $a): string
+    {
+        if ($a->gewerblich && trim((string)$a->anbieter_name) !== '') {
+            return trim((string)$a->anbieter_name);
+        }
+        return (string)($a->anbieter?->displayName ?? '');
+    }
+
     public static function kurzOrt(Anzeige $a): string
     {
         $teile = array_filter([$a->ort !== '' ? '📍 ' . $a->ort : '', $a->online ? '🌐 ' . Texte::t('online_kurz') : '']);

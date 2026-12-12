@@ -57,6 +57,7 @@
 .nx-mk-karte-text h3 { margin: 2px 0; font-size: 1.02rem; line-height: 1.3; }
 .nx-mk-karte-text h3 a { color: inherit; }
 .nx-mk-karte-text p { margin: 0; }
+.nx-mk-anbieter-kurz { font-size: .9em; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .nx-mk-kategorie { font-size: .8rem; opacity: .75; }
 .nx-mk-annahme-kurz { font-weight: 600; color: var(--nx-mk-gold); }
 .nx-mk-karte-blass { opacity: .55; }

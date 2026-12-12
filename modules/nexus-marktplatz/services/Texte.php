@@ -36,6 +36,7 @@ class Texte
             'in_der_naehe' => 'In der Nähe von … (Ort)',
             'umkreis' => 'Umkreis',
             'umkreis_km' => 'bis %d km',
+            'umkreis_alle' => 'ohne Entfernungsgrenze',
             'ort_keine' => 'Kein passender Ort gefunden. Versuch es mit dem Namen einer Stadt oder Gemeinde.',
             'ort_fehler' => 'Die Ortssuche ist gerade nicht erreichbar. Bitte später noch einmal versuchen.',
             'anzahl' => '%d Anzeigen',

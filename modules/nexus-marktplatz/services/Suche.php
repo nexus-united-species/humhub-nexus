@@ -12,12 +12,20 @@ use nexus\modules\marktplatz\models\AnzeigeWaehrung;
 class Suche
 {
     public const UMKREISE = [10, 25, 50, 100, 250];
+    /** 0 = ohne Entfernungsgrenze (Vorgabe): mit Ort nur nach Naehe sortiert */
+    public const OHNE_GRENZE = 0;
     private const HOECHSTENS = 500;
 
     /**
      * @param array{q?: string, art?: string, kategorie?: int, waehrung?: int, kreis?: int, online?: bool, lat?: float, lng?: float, km?: int} $f
      * @return array<int, array{anzeige: Anzeige, km: float|null}>
      */
+    /** Erlaubter Umkreis aus einer Eingabe; alles Unbekannte = ohne Grenze */
+    public static function km($wert): int
+    {
+        return in_array((int)$wert, self::UMKREISE, true) ? (int)$wert : self::OHNE_GRENZE;
+    }
+
     public static function liste(array $f): array
     {
         $q = Anzeige::find()->alias('a')
@@ -46,11 +54,11 @@ class Suche
             }
         }
         $nahe = isset($f['lat'], $f['lng']) && is_numeric($f['lat']) && is_numeric($f['lng']);
-        $km = (int)($f['km'] ?? 50);
+        $km = self::km($f['km'] ?? self::OHNE_GRENZE);
         $ergebnis = [];
         foreach ($q->all() as $a) {
             $abstand = $nahe && $a->hatOrt() ? self::abstand((float)$f['lat'], (float)$f['lng'], (float)$a->lat, (float)$a->lng) : null;
-            if ($nahe && !($abstand !== null && $abstand <= $km) && !$a->online) {
+            if ($nahe && $km !== self::OHNE_GRENZE && !($abstand !== null && $abstand <= $km) && !$a->online) {
                 continue;
             }
             $ergebnis[] = ['anzeige' => $a, 'km' => $abstand];

@@ -22,6 +22,8 @@ $gemerkt = $gemerkt ?? false;
     <div class="nx-mk-karte-text">
         <span class="nx-mk-kategorie"><?= Html::encode($a->kategorie?->anzeige() ?? '') ?></span>
         <h3><a href="<?= Html::encode($a->getUrl()) ?>"><?= Html::encode($a->titel) ?></a></h3>
+        <?php $wer = Darstellung::anbieterKurz($a); ?>
+        <?php if ($wer !== '') : ?><p class="nx-mk-anbieter-kurz">👤 <?= Html::encode($wer) ?></p><?php endif; ?>
         <p class="nx-mk-annahme-kurz"><?= Html::encode(Darstellung::annahmeKurz($a)) ?></p>
         <p class="nx-mk-leise"><?= Html::encode(Darstellung::kurzOrt($a)) ?><?= $km !== null ? ' · ' . Html::encode(Darstellung::km($km)) : '' ?></p>
     </div>

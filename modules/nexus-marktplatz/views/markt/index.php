@@ -23,7 +23,7 @@ use yii\helpers\Url;
 $this->title = Texte::t('titel');
 $basis = array_filter($filter, fn($v) => $v !== '' && $v !== 0 && $v !== null);
 unset($basis['km']);
-if (!empty($filter['lat'])) {
+if (!empty($filter['lat']) && $filter['km'] !== Suche::OHNE_GRENZE) {
     $basis['km'] = $filter['km'];
 }
 $umschalten = fn(string $ziel) => Url::to(array_merge(['/nexus-marktplatz/markt/index'], $basis, $ziel === 'karte' ? ['ansicht' => 'karte'] : []));
@@ -77,6 +77,7 @@ if ($ansicht === 'karte' && $karteMoeglich) {
             <input type="hidden" name="lat" value="<?= Html::encode((string)($filter['lat'] ?? '')) ?>" data-nx-mk-ort-lat>
             <input type="hidden" name="lng" value="<?= Html::encode((string)($filter['lng'] ?? '')) ?>" data-nx-mk-ort-lng>
             <select name="km" class="form-control" aria-label="<?= Html::encode(Texte::t('umkreis')) ?>" data-nx-mk-sofort>
+                <option value="<?= Suche::OHNE_GRENZE ?>" <?= $filter['km'] === Suche::OHNE_GRENZE ? 'selected' : '' ?>><?= Html::encode(Texte::t('umkreis_alle')) ?></option>
                 <?php foreach (Suche::UMKREISE as $km) : ?>
                     <option value="<?= $km ?>" <?= $filter['km'] === $km ? 'selected' : '' ?>><?= sprintf(Html::encode(Texte::t('umkreis_km')), $km) ?></option>
                 <?php endforeach; ?>

@@ -30,7 +30,7 @@ class Abos
             'kategorie_id' => isset(Kategorie::alle()[(int)($f['kategorie'] ?? 0)]) ? (int)$f['kategorie'] : null,
             'waehrung_id' => isset(Waehrung::alle()[(int)($f['waehrung'] ?? 0)]) ? (int)$f['waehrung'] : null,
             'wort' => trim(mb_substr((string)($f['q'] ?? ''), 0, 80)),
-            'km' => in_array((int)($f['km'] ?? 0), Suche::UMKREISE, true) ? (int)$f['km'] : 50,
+            'km' => Suche::km($f['km'] ?? Suche::OHNE_GRENZE),
             'erstellt_am' => gmdate('Y-m-d H:i:s'),
         ]);
         $ort = trim(mb_substr((string)($f['ort'] ?? ''), 0, 120));
@@ -70,7 +70,7 @@ class Abos
                 }
             }
         }
-        if ($abo->hatOrt()) {
+        if ($abo->hatOrt() && (int)$abo->km !== Suche::OHNE_GRENZE) {
             $nah = $a->hatOrt() && Suche::abstand((float)$abo->lat, (float)$abo->lng, (float)$a->lat, (float)$a->lng) <= (int)$abo->km;
             return $nah || (bool)$a->online;
         }
@@ -124,7 +124,7 @@ class Abos
         if ($abo->wort !== '') {
             $teile[] = '„' . $abo->wort . '“';
         }
-        $teile[] = $abo->hatOrt() ? sprintf(Texte::t('abo_umkreis'), $abo->km, $abo->ort) : Texte::t('abo_ueberall');
+        $teile[] = $abo->hatOrt() && (int)$abo->km !== Suche::OHNE_GRENZE ? sprintf(Texte::t('abo_umkreis'), $abo->km, $abo->ort) : Texte::t('abo_ueberall');
         return implode(' · ', $teile);
     }
 }

@@ -67,7 +67,7 @@ class MarktController extends Controller
             'waehrung' => (int)$r->get('waehrung', 0),
             'kreis' => (int)$r->get('kreis', 0),
             'ort' => trim((string)$r->get('ort', '')),
-            'km' => in_array((int)$r->get('km', 50), Suche::UMKREISE, true) ? (int)$r->get('km', 50) : 50,
+            'km' => Suche::km($r->get('km', Suche::OHNE_GRENZE)),
         ];
         if (is_numeric($r->get('lat')) && is_numeric($r->get('lng')) && $filter['ort'] !== '') {
             $filter['lat'] = (float)$r->get('lat');
