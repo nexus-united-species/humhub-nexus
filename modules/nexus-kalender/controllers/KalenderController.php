@@ -9,19 +9,16 @@ use humhub\modules\post\permissions\CreatePost;
 use humhub\modules\space\models\Membership;
 use humhub\modules\space\models\Space;
 use nexus\modules\kalender\Module;
+use nexus\modules\kalender\services\Datei;
 use nexus\modules\kalender\services\Texte;
 use Yii;
 use yii\helpers\Url;
 use yii\web\NotFoundHttpException;
-use yii\web\Response;
 
-/** Die Seite mit dem Kalender, die Datei selbst, das Deckblatt und das Teilen in einen Kreis. */
+/** Die Seite mit dem Kalender, die Datei selbst, das Deckblatt, Herunterladen und das Teilen in einen Kreis (nur Angemeldete). */
 class KalenderController extends Controller
 {
     private const FLASH = 'nx-kalender';
-
-    /** Nur fuer die Kalender-Datei: Sie braucht Skripte und Stile direkt im HTML, laedt aber nichts von aussen. */
-    private const CSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; frame-ancestors 'self'";
 
     protected function getAccessRules()
     {
@@ -38,6 +35,8 @@ class KalenderController extends Controller
             'modul' => $modul,
             'vorhanden' => is_file($modul->datei('index.html')),
             'teilenKreise' => $modul->entwurf ? [] : $this->teilenKreise(),
+            'oeffentlicheAdresse' => $modul->oeffentlichAktiv() ? Url::to(['/nexus-kalender/oeffentlich/index'], true) : null,
+            'megabyte' => Datei::megabyte(),
             'meldung' => Yii::$app->session->getFlash(self::FLASH),
         ]);
     }
@@ -45,25 +44,21 @@ class KalenderController extends Controller
     /** Die Kalender-Datei selbst, fuer den Rahmen auf der Seite und fuer "In neuem Tab oeffnen" */
     public function actionInhalt()
     {
-        $antwort = $this->dateiAntwort('index.html', 'text/html; charset=utf-8');
-        // Erst unmittelbar vor dem Senden: HumHub setzt seine eigenen Sicherheitsregeln (mit Nonce) zusaetzlich, und
-        // damit liefe die Datei nicht. Die Regeln gelten nur fuer diese eine Antwort.
-        $antwort->on(Response::EVENT_AFTER_PREPARE, static function ($event) {
-            $kopf = $event->sender->headers;
-            foreach ($kopf->toArray() as $name => $wert) {
-                if (stripos($name, 'content-security-policy') !== false) {
-                    $kopf->remove($name);
-                }
-            }
-            $kopf->set('Content-Security-Policy', self::CSP);
-            $kopf->set('X-Robots-Tag', 'noindex, nofollow');
-        });
-        return $antwort;
+        return Datei::inhalt();
     }
 
     public function actionDeckblatt()
     {
-        return $this->dateiAntwort('deckblatt.jpg', 'image/jpeg');
+        return Datei::deckblatt();
+    }
+
+    /** Die Kalender-Datei zum Speichern -- nicht, solange er ein Entwurf ist */
+    public function actionHerunterladen()
+    {
+        if (Module::instanz()->entwurf) {
+            throw new NotFoundHttpException();
+        }
+        return Datei::herunterladen();
     }
 
     public function actionTeilen()
@@ -90,25 +85,6 @@ class KalenderController extends Controller
             return $this->redirect(['index']);
         }
         return $this->redirect($post->content->getUrl());
-    }
-
-    private function dateiAntwort(string $name, string $typ): Response
-    {
-        $pfad = Module::instanz()->datei($name);
-        if (!is_file($pfad)) {
-            throw new NotFoundHttpException();
-        }
-        $antwort = Yii::$app->response;
-        // Kein Zwischenspeichern ohne Nachfrage: Eine neue Fassung soll sofort ankommen, und unveraendert spart die
-        // Nachfrage die rund 11 MB.
-        $kennung = '"' . md5(filemtime($pfad) . '-' . filesize($pfad)) . '"';
-        $antwort->headers->set('ETag', $kennung);
-        $antwort->headers->set('Cache-Control', 'private, no-cache');
-        if (Yii::$app->request->headers->get('If-None-Match') === $kennung) {
-            $antwort->statusCode = 304;
-            return $antwort;
-        }
-        return $antwort->sendFile($pfad, $name, ['inline' => true, 'mimeType' => $typ]);
     }
 
     /** @return Space[] Kreise, in denen die Person Mitgestalter ist und schreiben darf */
