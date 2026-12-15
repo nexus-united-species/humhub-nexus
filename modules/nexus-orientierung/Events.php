@@ -34,6 +34,7 @@ class Events
     /**
      * Die Nachlade-Aktion der Benachrichtigungsliste durch controllers/BenachrichtigungenController ersetzen
      * (Begruendung dort). Nur dieser eine Controller des Moduls "notification", die Seite "Alle anzeigen" nicht.
+     * Ausserdem das Einhaengen neuer Dateien im Dateibereich (controllers/DateiImportController).
      */
     public static function onAnfrage($event): void
     {
@@ -44,6 +45,15 @@ class Events
             }
         } catch (Throwable $e) {
             Yii::error('nexus-orientierung (Benachrichtigungen): ' . $e->getMessage(), 'nexus-orientierung');
+        }
+
+        // Dateibereich: neue Office-Dokumente auch ohne "Dateien verwalten" einhaengen (Begruendung im Controller)
+        try {
+            if (Yii::$app->hasModule('cfiles') && Yii::$app->getModule('cfiles') !== null) {
+                Yii::$app->getModule('cfiles')->controllerMap['upload'] = controllers\DateiImportController::class;
+            }
+        } catch (Throwable $e) {
+            Yii::error('nexus-orientierung (Dateibereich): ' . $e->getMessage(), 'nexus-orientierung');
         }
     }
 
