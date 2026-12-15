@@ -1,0 +1,8 @@
+{
+    "id": "nexus-ideen",
+    "name": "N.E.X.U.S. Idea Wall",
+    "description": "An idea wall for every space: co-creators pin ideas as notes, discuss them with comments and reactions, the space leadership sorts them into groups, merges similar ones and turns good ideas into project cards. Works on phones.",
+    "keywords": ["ideas", "pinboard", "whiteboard", "brainstorming", "nexus"],
+    "version": "1.0.0",
+    "humhub": { "minVersion": "1.18" }
+}
