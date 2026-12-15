@@ -130,7 +130,7 @@ class Idee extends ContentActiveRecord
 
     public function anzahlGefaelltMir(): int
     {
-        return (int)\humhub\modules\like\models\Like::find()
-            ->where(['object_model' => self::class, 'object_id' => $this->id])->count();
+        return (int)(new \yii\db\Query())->from('like')
+            ->where(['content_id' => $this->content->id, 'content_addon_record_id' => null])->count();
     }
 }

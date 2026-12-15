@@ -149,12 +149,11 @@ class WandController extends ContentContainerController
         foreach ($k as $z) {
             $zahlen[$inhaltZuIdee[(int)$z['content_id']]]['k'] = (int)$z['n'];
         }
-        $g = (new \yii\db\Query())->select(['object_id', 'n' => 'COUNT(*)'])->from('like')
-            ->where(['object_model' => Idee::class, 'object_id' => array_values($inhaltZuIdee)])->groupBy('object_id')->all();
+        // Gefaellt mir am Zettel selbst (nicht an Kommentaren): content_addon_record_id ist dann leer (HumHub 1.19)
+        $g = (new \yii\db\Query())->select(['content_id', 'n' => 'COUNT(*)'])->from('like')
+            ->where(['content_id' => array_keys($inhaltZuIdee), 'content_addon_record_id' => null])->groupBy('content_id')->all();
         foreach ($g as $z) {
-            if (isset($zahlen[(int)$z['object_id']])) {
-                $zahlen[(int)$z['object_id']]['g'] = (int)$z['n'];
-            }
+            $zahlen[$inhaltZuIdee[(int)$z['content_id']]]['g'] = (int)$z['n'];
         }
         return $zahlen;
     }
