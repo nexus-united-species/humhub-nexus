@@ -42,7 +42,7 @@ $verfasser = $idee->verfasser();
             <p class="nx-id-meta">
                 <?= Html::encode(Texte::t('von', ['{name}' => $verfasser ? $verfasser->displayName : '?'])) ?>
                 · <?= Yii::$app->formatter->asDatetime($idee->created_at, 'short') ?>
-                <?php if ($idee->updated_at) : ?> · <?= Html::encode(Texte::t('geaendert')) ?><?php endif; ?>
+                <?php if ($idee->updated_at && strtotime($idee->updated_at) - strtotime($idee->created_at) > 60) : ?> · <?= Html::encode(Texte::t('geaendert')) ?><?php endif; ?>
             </p>
             <?php if ($idee->text) : ?>
                 <div class="nx-id-gross-text" data-nx-id-text><?= Yii::$app->formatter->asNtext($idee->text) ?></div>
