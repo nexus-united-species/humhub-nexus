@@ -31,7 +31,7 @@ class NovaVorschlag
     public static function vorschlag(User $mensch, User $ich): string
     {
         $angaben = self::angaben($mensch);
-        $sprache = strtolower(explode('-', (string)$mensch->language)[0] ?: 'de');
+        $sprache = self::sprache($mensch);
         $ichName = trim((string)($ich->profile->firstname ?? '')) ?: (string)$ich->username;
         $vorname = trim((string)($mensch->profile->firstname ?? '')) ?: (string)$mensch->username;
 
@@ -259,6 +259,16 @@ TXT;
         'el' => 'Καλωσόρισμα στο N.E.X.U.S. 🌱',
     ];
 
+    /**
+     * Begruessungen nur auf Deutsch oder Englisch (Josh, 16.12.2026): Deutsch, wenn der Mensch Deutsch eingestellt hat
+     * (ohne Einstellung ebenfalls Deutsch), sonst Englisch.
+     */
+    public static function sprache(\humhub\modules\user\models\User $mensch): string
+    {
+        $code = strtolower(explode('-', (string)$mensch->language)[0]);
+        return $code === '' || $code === 'de' ? 'de' : 'en';
+    }
+
     private static function betreff(string $sprache): string
     {
         $code = strtolower(explode('-', $sprache)[0]);
@@ -275,7 +285,7 @@ TXT;
         $formular = new CreateMessage([
             'recipient' => [$mensch->guid],
             'message' => $text,
-            'title' => self::betreff((string)$mensch->language),
+            'title' => self::betreff(self::sprache($mensch)),
         ]);
         if (!$formular->save()) {
             $fehler = $formular->getFirstErrors();
