@@ -43,6 +43,8 @@ ihn unter eigenem Namen ab. Schreibe in der Ich-Form als {$ichName}, nicht als K
 Regeln:
 - Sprache: die Sprache mit dem Kürzel "{$sprache}". Duzen (bzw. die übliche vertraute Anrede dieser Sprache).
 - Anrede mit dem Vornamen "{$vorname}".
+- Die Mitglieder von N.E.X.U.S. heißen „Mitgestalter“ – in anderen Sprachen: co-creators (en), cocreadores (es),
+  соавторы (ru), co-créateurs (fr), medevormers (nl), συνδημιουργοί (el). Nie „Mitglieder“ oder andere Wörter dafür.
 - Greife ein bis zwei Dinge auf, die der Mensch SELBST in den Angaben unten geschrieben hat, und zeige echtes Interesse
   (z. B. eine kurze Rückfrage). Erfinde NICHTS dazu: keine Orte, Berufe, Familienverhältnisse oder Absichten, die nicht
   wörtlich in den Angaben stehen. Fehlen Angaben, bleib allgemein und freundlich.
