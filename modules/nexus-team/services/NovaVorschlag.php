@@ -43,7 +43,9 @@ ihn unter eigenem Namen ab. Schreibe in der Ich-Form als {$ichName}, nicht als K
 
 Regeln:
 - Sprache: die Sprache mit dem Kürzel "{$sprache}". Duzen (bzw. die übliche vertraute Anrede dieser Sprache).
-- Anrede mit dem Vornamen "{$vorname}".
+- KEINE Anrede, KEIN Willkommensgruß und KEINE Vorstellung von dir am Anfang -- Anrede („Hallo {$vorname},“) und der
+  erste Satz („Herzlich willkommen bei N.E.X.U.S.! Ich bin {$ichName} aus dem Community-Team.“) werden fest davor gesetzt.
+  Beginne direkt mit dem, was der Mensch geschrieben hat.
 - Die Mitglieder von N.E.X.U.S. heißen „Mitgestalter“ – in anderen Sprachen: co-creators (en), cocreadores (es),
   соавторы (ru), co-créateurs (fr), medevormers (nl), συνδημιουργοί (el). Nie „Mitglieder“ oder andere Wörter dafür.
   Die angeschriebene Person selbst aber nicht so bezeichnen (kein „willkommen als Mitgestalter“) -- das Wort nur für
@@ -85,7 +87,7 @@ TXT;
 
         $ki = new \nexus\modules\communityAssistant\services\AiService();
         $text = self::alsFliesstext($ki->frage($prompt, $system, 0.8));
-        $text = self::mitSchluss($text, $sprache, $ichName);
+        $text = self::mitAnfang(self::mitSchluss($text, $sprache, $ichName), $sprache, $vorname, $ichName);
         if ($text === '') {
             throw new RuntimeException('Leere Antwort');
         }
@@ -102,6 +104,35 @@ TXT;
         'nl' => 'Als je vragen hebt, kun je je gerust tot mij wenden. Voor snelle vragen over het portaal is er ook Nova, onze AI-assistent – je vindt haar bovenaan onder „Hulp”.',
         'el' => 'Αν έχεις ερωτήσεις, μπορείς να απευθυνθείς σε μένα. Για γρήγορες ερωτήσεις σχετικά με την πύλη υπάρχει και η Nova, η βοηθός τεχνητής νοημοσύνης μας – θα τη βρεις επάνω στη «Βοήθεια».',
     ];
+
+    /** Fester Anfang (Josh, 16.12.2026): Anrede, dann „Herzlich willkommen … Ich bin <Name> aus dem Community-Team.“ */
+    private const ANREDE = [
+        'de' => 'Hallo {v},', 'en' => 'Hi {v},', 'es' => 'Hola, {v}:', 'ru' => 'Привет, {v}!', 'fr' => 'Bonjour {v},',
+        'nl' => 'Hoi {v},', 'el' => 'Γεια σου {v},',
+    ];
+    private const ERSTER_SATZ = [
+        'de' => 'Herzlich willkommen bei N.E.X.U.S.! Ich bin {ich} aus dem Community-Team.',
+        'en' => 'A warm welcome to N.E.X.U.S.! I’m {ich} from the community team.',
+        'es' => '¡Te damos una cálida bienvenida a N.E.X.U.S.! Soy {ich}, del equipo de la comunidad.',
+        'ru' => 'Сердечно приветствую тебя в N.E.X.U.S.! Я {ich} из команды сообщества.',
+        'fr' => 'Bienvenue chez N.E.X.U.S. ! Je suis {ich}, de l’équipe de la communauté.',
+        'nl' => 'Van harte welkom bij N.E.X.U.S.! Ik ben {ich} van het communityteam.',
+        'el' => 'Καλώς ήρθες στο N.E.X.U.S.! Είμαι {ich}, από την ομάδα της κοινότητας.',
+    ];
+
+    /** Anrede und festen ersten Satz davorsetzen; eine trotzdem geschriebene Anrede der KI entfernen */
+    public static function mitAnfang(string $text, string $sprache, string $vorname, string $ich): string
+    {
+        $zeilen = explode("\n", ltrim($text));
+        $erste = trim((string)($zeilen[0] ?? ''));
+        if ($erste !== '' && mb_strlen($erste) <= 40 && (mb_stripos($erste, $vorname) !== false || preg_match('/^(hallo|hi|hey|hello|dear|liebe|lieber|hola|hoi|bonjour|salut|привет|здравствуй|γεια)\b/iu', $erste))) {
+            array_shift($zeilen);
+        }
+        $rest = ltrim(implode("\n", $zeilen));
+        $anrede = strtr(self::ANREDE[$sprache] ?? self::ANREDE['en'], ['{v}' => $vorname]);
+        $satz = strtr(self::ERSTER_SATZ[$sprache] ?? self::ERSTER_SATZ['en'], ['{ich}' => $ich]);
+        return $anrede . "\n\n" . $satz . ' ' . $rest;
+    }
 
     /** Gruss vor dem Namen, warm (Josh, 16.12.2026) */
     private const GRUSS = [
