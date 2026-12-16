@@ -1,0 +1,6 @@
+/* Hinweis fuer alle, die der Person schreiben, und Leiste "Nur fuer mich" fuer die Person selbst */
+.nx-as-hinweis { margin: .75rem 0; padding: .6rem .85rem; border-left: 4px solid #D4AF37; border-radius: 8px;
+    background: rgba(212, 175, 55, .12); line-height: 1.5; }
+.nx-as-leiste { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between;
+    margin: .75rem 0; padding: .5rem .85rem; border-radius: 8px; background: rgba(127, 127, 127, .12); font-size: .95em; }
+.nx-as-formular { margin: 0; }

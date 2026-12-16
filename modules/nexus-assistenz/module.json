@@ -1,0 +1,8 @@
+{
+    "id": "nexus-assistenz",
+    "name": "N.E.X.U.S. Assistenz",
+    "description": "Eine Assistenz liest die privaten Nachrichten einer Person offen mit -- mit Hinweis fuer alle, die dieser Person schreiben, und \"Nur fuer mich\" je Unterhaltung.",
+    "keywords": ["nexus", "nachrichten", "assistenz", "posteingang"],
+    "version": "1.0.0",
+    "humhub": { "minVersion": "1.18" }
+}
