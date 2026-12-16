@@ -30,4 +30,4 @@ Das Marktplatz-Modul „linklist“ zeigt alle Links eines Kreises auf einer Sei
 Bei großen Sammlungen wird das langsam. Ab 40 Links ersetzt dieses Modul die Seite (`controllerMap` des Moduls linklist,
 `controllers/LinklisteController`): Sie zeigt nur die Kategorien mit der Zahl ihrer Links, die Links einer Kategorie werden
 erst beim Aufklappen geladen (Aktion `kategorie`, gleiche Darstellung und Rechte wie im Original). „Alle aufklappen“ lädt
-nacheinander. Welche Kategorien offen sind, merkt sich nur der Browser-Tab. Kleine Linklisten bleiben unverändert.
+nacheinander. Welche Kategorien offen sind, merkt sich nur der Browser-Tab. Kleine Linklisten und solche mit nur einer Kategorie bleiben unverändert.

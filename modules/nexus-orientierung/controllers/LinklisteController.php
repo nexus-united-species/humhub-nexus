@@ -16,7 +16,7 @@ use yii\web\HttpException;
  * grossen Sammlung (Kreis 2, rund 930 Links) wurden das 2,7 MB und 3-5 Sekunden, am Handy deutlich mehr. Ab
  * SCHWELLE Links zeigt die Seite deshalb nur die Kategorien, zugeklappt mit Anzahl; die Links einer Kategorie
  * kommen erst beim Aufklappen (Aktion "kategorie", gleiche Darstellung und Rechte wie im Original).
- * Kleine Linklisten bleiben unveraendert.
+ * Kleine Linklisten und solche mit nur einer Kategorie bleiben unveraendert.
  */
 class LinklisteController extends LinklistController
 {
@@ -26,7 +26,8 @@ class LinklisteController extends LinklistController
     public function actionIndex()
     {
         $anzahl = $this->linkAnzahl();
-        if (array_sum($anzahl) <= self::SCHWELLE) {
+        // Nur eine Kategorie: Zuklappen braechte nichts
+        if (array_sum($anzahl) <= self::SCHWELLE || count($anzahl) < 2) {
             return parent::actionIndex();
         }
 
