@@ -49,10 +49,16 @@ Regeln:
   (z. B. eine kurze Rückfrage). Erfinde NICHTS dazu: keine Orte, Berufe, Familienverhältnisse oder Absichten, die nicht
   wörtlich in den Angaben stehen. Fehlen Angaben, bleib allgemein und freundlich.
 - Keine Gesundheits-, Religions- oder Politikthemen ansprechen, auch wenn sie in den Angaben vorkommen.
-- Wenn ein Kreis aus der Liste unten wirklich zu den Angaben passt, empfiehl genau einen und nenne seinen Namen genau so
-  wie in der Liste. Keine Links, keine erfundenen Kreise.
-- Hat sich der Mensch noch nicht vorgestellt, lade freundlich ein, sich im Kreis „Vorstellungen“ kurz vorzustellen.
-- Höchstens 120 Wörter. Kein Betreff, keine Platzhalter. Schluss mit einem kurzen Gruß und dem Namen {$ichName}.
+- Ziel der Nachricht ist, den Menschen zum Mitmachen einzuladen, in dieser Reihenfolge:
+  1. Hat er sich noch nicht vorgestellt: freundlich einladen, sich im Kreis „Vorstellungen“ kurz vorzustellen.
+  2. Empfiehl genau EINEN Arbeitskreis aus der Liste „Arbeitskreise“, der am besten zu dem passt, was er selbst über
+     seine Fähigkeiten, Wünsche oder Ideen geschrieben hat. Sag in einem kurzen Satz, warum er passt, und lade ein,
+     dort reinzuschauen und mitzumachen (Beitritt über den Kreis anfragen). Nenne den Kreis genau so wie in der Liste.
+     Geben die Angaben keinen Hinweis, nenne keinen bestimmten Kreis, sondern frag, welches Thema ihn am meisten
+     interessiert, und erwähne, dass es Arbeitskreise zu vielen Themen gibt.
+  3. Einen Orts-Kreis nur nennen, wenn der Mensch diesen Ort selbst erwähnt hat.
+  Keine Links, keine erfundenen Kreise.
+- Höchstens 140 Wörter. Kein Betreff, keine Platzhalter. Schluss mit einem kurzen Gruß und dem Namen {$ichName}.
 
 So soll es klingen -- wie eine kurze Nachricht, die ein Mensch zwischendurch selbst tippt:
 - Reiner Fließtext in zwei bis drei kurzen Absätzen. KEINE Formatierung: keine Aufzählungen, kein Fett oder Kursiv,
@@ -132,13 +138,30 @@ TXT;
         return mb_substr($text, 0, self::MAX_VORSTELLUNG);
     }
 
-    /** Kreise, die man empfehlen kann: offen fuer Angemeldete, ohne Intern/Ablage */
+    /**
+     * Kreise zum Empfehlen, nach Gruppen der Kreis-Uebersicht (sort_order): Arbeitskreise 30-199 (ohne Kreis 0 =
+     * Entwicklungsrat und Kreis 1, in dem ohnehin alle sind), Orts-Kreise 200-299, Themenkreise 300-899.
+     */
     private static function kreise(): array
     {
         $zeilen = Yii::$app->db->createCommand(
-            'SELECT name, about FROM space WHERE status = 1 AND visibility >= 1 AND sort_order < 900 ORDER BY sort_order, name'
+            'SELECT name, description, sort_order FROM space WHERE status = 1 AND visibility >= 1 AND sort_order BETWEEN 30 AND 899 ORDER BY sort_order, name'
         )->queryAll();
-        return array_map(fn($z) => '- ' . $z['name'] . (trim((string)$z['about']) !== '' ? ': ' . mb_substr(trim(preg_replace('/\s+/u', ' ', strip_tags((string)$z['about']))), 0, 140) : ''), $zeilen);
+        $gruppen = ['Arbeitskreise' => [], 'Orts-Kreise' => [], 'Themenkreise' => []];
+        foreach ($zeilen as $z) {
+            $o = (int)$z['sort_order'];
+            $gruppe = $o < 200 ? 'Arbeitskreise' : ($o < 300 ? 'Orts-Kreise' : 'Themenkreise');
+            $info = trim(preg_replace('/\s+/u', ' ', strip_tags((string)$z['description'])));
+            $gruppen[$gruppe][] = '- ' . $z['name'] . ($info !== '' && $gruppe !== 'Orts-Kreise' ? ': ' . mb_substr($info, 0, 160) : '');
+        }
+        $ausgabe = [];
+        foreach ($gruppen as $titel => $liste) {
+            if ($liste !== []) {
+                $ausgabe[] = $titel . ':';
+                array_push($ausgabe, ...$liste);
+            }
+        }
+        return $ausgabe;
     }
 
     private const BETREFF = [
