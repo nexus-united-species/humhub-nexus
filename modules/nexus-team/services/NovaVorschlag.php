@@ -52,18 +52,40 @@ Regeln:
 - Wenn ein Kreis aus der Liste unten wirklich zu den Angaben passt, empfiehl genau einen und nenne seinen Namen genau so
   wie in der Liste. Keine Links, keine erfundenen Kreise.
 - Hat sich der Mensch noch nicht vorgestellt, lade freundlich ein, sich im Kreis „Vorstellungen“ kurz vorzustellen.
-- Höchstens 120 Wörter. Kein Betreff, keine Platzhalter, keine Markdown-Überschriften. Schluss mit einem kurzen Gruß
-  und dem Namen {$ichName}.
+- Höchstens 120 Wörter. Kein Betreff, keine Platzhalter. Schluss mit einem kurzen Gruß und dem Namen {$ichName}.
+
+So soll es klingen -- wie eine kurze Nachricht, die ein Mensch zwischendurch selbst tippt:
+- Reiner Fließtext in zwei bis drei kurzen Absätzen. KEINE Formatierung: keine Aufzählungen, kein Fett oder Kursiv,
+  keine Überschriften, keine Sternchen, keine Doppelpunkt-Listen. Höchstens ein Emoji, gern gar keins.
+- Alltagssprache, einfache Wörter, unterschiedlich lange Sätze. Ruhig und warm, nicht überschwänglich.
+- Vermeide typische Floskeln von Werbe- und KI-Texten, z. B. „spricht mir aus dem Herzen“, „wunderbar“, „inspirierend“,
+  „Reise“, „ich freue mich sehr, dass …“, „Schön, dass du den Weg zu uns gefunden hast“, „von Herzen“, „spannend“.
+  Keine Gedankenstriche als Stilmittel, keine Ausrufezeichen-Ketten.
+- Gib nichts wörtlich in Anführungszeichen wieder, sondern greif es mit eigenen Worten auf, so wie man es aus dem Kopf
+  zusammenfasst.
+- Lieber eine konkrete, einfache Rückfrage als viele Komplimente.
 TXT;
         $prompt = "Angaben des Menschen (nur diese verwenden):\n" . $angaben
             . "\n\nKreise im Portal:\n" . implode("\n", self::kreise());
 
         $ki = new \nexus\modules\communityAssistant\services\AiService();
-        $text = trim($ki->frage($prompt, $system, 0.7));
+        $text = self::alsFliesstext($ki->frage($prompt, $system, 0.8));
         if ($text === '') {
             throw new RuntimeException('Leere Antwort');
         }
         return $text;
+    }
+
+    /** Formatierung entfernen, falls die KI sich nicht an die Anweisung haelt (Fett, Ueberschriften, Aufzaehlungen) */
+    public static function alsFliesstext(string $text): string
+    {
+        $text = str_replace(["\r\n", "\r"], "\n", $text);
+        $text = preg_replace('/^\s{0,3}#{1,6}\s*/mu', '', $text);            // Ueberschriften
+        $text = preg_replace('/(\*\*|__)(.+?)\1/u', '$2', $text);            // fett
+        $text = preg_replace('/(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])/u', '$1', $text); // kursiv
+        $text = preg_replace('/^\s*(?:[-*•]|\d+[.)])\s+/mu', '', $text);    // Aufzaehlungszeichen
+        $text = preg_replace('/\n{3,}/u', "\n\n", $text);
+        return trim((string)$text);
     }
 
     /** Was der Mensch selbst geschrieben hat: Beitrittsanfrage und eigene Vorstellung */
