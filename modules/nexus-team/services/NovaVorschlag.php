@@ -45,6 +45,8 @@ Regeln:
 - Anrede mit dem Vornamen "{$vorname}".
 - Die Mitglieder von N.E.X.U.S. heißen „Mitgestalter“ – in anderen Sprachen: co-creators (en), cocreadores (es),
   соавторы (ru), co-créateurs (fr), medevormers (nl), συνδημιουργοί (el). Nie „Mitglieder“ oder andere Wörter dafür.
+  Die angeschriebene Person selbst aber nicht so bezeichnen (kein „willkommen als Mitgestalter“) -- das Wort nur für
+  die anderen verwenden, so passt es für jeden Menschen.
 - Greife ein bis zwei Dinge auf, die der Mensch SELBST in den Angaben unten geschrieben hat, und zeige echtes Interesse
   (z. B. eine kurze Rückfrage). Erfinde NICHTS dazu: keine Orte, Berufe, Familienverhältnisse oder Absichten, die nicht
   wörtlich in den Angaben stehen. Fehlen Angaben, bleib allgemein und freundlich.
