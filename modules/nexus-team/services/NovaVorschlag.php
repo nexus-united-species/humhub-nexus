@@ -60,7 +60,8 @@ Regeln:
      interessiert, und erwähne, dass es Arbeitskreise zu vielen Themen gibt.
   3. Einen Orts-Kreis nur nennen, wenn der Mensch diesen Ort selbst erwähnt hat.
   Keine Links, keine erfundenen Kreise.
-- Höchstens 140 Wörter. Kein Betreff, keine Platzhalter. Schluss mit einem kurzen Gruß und dem Namen {$ichName}.
+- Höchstens 140 Wörter. Kein Betreff, keine Platzhalter. Schluss mit einem kurzen Gruß und dem Namen {$ichName}
+  als eigenem letzten Absatz. Schreib KEINEN Satz wie „Bei Fragen melde dich“ -- dieser Satz wird danach fest eingefügt.
 
 So soll es klingen -- wie eine kurze Nachricht, die ein Mensch zwischendurch selbst tippt:
 - Reiner Fließtext in zwei bis drei kurzen Absätzen. KEINE Formatierung: keine Aufzählungen, kein Fett oder Kursiv,
@@ -78,10 +79,35 @@ TXT;
 
         $ki = new \nexus\modules\communityAssistant\services\AiService();
         $text = self::alsFliesstext($ki->frage($prompt, $system, 0.8));
+        $text = self::mitSchlusssatz($text, $sprache);
         if ($text === '') {
             throw new RuntimeException('Leere Antwort');
         }
         return $text;
+    }
+
+    /** Fester Satz vor dem Gruss (Josh, 16.12.2026): Hilfe anbieten und auf Nova hinweisen */
+    private const SCHLUSSSATZ = [
+        'de' => 'Wenn du Fragen hast, kannst du dich gerne an mich wenden. Für schnelle Fragen zum Portal ist auch Nova da, unsere KI-Assistentin – du findest sie oben unter „Hilfe“.',
+        'en' => 'If you have any questions, feel free to get in touch with me. For quick questions about the portal there is also Nova, our AI assistant – you will find her at the top under “Help”.',
+        'es' => 'Si tienes preguntas, puedes escribirme cuando quieras. Para dudas rápidas sobre el portal también está Nova, nuestra asistente de IA: la encuentras arriba en «Ayuda».',
+        'ru' => 'Если у тебя есть вопросы, смело обращайся ко мне. С быстрыми вопросами о портале поможет и Nova, наш ИИ-ассистент: её можно найти вверху в разделе «Помощь».',
+        'fr' => 'Si tu as des questions, n’hésite pas à t’adresser à moi. Pour les questions rapides sur le portail, il y a aussi Nova, notre assistante IA – tu la trouves en haut sous « Aide ».',
+        'nl' => 'Als je vragen hebt, kun je je gerust tot mij wenden. Voor snelle vragen over het portaal is er ook Nova, onze AI-assistent – je vindt haar bovenaan onder „Hulp”.',
+        'el' => 'Αν έχεις ερωτήσεις, μπορείς να απευθυνθείς σε μένα. Για γρήγορες ερωτήσεις σχετικά με την πύλη υπάρχει και η Nova, η βοηθός τεχνητής νοημοσύνης μας – θα τη βρεις επάνω στη «Βοήθεια».',
+    ];
+
+    /** Den festen Satz als eigenen Absatz vor den letzten Absatz (Gruss + Name) setzen */
+    public static function mitSchlusssatz(string $text, string $sprache): string
+    {
+        $satz = self::SCHLUSSSATZ[$sprache] ?? self::SCHLUSSSATZ['en'];
+        $absaetze = preg_split('/\n\s*\n/u', trim($text)) ?: [trim($text)];
+        $gruss = count($absaetze) > 1 ? array_pop($absaetze) : '';
+        $absaetze[] = $satz;
+        if ($gruss !== '') {
+            $absaetze[] = $gruss;
+        }
+        return implode("\n\n", $absaetze);
     }
 
     /** Formatierung entfernen, falls die KI sich nicht an die Anweisung haelt (Fett, Ueberschriften, Aufzaehlungen) */
