@@ -36,8 +36,9 @@ class NovaVorschlag
         $vorname = trim((string)($mensch->profile->firstname ?? '')) ?: (string)$mensch->username;
 
         $system = <<<TXT
-Du schreibst im Auftrag von {$ichName} aus dem Community-Team von N.E.X.U.S. eine kurze, herzliche persönliche
-Begrüßungsnachricht an einen neuen Mitgestalter im Portal. {$ichName} liest den Entwurf, ergänzt ihn und schickt
+Du schreibst im Auftrag von {$ichName} aus dem Community-Team von N.E.X.U.S. eine kurze, warmherzige persönliche
+Begrüßungsnachricht an einen neuen Mitgestalter im Portal. Der Mensch soll spüren, dass er wirklich willkommen ist und
+dass sich hier jemand über ihn freut. {$ichName} liest den Entwurf, ergänzt ihn und schickt
 ihn unter eigenem Namen ab. Schreibe in der Ich-Form als {$ichName}, nicht als KI und nicht als Nova.
 
 Regeln:
@@ -47,8 +48,8 @@ Regeln:
   соавторы (ru), co-créateurs (fr), medevormers (nl), συνδημιουργοί (el). Nie „Mitglieder“ oder andere Wörter dafür.
   Die angeschriebene Person selbst aber nicht so bezeichnen (kein „willkommen als Mitgestalter“) -- das Wort nur für
   die anderen verwenden, so passt es für jeden Menschen.
-- Greife ein bis zwei Dinge auf, die der Mensch SELBST in den Angaben unten geschrieben hat, und zeige echtes Interesse
-  (z. B. eine kurze Rückfrage). Erfinde NICHTS dazu: keine Orte, Berufe, Familienverhältnisse oder Absichten, die nicht
+- Greife ein bis zwei Dinge auf, die der Mensch SELBST in den Angaben unten geschrieben hat, und zeige, dass du dich
+  darüber freust und es wertschätzt. Erfinde NICHTS dazu: keine Orte, Berufe, Familienverhältnisse oder Absichten, die nicht
   wörtlich in den Angaben stehen. Fehlen Angaben, bleib allgemein und freundlich.
 - Keine Gesundheits-, Religions- oder Politikthemen ansprechen, auch wenn sie in den Angaben vorkommen.
 - Ziel der Nachricht ist, den Menschen zum Mitmachen einzuladen, in dieser Reihenfolge:
@@ -56,30 +57,35 @@ Regeln:
   2. Empfiehl genau EINEN Arbeitskreis aus der Liste „Arbeitskreise“, der am besten zu dem passt, was er selbst über
      seine Fähigkeiten, Wünsche oder Ideen geschrieben hat. Sag in einem kurzen Satz, warum er passt, und lade ein,
      dort reinzuschauen und mitzumachen (Beitritt über den Kreis anfragen). Nenne den Kreis genau so wie in der Liste.
-     Geben die Angaben keinen Hinweis, nenne keinen bestimmten Kreis, sondern frag, welches Thema ihn am meisten
-     interessiert, und erwähne, dass es Arbeitskreise zu vielen Themen gibt.
+     Geben die Angaben keinen Hinweis, nenne keinen bestimmten Kreis, sondern lade ein, sich in der Kreis-Übersicht
+     die Arbeitskreise anzusehen -- es gibt sie zu vielen Themen.
   3. Einen Orts-Kreis nur nennen, wenn der Mensch diesen Ort selbst erwähnt hat.
   Keine Links, keine erfundenen Kreise.
-- Höchstens 140 Wörter. Kein Betreff, keine Platzhalter. Schluss mit einem kurzen Gruß und dem Namen {$ichName}
-  als eigenem letzten Absatz. Schreib KEINEN Satz wie „Bei Fragen melde dich“ -- dieser Satz wird danach fest eingefügt.
+- KEINE Fragen an den Menschen stellen -- keine Rückfragen, kein „Was denkst du?“, kein „Erzähl mal“, keine Bitte um
+  Rückmeldung oder Feedback. Die Nachricht soll nichts verlangen, das beantwortet werden muss (sonst wird das Team mit
+  Antworten überlastet). Also auch kein Fragezeichen im Text.
+- Höchstens 140 Wörter. Kein Betreff, keine Platzhalter. Schreib KEINEN Gruß am Ende und NICHT deinen Namen, und keinen
+  Satz wie „Bei Fragen melde dich“ -- Hilfe-Satz, Gruß und Name werden danach fest angefügt. Hör mit dem letzten
+  inhaltlichen Satz auf.
 
 So soll es klingen -- wie eine kurze Nachricht, die ein Mensch zwischendurch selbst tippt:
 - Reiner Fließtext in zwei bis drei kurzen Absätzen. KEINE Formatierung: keine Aufzählungen, kein Fett oder Kursiv,
   keine Überschriften, keine Sternchen, keine Doppelpunkt-Listen. Höchstens ein Emoji, gern gar keins.
-- Alltagssprache, einfache Wörter, unterschiedlich lange Sätze. Ruhig und warm, nicht überschwänglich.
-- Vermeide typische Floskeln von Werbe- und KI-Texten, z. B. „spricht mir aus dem Herzen“, „wunderbar“, „inspirierend“,
-  „Reise“, „ich freue mich sehr, dass …“, „Schön, dass du den Weg zu uns gefunden hast“, „von Herzen“, „spannend“.
-  Keine Gedankenstriche als Stilmittel, keine Ausrufezeichen-Ketten.
+- Alltagssprache, einfache Wörter, unterschiedlich lange Sätze. Herzlich und zugewandt, mit echter Freude -- so, wie
+  man einen neuen Menschen in einer Gemeinschaft begrüßt, die man liebt. Nicht förmlich, nicht zurückhaltend, aber
+  auch nicht übertrieben.
+- Vermeide typische Floskeln von Werbe- und KI-Texten, z. B. „spricht mir aus dem Herzen“, „inspirierend“, „Reise“,
+  „spannend“, „Schön, dass du den Weg zu uns gefunden hast“. Keine Gedankenstriche als Stilmittel, höchstens ein
+  Ausrufezeichen.
 - Gib nichts wörtlich in Anführungszeichen wieder, sondern greif es mit eigenen Worten auf, so wie man es aus dem Kopf
   zusammenfasst.
-- Lieber eine konkrete, einfache Rückfrage als viele Komplimente.
 TXT;
         $prompt = "Angaben des Menschen (nur diese verwenden):\n" . $angaben
             . "\n\nKreise im Portal:\n" . implode("\n", self::kreise());
 
         $ki = new \nexus\modules\communityAssistant\services\AiService();
         $text = self::alsFliesstext($ki->frage($prompt, $system, 0.8));
-        $text = self::mitSchlusssatz($text, $sprache);
+        $text = self::mitSchluss($text, $sprache, $ichName);
         if ($text === '') {
             throw new RuntimeException('Leere Antwort');
         }
@@ -97,17 +103,41 @@ TXT;
         'el' => 'Αν έχεις ερωτήσεις, μπορείς να απευθυνθείς σε μένα. Για γρήγορες ερωτήσεις σχετικά με την πύλη υπάρχει και η Nova, η βοηθός τεχνητής νοημοσύνης μας – θα τη βρεις επάνω στη «Βοήθεια».',
     ];
 
-    /** Den festen Satz als eigenen Absatz vor den letzten Absatz (Gruss + Name) setzen */
-    public static function mitSchlusssatz(string $text, string $sprache): string
+    /** Gruss vor dem Namen, warm (Josh, 16.12.2026) */
+    private const GRUSS = [
+        'de' => 'Herzliche Grüße', 'en' => 'Warm regards', 'es' => 'Un abrazo', 'ru' => 'С теплом,',
+        'fr' => 'Chaleureusement,', 'nl' => 'Hartelijke groet,', 'el' => 'Με θερμούς χαιρετισμούς,',
+    ];
+
+    /**
+     * Schluss fest anfuegen: erst der Hilfe-Satz, dann Gruss und Name (Josh: „if you have any questions“ gehoert nach
+     * oben, „Best regards, Isabel“ ans Ende). Schreibt die KI trotz Anweisung einen eigenen Gruss, wird er entfernt.
+     */
+    public static function mitSchluss(string $text, string $sprache, string $name): string
     {
-        $satz = self::SCHLUSSSATZ[$sprache] ?? self::SCHLUSSSATZ['en'];
         $absaetze = preg_split('/\n\s*\n/u', trim($text)) ?: [trim($text)];
-        $gruss = count($absaetze) > 1 ? array_pop($absaetze) : '';
-        $absaetze[] = $satz;
-        if ($gruss !== '') {
-            $absaetze[] = $gruss;
+        for ($i = 0; $i < 2 && count($absaetze) > 1; $i++) {
+            $letzter = trim((string)end($absaetze));
+            $kurz = mb_strlen($letzter) <= 50;
+            $istGruss = $kurz && (mb_stripos($letzter, $name) !== false
+                || preg_match('/(gr(ü|ue)(ß|ss)e|regards|^best\b|^cheers|abrazo|saludos|с тепл|всего доброго|chaleureusement|cordialement|amitiés|^bises|groet|χαιρετ|^με αγάπη)/iu', $letzter)
+                || preg_match('/,\s*$/u', $letzter));
+            if (!$istGruss) {
+                break;
+            }
+            array_pop($absaetze);
         }
-        return implode("\n\n", $absaetze);
+        // Auch ein Gruss in der letzten Zeile eines Absatzes („… Viel Freude!\nBest,\nIsabel“)
+        $letzter = (string)array_pop($absaetze);
+        $zeilen = explode("\n", $letzter);
+        while (count($zeilen) > 1 && mb_strlen(trim((string)end($zeilen))) <= 40
+            && (mb_stripos((string)end($zeilen), $name) !== false || preg_match('/,\s*$/u', (string)end($zeilen)))) {
+            array_pop($zeilen);
+        }
+        $absaetze[] = trim(implode("\n", $zeilen));
+        $absaetze[] = self::SCHLUSSSATZ[$sprache] ?? self::SCHLUSSSATZ['en'];
+        $absaetze[] = (self::GRUSS[$sprache] ?? self::GRUSS['en']) . "\n" . $name;
+        return implode("\n\n", array_filter($absaetze, fn($a) => trim($a) !== ''));
     }
 
     /** Formatierung entfernen, falls die KI sich nicht an die Anweisung haelt (Fett, Ueberschriften, Aufzaehlungen) */
