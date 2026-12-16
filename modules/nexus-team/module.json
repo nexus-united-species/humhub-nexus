@@ -3,6 +3,6 @@
     "name": "N.E.X.U.S. Community-Team",
     "description": "Ueberblick fuer das Community-Team: neue Mitglieder (vorgestellt? begruesst?), Meldungen, Beitraege ohne Antwort, Support-Anfragen, ruhige Kreise -- plus Textvorschlaege zum Begruessen in fuenf Sprachen.",
     "keywords": ["nexus", "community", "moderation", "willkommen"],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "humhub": { "minVersion": "1.18" }
 }

@@ -36,3 +36,9 @@
 .nx-tm .nx-tm-chip { display: inline-block; border: 1px solid #D4AF37; border-radius: 999px; padding: 0 .65rem; margin: 0 .2rem; font-size: .85rem; text-decoration: none; }
 .nx-tm .nx-tm-chip.aktiv { background: #D4AF37; color: #0A1628; font-weight: 700; }
 .nx-tm .nx-tm-woche-form { margin: .2rem 0 .6rem; }
+
+/* Nova-Vorschlag fuer eine Begruessung */
+.nx-tm-nova { padding: .75rem 1rem; border-left: 4px solid #D4AF37; border-radius: 8px; background: rgba(212, 175, 55, .08); }
+.nx-tm-nova .nx-tm-nova-text { margin: .5rem 0; font-size: 1rem; line-height: 1.5; }
+.nx-tm-nova-meldung { min-height: 1.2em; margin: 0 0 .5rem; }
+.nx-tm-nova-fehler { color: var(--bs-danger, #b02a37); }

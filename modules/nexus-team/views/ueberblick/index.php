@@ -18,6 +18,7 @@
 
 use humhub\helpers\Html;
 use nexus\modules\team\services\Daten;
+use nexus\modules\team\services\NovaVorschlag;
 use nexus\modules\team\services\Texte;
 use yii\helpers\Url;
 
@@ -28,6 +29,7 @@ $kachel = fn(int $zahl, string $titel, string $zusatz = '', bool $wichtig = fals
     '<div class="nx-tm-kachel' . ($wichtig ? ' nx-tm-wichtig' : '') . '"><b>' . $zahl . '</b><span>' . Html::encode($titel)
     . ($zusatz !== '' ? ' · ' . Html::encode($zusatz) : '') . '</span></div>';
 $besuchText = fn(string $b) => $t('besuch_' . $b);
+$novaMoeglich = NovaVorschlag::moeglich();
 // Wochen-Ansicht: beide Listen merken sich ihre Woche in der Adresse (neue=, offen=)
 $seite = fn(int $neue, int $offen) => Url::to(['/nexus-team/ueberblick/index', 'neue' => $neue, 'offen' => $offen]);
 $wochenText = function (int $woche) use ($datum): string {
@@ -117,6 +119,10 @@ $blaettern = function (int $woche, int $aeltesteWoche, callable $link) use ($t, 
                                         data-nx-team-kopiert="<?= Html::encode($t('kopiert')) ?>"><?= Html::encode($t('kopieren')) ?></button>
                                 <a class="btn btn-sm btn-primary" data-bs-target="#globalModal"
                                    href="<?= Html::encode(Url::to(['/mail/mail/create', 'userGuid' => $m['guid']])) ?>"><i class="fa fa-envelope"></i> <?= Html::encode($t('schreiben')) ?></a>
+                                <?php if ($novaMoeglich) : ?>
+                                    <button type="button" class="btn btn-sm btn-light" data-nx-team-nova="<?= (int)$m['id'] ?>"
+                                            aria-controls="nx-tm-nova-<?= (int)$m['id'] ?>" aria-expanded="false"><?= Html::encode($t('nova_knopf')) ?></button>
+                                <?php endif; ?>
                                 <?php if ($m['begruesst'] === null) : ?>
                                     <?= Html::beginForm(['/nexus-team/ueberblick/begruesst'], 'post') ?>
                                         <input type="hidden" name="id" value="<?= (int)$m['id'] ?>">
@@ -133,6 +139,26 @@ $blaettern = function (int $woche, int $aeltesteWoche, callable $link) use ($t, 
                             </div>
                         </td>
                     </tr>
+                    <?php if ($novaMoeglich) : ?>
+                        <tr class="nx-tm-nova-zeile" id="nx-tm-nova-<?= (int)$m['id'] ?>" hidden>
+                            <td colspan="7">
+                                <div class="nx-tm-nova" data-id="<?= (int)$m['id'] ?>"
+                                     data-url-vorschlag="<?= Html::encode(Url::to(['/nexus-team/ueberblick/nova-vorschlag'])) ?>"
+                                     data-url-senden="<?= Html::encode(Url::to(['/nexus-team/ueberblick/nova-senden'])) ?>"
+                                     data-laedt="<?= Html::encode($t('nova_laedt')) ?>" data-fehler="<?= Html::encode($t('nova_fehler')) ?>">
+                                    <strong><?= Html::encode(strtr($t('nova_titel'), ['{name}' => $m['vorname']])) ?></strong>
+                                    <p class="nx-tm-leise"><?= Html::encode(strtr($t('nova_hinweis'), ['{name}' => $m['vorname']])) ?></p>
+                                    <textarea class="form-control nx-tm-nova-text" rows="9" aria-label="<?= Html::encode(strtr($t('nova_titel'), ['{name}' => $m['vorname']])) ?>"></textarea>
+                                    <p class="nx-tm-nova-meldung" role="status" aria-live="polite"></p>
+                                    <div class="nx-tm-aktion">
+                                        <button type="button" class="btn btn-sm btn-primary" data-nx-team-nova-senden><?= Html::encode($t('nova_senden')) ?></button>
+                                        <button type="button" class="btn btn-sm btn-light" data-nx-team-nova-neu><?= Html::encode($t('nova_neu')) ?></button>
+                                        <button type="button" class="btn btn-sm btn-link" data-nx-team-nova-zu><?= Html::encode($t('nova_abbrechen')) ?></button>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    <?php endif; ?>
                 <?php endforeach; ?>
                 </tbody>
             </table>

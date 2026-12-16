@@ -1,0 +1,149 @@
+<?php
+
+namespace nexus\modules\team\services;
+
+use humhub\modules\content\models\Content;
+use humhub\modules\mail\models\forms\CreateMessage;
+use humhub\modules\space\models\Space;
+use humhub\modules\user\models\User;
+use RuntimeException;
+use Yii;
+
+/**
+ * Nova formuliert einen Begruessungsvorschlag fuer einen neuen Mitgestalter -- das Teammitglied liest ihn, ergaenzt
+ * Persoenliches und schickt ihn unter seinem eigenen Namen ab. Ob Nova ueberhaupt gefragt wird, entscheidet das
+ * Teammitglied; die anderen Wege (Vorlage kopieren, selbst schreiben) bleiben.
+ *
+ * Feste Regel (Lehre aus einer Verwechslung, Dezember 2026): Persoenliches NUR aus dem, was der Mensch selbst
+ * geschrieben hat -- Antworten seiner Beitrittsanfrage und seine eigene Vorstellung. Nichts aus anderen Quellen.
+ */
+class NovaVorschlag
+{
+    private const MAX_VORSTELLUNG = 3000;
+
+    public static function moeglich(): bool
+    {
+        return class_exists(\nexus\modules\communityAssistant\services\AiService::class)
+            && Yii::$app->getModule('nexus-community-assistant') !== null;
+    }
+
+    /** @throws RuntimeException */
+    public static function vorschlag(User $mensch, User $ich): string
+    {
+        $angaben = self::angaben($mensch);
+        $sprache = strtolower(explode('-', (string)$mensch->language)[0] ?: 'de');
+        $ichName = trim((string)($ich->profile->firstname ?? '')) ?: (string)$ich->username;
+        $vorname = trim((string)($mensch->profile->firstname ?? '')) ?: (string)$mensch->username;
+
+        $system = <<<TXT
+Du schreibst im Auftrag von {$ichName} aus dem Community-Team von N.E.X.U.S. eine kurze, herzliche persönliche
+Begrüßungsnachricht an einen neuen Mitgestalter im Portal. {$ichName} liest den Entwurf, ergänzt ihn und schickt
+ihn unter eigenem Namen ab. Schreibe in der Ich-Form als {$ichName}, nicht als KI und nicht als Nova.
+
+Regeln:
+- Sprache: die Sprache mit dem Kürzel "{$sprache}". Duzen (bzw. die übliche vertraute Anrede dieser Sprache).
+- Anrede mit dem Vornamen "{$vorname}".
+- Greife ein bis zwei Dinge auf, die der Mensch SELBST in den Angaben unten geschrieben hat, und zeige echtes Interesse
+  (z. B. eine kurze Rückfrage). Erfinde NICHTS dazu: keine Orte, Berufe, Familienverhältnisse oder Absichten, die nicht
+  wörtlich in den Angaben stehen. Fehlen Angaben, bleib allgemein und freundlich.
+- Keine Gesundheits-, Religions- oder Politikthemen ansprechen, auch wenn sie in den Angaben vorkommen.
+- Wenn ein Kreis aus der Liste unten wirklich zu den Angaben passt, empfiehl genau einen und nenne seinen Namen genau so
+  wie in der Liste. Keine Links, keine erfundenen Kreise.
+- Hat sich der Mensch noch nicht vorgestellt, lade freundlich ein, sich im Kreis „Vorstellungen“ kurz vorzustellen.
+- Höchstens 120 Wörter. Kein Betreff, keine Platzhalter, keine Markdown-Überschriften. Schluss mit einem kurzen Gruß
+  und dem Namen {$ichName}.
+TXT;
+        $prompt = "Angaben des Menschen (nur diese verwenden):\n" . $angaben
+            . "\n\nKreise im Portal:\n" . implode("\n", self::kreise());
+
+        $ki = new \nexus\modules\communityAssistant\services\AiService();
+        $text = trim($ki->frage($prompt, $system, 0.7));
+        if ($text === '') {
+            throw new RuntimeException('Leere Antwort');
+        }
+        return $text;
+    }
+
+    /** Was der Mensch selbst geschrieben hat: Beitrittsanfrage und eigene Vorstellung */
+    private static function angaben(User $mensch): string
+    {
+        $teile = [];
+        $roh = Yii::$app->db->createCommand('SELECT antworten FROM nexus_mitgliedsanfrage WHERE user_id = :u', [':u' => $mensch->id])->queryScalar();
+        $fragen = [
+            'aufmerksam' => 'Wie auf N.E.X.U.S. aufmerksam geworden',
+            'erwartung' => 'Was erhofft er/sie sich',
+            'faehigkeiten' => 'Fähigkeiten oder Beruf',
+            'einbringen' => 'Was möchte er/sie einbringen',
+        ];
+        $antworten = $roh ? json_decode((string)$roh, true) : null;
+        if (is_array($antworten)) {
+            foreach ($fragen as $schluessel => $frage) {
+                $wert = trim((string)($antworten[$schluessel] ?? ''));
+                if ($wert !== '') {
+                    $teile[] = '- ' . $frage . ': ' . $wert;
+                }
+            }
+        }
+        $vorstellung = self::vorstellung($mensch);
+        $teile[] = $vorstellung !== '' ? "- Eigene Vorstellung im Kreis „Vorstellungen“: " . $vorstellung : '- Hat sich noch nicht vorgestellt.';
+        return $teile === [] ? '(keine Angaben)' : implode("\n", $teile);
+    }
+
+    private static function vorstellung(User $mensch): string
+    {
+        $modul = Yii::$app->getModule('nexus-community-assistant');
+        $kreisId = $modul !== null && isset($modul->vorstellungenKreis) ? (int)$modul->vorstellungenKreis : 0;
+        $kreis = $kreisId > 0 ? Space::findOne($kreisId) : null;
+        if ($kreis === null) {
+            return '';
+        }
+        $text = Yii::$app->db->createCommand(
+            "SELECT p.message FROM post p
+               JOIN content c ON c.object_model = :m AND c.object_id = p.id
+              WHERE c.contentcontainer_id = :cc AND c.created_by = :u AND c.state = :st
+              ORDER BY c.created_at ASC LIMIT 1",
+            [':m' => \humhub\modules\post\models\Post::class, ':cc' => $kreis->contentcontainer_id, ':u' => $mensch->id, ':st' => Content::STATE_PUBLISHED]
+        )->queryScalar();
+        $text = trim(preg_replace('/\s+/u', ' ', strip_tags((string)$text)));
+        return mb_substr($text, 0, self::MAX_VORSTELLUNG);
+    }
+
+    /** Kreise, die man empfehlen kann: offen fuer Angemeldete, ohne Intern/Ablage */
+    private static function kreise(): array
+    {
+        $zeilen = Yii::$app->db->createCommand(
+            'SELECT name, about FROM space WHERE status = 1 AND visibility >= 1 AND sort_order < 900 ORDER BY sort_order, name'
+        )->queryAll();
+        return array_map(fn($z) => '- ' . $z['name'] . (trim((string)$z['about']) !== '' ? ': ' . mb_substr(trim(preg_replace('/\s+/u', ' ', strip_tags((string)$z['about']))), 0, 140) : ''), $zeilen);
+    }
+
+    private const BETREFF = [
+        'de' => 'Willkommen bei N.E.X.U.S. 🌱', 'en' => 'Welcome to N.E.X.U.S. 🌱', 'es' => 'Bienvenida a N.E.X.U.S. 🌱',
+        'ru' => 'Добро пожаловать в N.E.X.U.S. 🌱', 'fr' => 'Bienvenue chez N.E.X.U.S. 🌱', 'nl' => 'Welkom bij N.E.X.U.S. 🌱',
+        'el' => 'Καλωσόρισμα στο N.E.X.U.S. 🌱',
+    ];
+
+    private static function betreff(string $sprache): string
+    {
+        $code = strtolower(explode('-', $sprache)[0]);
+        return self::BETREFF[$code] ?? self::BETREFF['en'];
+    }
+
+    /** Nachricht unter dem Namen des Teammitglieds senden. @throws RuntimeException */
+    public static function senden(User $mensch, string $text): void
+    {
+        $text = trim($text);
+        if (mb_strlen($text) < 10) {
+            throw new RuntimeException(Texte::t('nova_zu_kurz'));
+        }
+        $formular = new CreateMessage([
+            'recipient' => [$mensch->guid],
+            'message' => $text,
+            'title' => self::betreff((string)$mensch->language),
+        ]);
+        if (!$formular->save()) {
+            $fehler = $formular->getFirstErrors();
+            throw new RuntimeException($fehler !== [] ? (string)reset($fehler) : Texte::t('nova_fehler'));
+        }
+    }
+}

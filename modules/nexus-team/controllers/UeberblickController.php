@@ -6,7 +6,10 @@ use humhub\components\access\ControllerAccess;
 use humhub\components\Controller;
 use nexus\modules\team\assets\TeamAsset;
 use nexus\modules\team\Module;
+use humhub\modules\user\models\User;
 use nexus\modules\team\services\Daten;
+use nexus\modules\team\services\NovaVorschlag;
+use Throwable;
 use nexus\modules\team\services\Texte;
 use Yii;
 use yii\web\ForbiddenHttpException;
@@ -22,7 +25,7 @@ class UeberblickController extends Controller
     {
         return [
             [ControllerAccess::RULE_LOGGED_IN_ONLY],
-            [ControllerAccess::RULE_POST => ['begruesst', 'zuruecknehmen', 'woche-begruesst']],
+            [ControllerAccess::RULE_POST => ['begruesst', 'zuruecknehmen', 'woche-begruesst', 'nova-vorschlag', 'nova-senden']],
         ];
     }
 
@@ -100,6 +103,48 @@ class UeberblickController extends Controller
         $woche = max(0, min(self::MAX_WOCHEN, (int)Yii::$app->request->post('woche')));
         Daten::markiereWocheBegruesst($woche, (int)Yii::$app->user->id);
         return $this->zurueck();
+    }
+
+    /** Nova formuliert einen Begruessungsvorschlag (nur auf Wunsch des Teammitglieds) -- Antwort als JSON */
+    public function actionNovaVorschlag()
+    {
+        $this->nurTeam();
+        Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        $mensch = $this->neuerMensch();
+        if (!NovaVorschlag::moeglich()) {
+            return ['ok' => false, 'fehler' => Texte::t('nova_fehler')];
+        }
+        try {
+            return ['ok' => true, 'text' => NovaVorschlag::vorschlag($mensch, Yii::$app->user->getIdentity())];
+        } catch (Throwable $e) {
+            Yii::error('nexus-team (Nova-Vorschlag): ' . $e->getMessage(), 'nexus-team');
+            return ['ok' => false, 'fehler' => Texte::t('nova_fehler')];
+        }
+    }
+
+    /** Begruessung unter dem eigenen Namen senden und den Menschen als begruesst eintragen -- Antwort als JSON */
+    public function actionNovaSenden()
+    {
+        $this->nurTeam();
+        Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        $mensch = $this->neuerMensch();
+        try {
+            NovaVorschlag::senden($mensch, (string)Yii::$app->request->post('text', ''));
+        } catch (Throwable $e) {
+            return ['ok' => false, 'fehler' => $e->getMessage()];
+        }
+        Daten::markiereBegruesst((int)$mensch->id, (int)Yii::$app->user->id);
+        $this->view->success(Texte::t('nova_gesendet_ok'));
+        return ['ok' => true];
+    }
+
+    private function neuerMensch(): User
+    {
+        $mensch = User::findOne(['id' => (int)Yii::$app->request->post('id'), 'status' => User::STATUS_ENABLED]);
+        if ($mensch === null) {
+            throw new NotFoundHttpException();
+        }
+        return $mensch;
     }
 
     /** Zurueck auf dieselbe Wochen-Ansicht, in der geklickt wurde. */

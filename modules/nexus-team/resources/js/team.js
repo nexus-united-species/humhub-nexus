@@ -59,3 +59,94 @@
         if (window.confirm(frage)) { weiter(); }
     }, true);
 })();
+
+/*
+ * Nova-Vorschlag fuer eine Begruessung (nur wenn das Teammitglied ihn anfordert): Vorschlag holen, im Textfeld
+ * bearbeiten, unter eigenem Namen senden. Die anderen Wege (Vorlage kopieren, selbst schreiben) bleiben daneben.
+ */
+(function () {
+    'use strict';
+    if (window.nexusTeamNova) { return; }
+    window.nexusTeamNova = true;
+
+    function csrf() {
+        var p = document.querySelector('meta[name="csrf-param"]');
+        var t = document.querySelector('meta[name="csrf-token"]');
+        return p && t ? [p.getAttribute('content'), t.getAttribute('content')] : null;
+    }
+
+    function senden(url, daten) {
+        var form = new FormData();
+        Object.keys(daten).forEach(function (k) { form.append(k, daten[k]); });
+        var c = csrf();
+        if (c) { form.append(c[0], c[1]); }
+        return fetch(url, { method: 'POST', body: form, credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+            .then(function (r) { if (!r.ok) { throw new Error('HTTP ' + r.status); } return r.json(); });
+    }
+
+    function meldung(box, text, fehler) {
+        var m = box.querySelector('.nx-tm-nova-meldung');
+        m.textContent = text || '';
+        m.classList.toggle('nx-tm-nova-fehler', !!fehler);
+    }
+
+    function sperren(box, an) {
+        box.querySelectorAll('button, textarea').forEach(function (el) { el.disabled = an; });
+    }
+
+    function vorschlag(box) {
+        meldung(box, box.getAttribute('data-laedt'), false);
+        sperren(box, true);
+        return senden(box.getAttribute('data-url-vorschlag'), { id: box.getAttribute('data-id') }).then(function (d) {
+            if (d.ok) {
+                box.querySelector('.nx-tm-nova-text').value = d.text;
+                meldung(box, '', false);
+            } else {
+                meldung(box, d.fehler || box.getAttribute('data-fehler'), true);
+            }
+        }, function () {
+            meldung(box, box.getAttribute('data-fehler'), true);
+        }).then(function () {
+            sperren(box, false);
+            box.querySelector('.nx-tm-nova-text').focus();
+        });
+    }
+
+    document.addEventListener('click', function (ev) {
+        var knopf = ev.target.closest('[data-nx-team-nova]');
+        if (knopf) {
+            var zeile = document.getElementById('nx-tm-nova-' + knopf.getAttribute('data-nx-team-nova'));
+            if (!zeile) { return; }
+            var oeffnen = zeile.hidden;
+            zeile.hidden = !oeffnen;
+            knopf.setAttribute('aria-expanded', oeffnen ? 'true' : 'false');
+            var box = zeile.querySelector('.nx-tm-nova');
+            if (oeffnen && box.querySelector('.nx-tm-nova-text').value.trim() === '') { vorschlag(box); }
+            return;
+        }
+        var b = ev.target.closest('.nx-tm-nova');
+        if (!b) { return; }
+        if (ev.target.closest('[data-nx-team-nova-neu]')) {
+            vorschlag(b);
+        } else if (ev.target.closest('[data-nx-team-nova-zu]')) {
+            var z = b.closest('.nx-tm-nova-zeile');
+            z.hidden = true;
+            var k = document.querySelector('[data-nx-team-nova="' + b.getAttribute('data-id') + '"]');
+            if (k) { k.setAttribute('aria-expanded', 'false'); k.focus(); }
+        } else if (ev.target.closest('[data-nx-team-nova-senden]')) {
+            var text = b.querySelector('.nx-tm-nova-text').value;
+            sperren(b, true);
+            senden(b.getAttribute('data-url-senden'), { id: b.getAttribute('data-id'), text: text }).then(function (d) {
+                if (d.ok) {
+                    window.location.reload();
+                } else {
+                    meldung(b, d.fehler || b.getAttribute('data-fehler'), true);
+                    sperren(b, false);
+                }
+            }, function () {
+                meldung(b, b.getAttribute('data-fehler'), true);
+                sperren(b, false);
+            });
+        }
+    });
+})();
