@@ -1,8 +1,8 @@
 {
     "id": "nexus-orientierung",
     "name": "N.E.X.U.S. Orientierung",
-    "description": "Leichter zurechtfinden: Zurueck aus den letzten Aktivitaeten an genau die Stelle, an der man war, und eine Seite mit allen Beitraegen und Kommentaren einer Person.",
+    "description": "Leichter zurechtfinden: Zurueck aus den letzten Aktivitaeten an genau die Stelle, an der man war, eine Seite mit allen Beitraegen und Kommentaren einer Person und aufklappbare Kategorien in grossen Linklisten.",
     "keywords": ["nexus", "orientierung", "barrierearm", "zurueck", "profil", "kommentare"],
-    "version": "1.2.0",
+    "version": "1.3.0",
     "humhub": { "minVersion": "1.18" }
 }

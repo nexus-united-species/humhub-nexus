@@ -55,6 +55,15 @@ class Events
         } catch (Throwable $e) {
             Yii::error('nexus-orientierung (Dateibereich): ' . $e->getMessage(), 'nexus-orientierung');
         }
+
+        // Linkliste: grosse Sammlungen mit zugeklappten Kategorien statt allem auf einer Seite (Begruendung im Controller)
+        try {
+            if (Yii::$app->hasModule('linklist') && Yii::$app->getModule('linklist') !== null) {
+                Yii::$app->getModule('linklist')->controllerMap['linklist'] = controllers\LinklisteController::class;
+            }
+        } catch (Throwable $e) {
+            Yii::error('nexus-orientierung (Linkliste): ' . $e->getMessage(), 'nexus-orientierung');
+        }
     }
 
     public static function onLayoutAddonInit($event): void

@@ -26,3 +26,21 @@
    im Kasten (overflow) dadurch nie als sichtbar gemeldet -- es blieb bei den ersten Eintraegen.
    Mit etwas Hoehe greift das Nachladen wieder (im Portal geprueft 11.11.2026: 30 -> 40 -> 50 -> 60). */
 #activity-box-content .stream-end { min-height: 10px; }
+
+/* Linkliste mit zugeklappten Kategorien (grosse Sammlungen, controllers/LinklisteController) */
+.nx-ll-leiste { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.nx-ll-tipp { color: var(--bs-secondary-color, #6c757d); }
+.nx-ll-alle { display: flex; gap: .5rem; flex-wrap: wrap; }
+.nx-ll .panel-linklist-category .linklist-category-title.nx-ll-kopf { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap;
+    background: none; border: 0; padding: .35rem 0; margin: 0; text-align: left; color: inherit; font: inherit; font-weight: 600;
+    cursor: pointer; min-height: 44px; }
+.nx-ll-kopf:focus-visible { outline: 3px solid #D4AF37; outline-offset: 2px; border-radius: 4px; }
+.nx-ll-pfeil { display: inline-block; width: .6em; height: .6em; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg); transition: transform .15s; flex: 0 0 auto; }
+.nx-ll-offen .nx-ll-pfeil { transform: rotate(45deg); }
+.nx-ll-zahl { font-weight: 400; font-size: .9em; color: var(--bs-secondary-color, #6c757d); }
+.nx-ll-beschreibung { margin: .25rem 0 0; }
+.nx-ll .panel-linklist-category .panel-heading { padding-bottom: .35rem; }
+.nx-ll-hinweis { margin: 0; color: var(--bs-secondary-color, #6c757d); }
+.nx-ll-fehler { color: var(--bs-danger, #b02a37); }
+@media (prefers-reduced-motion: reduce) { .nx-ll-pfeil { transition: none; } }

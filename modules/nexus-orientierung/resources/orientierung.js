@@ -190,3 +190,94 @@
         wiederherstellen();
     }
 })();
+
+/*
+ * Linkliste mit zugeklappten Kategorien (controllers/LinklisteController): Antippen einer Kategorie laedt ihre Links
+ * nach. Welche Kategorien offen waren, merkt sich nur der Browser-Tab -- nach "Link hinzufuegen" oder Zurueck sind
+ * sie wieder offen.
+ */
+(function () {
+    if (window.nexusLinkliste) { return; }
+    window.nexusLinkliste = true;
+
+    function liste(el) { return el.closest('.nx-ll'); }
+    function schluessel(l) { return 'nexus-linkliste-offen-' + l.getAttribute('data-nx-ll-schluessel'); }
+
+    function offeneMerken(l) {
+        try {
+            var ids = [];
+            l.querySelectorAll('.nx-ll-kopf[aria-expanded="true"]').forEach(function (k) {
+                ids.push(k.closest('.nx-ll-kategorie').getAttribute('data-id'));
+            });
+            sessionStorage.setItem(schluessel(l), JSON.stringify(ids));
+        } catch (e) { /* ohne sessionStorage: nichts merken */ }
+    }
+
+    function laden(inhalt, l) {
+        if (inhalt.getAttribute('data-nx-ll-geladen') === '1' || inhalt.getAttribute('data-nx-ll-laeuft') === '1') {
+            return Promise.resolve();
+        }
+        inhalt.setAttribute('data-nx-ll-laeuft', '1');
+        inhalt.innerHTML = '<p class="nx-ll-hinweis">' + l.getAttribute('data-nx-ll-laden') + '</p>';
+        return Promise.resolve(jQuery.ajax({ url: inhalt.getAttribute('data-nx-ll-url'), dataType: 'html' })).then(function (html) {
+            jQuery(inhalt).html(html);
+            inhalt.setAttribute('data-nx-ll-geladen', '1');
+            try { humhub.require('ui.additions').applyTo(inhalt); } catch (e) { /* Zusatzfunktionen fehlen: Links gehen trotzdem */ }
+        }, function () {
+            var p = document.createElement('p');
+            p.className = 'nx-ll-hinweis nx-ll-fehler';
+            p.textContent = l.getAttribute('data-nx-ll-fehler');
+            inhalt.innerHTML = '';
+            inhalt.appendChild(p);
+        }).then(function () { inhalt.removeAttribute('data-nx-ll-laeuft'); });
+    }
+
+    function setzen(kopf, offen, merken) {
+        var kat = kopf.closest('.nx-ll-kategorie');
+        var inhalt = kat.querySelector('.nx-ll-inhalt');
+        var l = liste(kopf);
+        kopf.setAttribute('aria-expanded', offen ? 'true' : 'false');
+        kat.classList.toggle('nx-ll-offen', offen);
+        inhalt.hidden = !offen;
+        if (merken) { offeneMerken(l); }
+        return offen ? laden(inhalt, l) : Promise.resolve();
+    }
+
+    document.addEventListener('click', function (e) {
+        var kopf = e.target.closest ? e.target.closest('.nx-ll-kopf') : null;
+        if (kopf) {
+            var inhalt = kopf.closest('.nx-ll-kategorie').querySelector('.nx-ll-inhalt');
+            // Nach einem Ladefehler oeffnet erneutes Antippen nicht nur, sondern laedt neu
+            setzen(kopf, kopf.getAttribute('aria-expanded') !== 'true' || inhalt.querySelector('.nx-ll-fehler') !== null, true);
+            return;
+        }
+        var alle = e.target.closest ? e.target.closest('[data-nx-ll-alle]') : null;
+        if (alle) {
+            var l = liste(alle);
+            var auf = alle.getAttribute('data-nx-ll-alle') === 'auf';
+            var koepfe = Array.prototype.slice.call(l.querySelectorAll('.nx-ll-kopf'));
+            // Nacheinander laden, damit der Server nicht 50 Anfragen auf einmal bekommt
+            koepfe.reduce(function (kette, k) {
+                return kette.then(function () { return setzen(k, auf, false); });
+            }, Promise.resolve()).then(function () { offeneMerken(l); });
+        }
+    });
+
+    function wiederherstellen() {
+        document.querySelectorAll('.nx-ll:not([data-nx-ll-bereit])').forEach(function (l) {
+            l.setAttribute('data-nx-ll-bereit', '1');
+            var ids = [];
+            try { ids = JSON.parse(sessionStorage.getItem(schluessel(l)) || '[]'); } catch (e) { ids = []; }
+            ids.forEach(function (id) {
+                var k = l.querySelector('.nx-ll-kategorie[data-id="' + String(id).replace(/[^0-9]/g, '') + '"] .nx-ll-kopf');
+                if (k) { setzen(k, true, false); }
+            });
+        });
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', wiederherstellen);
+    } else {
+        wiederherstellen();
+    }
+    jQuery(document).on('humhub:ready', wiederherstellen);
+})();
