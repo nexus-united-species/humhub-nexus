@@ -13,6 +13,7 @@ use humhub\components\ActiveRecord;
  * @property int $betrag Cent
  * @property string $waehrung
  * @property string $quelle kofi|stripe|ueberweisung|bar|sonstiges|start
+ * @property string|null $ausgenommen Grund, wenn der Eingang nicht zur Finanzierung zaehlt (z. B. Kalender-Verkauf)
  * @property int|null $zweck_kachel_id
  * @property string|null $referenz
  * @property string|null $notiz

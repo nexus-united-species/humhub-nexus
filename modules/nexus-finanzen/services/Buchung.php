@@ -90,6 +90,34 @@ class Buchung
 " . self::link());
     }
 
+    /**
+     * Eingang aus der Finanzierung herausnehmen (Grund, z. B. „Kalender-Verkauf“) oder wieder mitzaehlen ($grund null).
+     * Geht auch fuer Ko-fi und Stripe -- die werden nicht geloescht, weil der Abgleich sie neu buchen wuerde.
+     */
+    public static function eingangAusnehmen(User $ich, Eingang $e, ?string $grund): void
+    {
+        self::pruefe($ich);
+        $grund = $grund !== null ? mb_substr(trim($grund), 0, 60) : null;
+        if ($grund === '') {
+            $grund = null;
+        }
+        if ($grund !== null && $e->ausgenommen === null && $e->zweck_kachel_id === null && (new Stand())->topf() - (int)$e->betrag < 0) {
+            throw new RuntimeException('Dieses Geld ist schon verteilt – erst die Verteilung prüfen.');
+        }
+        $t = Yii::$app->db->beginTransaction();
+        try {
+            if ($grund !== null) {
+                Zuweisung::deleteAll(['eingang_id' => $e->id]);
+            }
+            $e->updateAttributes(['ausgenommen' => $grund]);
+            $t->commit();
+            Balken::veraltet();
+        } catch (\Throwable $x) {
+            $t->rollBack();
+            throw $x;
+        }
+    }
+
     public static function eingangLoeschen(User $ich, Eingang $e): void
     {
         self::pruefe($ich);

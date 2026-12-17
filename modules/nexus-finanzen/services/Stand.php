@@ -75,7 +75,7 @@ class Stand
                 $this->vorgestrecktMonat[(int)$r['kachel_id']][$r['m']] = (int)$r['s'];
             }
         }
-        foreach ($db->createCommand('SELECT waehrung, zweck_kachel_id IS NULL frei, LEFT(datum, 7) m, SUM(betrag) s, COUNT(*) n FROM nexus_fin_eingang GROUP BY waehrung, frei, m')->queryAll() as $r) {
+        foreach ($db->createCommand('SELECT waehrung, zweck_kachel_id IS NULL frei, LEFT(datum, 7) m, SUM(betrag) s, COUNT(*) n FROM nexus_fin_eingang WHERE ausgenommen IS NULL GROUP BY waehrung, frei, m')->queryAll() as $r) {
             if ($r['waehrung'] !== 'EUR') {
                 $this->fremdwaehrung += (int)$r['n'];
                 continue;

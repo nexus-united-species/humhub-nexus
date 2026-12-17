@@ -115,3 +115,6 @@
 .nx-fin .nx-fin-cta-knopf:focus-visible { outline: 2px solid #14213d; outline-offset: 2px; }
 @media (max-width: 575px) { .nx-fin .nx-fin-cta-knopf { width: 100%; box-sizing: border-box; text-align: center; } }
 @media (prefers-reduced-motion: reduce) { .nx-fin .nx-fin-cta-knopf { transition: none; } }
+
+/* Eingang, der nicht zur Finanzierung zaehlt (z. B. Kalender-Verkauf) */
+.nx-fin tr.nx-fin-ausgenommen td { opacity: .65; }

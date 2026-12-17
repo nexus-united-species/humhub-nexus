@@ -125,13 +125,23 @@ $quellen = ['ueberweisung' => 'Überweisung', 'stripe' => 'Stripe (direkt, nicht
             <thead><tr><th>Datum</th><th>Betrag</th><th>Quelle</th><th>Zweck</th><th>Referenz / Notiz</th><th></th></tr></thead>
             <tbody>
             <?php foreach ($eingaenge as $e) : ?>
-                <tr>
+                <tr<?= $e->ausgenommen !== null ? ' class="nx-fin-ausgenommen"' : '' ?>>
                     <td><?= Html::encode(Yii::$app->formatter->asDate($e->datum)) ?></td>
                     <td><?= $e->waehrung === 'EUR' ? Html::encode(Geld::zeigen((int)$e->betrag, true)) : Html::encode(number_format($e->betrag / 100, 2, ',', '.') . ' ' . $e->waehrung) . ' ⚠️' ?></td>
                     <td><?= Html::encode($e->quelle === 'kofi' ? 'Ko-fi' : ($quellen[$e->quelle] ?? $e->quelle)) ?></td>
                     <td><?= Html::encode($e->zweck?->titel ?? 'frei') ?></td>
-                    <td class="nx-fin-leise"><?= Html::encode(trim(($e->referenz ?? '') . ' ' . ($e->notiz ?? ''))) ?></td>
-                    <td><?= $e->quelle !== 'kofi' ? $knopf('eingang-loeschen', ['id' => $e->id], '×', 'btn btn-link btn-sm', 'Diesen Eingang löschen?') : '' ?></td>
+                    <td class="nx-fin-leise"><?php if ($e->ausgenommen !== null) : ?><strong>🗓 <?= Html::encode($e->ausgenommen) ?> – zählt nicht zur Finanzierung.</strong> <?php endif; ?><?= Html::encode(trim(($e->referenz ?? '') . ' ' . ($e->notiz ?? ''))) ?></td>
+                    <td style="white-space:nowrap">
+                        <?php if ($e->ausgenommen === null) : ?>
+                            <?= Html::beginForm(Url::to(['eingang-ausnehmen', 'id' => $e->id]), 'post', ['style' => 'display:inline', 'data-bestaetigen' => 'Diesen Eingang als Kalender-Verkauf aus der Finanzierung herausnehmen? Er bleibt hier sichtbar und lässt sich jederzeit wieder mitzählen.']) ?>
+                                <?= Html::hiddenInput('monat', $monat) . Html::hiddenInput('grund', 'Kalender-Verkauf') ?>
+                                <button type="submit" class="btn btn-link btn-sm" title="Als Kalender-Verkauf herausnehmen">🗓</button>
+                            <?= Html::endForm() ?>
+                        <?php else : ?>
+                            <?= $knopf('eingang-ausnehmen', ['id' => $e->id], 'wieder mitzählen', 'btn btn-link btn-sm') ?>
+                        <?php endif; ?>
+                        <?= $e->quelle !== 'kofi' && ($e->stripe_id ?? '') === '' ? $knopf('eingang-loeschen', ['id' => $e->id], '×', 'btn btn-link btn-sm', 'Diesen Eingang löschen?') : '' ?>
+                    </td>
                 </tr>
             <?php endforeach; ?>
             </tbody>

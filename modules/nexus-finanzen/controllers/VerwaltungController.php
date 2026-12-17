@@ -32,7 +32,7 @@ class VerwaltungController extends Controller
     {
         return [
             [ControllerAccess::RULE_LOGGED_IN_ONLY],
-            [ControllerAccess::RULE_POST => ['kachel-speichern', 'kachel-loeschen', 'eingang', 'eingang-loeschen', 'vorschlagen',
+            [ControllerAccess::RULE_POST => ['kachel-speichern', 'kachel-loeschen', 'eingang', 'eingang-loeschen', 'eingang-ausnehmen', 'vorschlagen',
                 'bestaetigen', 'verwerfen', 'ausgabe', 'ausgabe-aendern', 'ausgabe-freigeben', 'ausgabe-loeschen', 'rueckblick', 'einstellungen-speichern', 'stripe-abgleichen']],
         ];
     }
@@ -124,6 +124,14 @@ class VerwaltungController extends Controller
             Buchung::eingang($this->ich(), (string)$r->post('datum'), $betrag, (string)$r->post('quelle'),
                 (int)$r->post('zweck') ?: null, (string)$r->post('referenz'), (string)$r->post('notiz'));
         }, 'Eingang erfasst ✓', '#eingaenge');
+    }
+
+    public function actionEingangAusnehmen(int $id)
+    {
+        $e = Eingang::findOne($id) ?? throw new NotFoundHttpException();
+        $grund = Yii::$app->request->post('grund');
+        return $this->versuche(fn() => Buchung::eingangAusnehmen($this->ich(), $e, $grund === null ? null : (string)$grund),
+            $grund === null ? 'Eingang zählt wieder mit.' : 'Eingang zählt nicht mehr zur Finanzierung.', '#eingaenge');
     }
 
     public function actionEingangLoeschen(int $id)
