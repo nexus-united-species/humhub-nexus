@@ -28,8 +28,8 @@ use nexus\modules\projekte\services\Uebersetzen;
 
         <?php if ($ausschreibbar !== [] || $leitbar !== []) : ?>
             <div class="nx-mg-neu">
-                <span>✏️ <?= Html::encode(Texte::t('mg_team_neu_hilfe')) ?></span>
                 <?php if ($leitbar !== []) : ?>
+                    <span>✏️ <?= Html::encode(Texte::t('mg_team_neu_hilfe')) ?></span>
                     <form class="nx-mg-neu-zeile" method="get" data-nx-mg-neu>
                         <label for="nx-mg-neu-aufgabe"><?= Html::encode(Texte::t('mg_aufgabe_neu_fuer')) ?></label>
                         <select id="nx-mg-neu-aufgabe" class="form-control form-control-sm" data-nx-mg-neu-kreis>
