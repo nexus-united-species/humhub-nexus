@@ -38,6 +38,7 @@ class MitgestaltenController extends Controller
             'teams' => Mitgestalten::sichtbareTeams($ich),
             'meineAnzahl' => MeineAufgaben::anzahl($ich),
             'ausschreibbar' => $this->ausschreibbareKreise($ich),
+            'leitbar' => array_values(array_filter(Mitgestalten::sichtbareTeams($ich), fn($t) => Teams::darfLeiten($t, $ich))),
         ]);
     }
 

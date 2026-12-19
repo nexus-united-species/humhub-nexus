@@ -9,6 +9,7 @@
  * @var $teams nexus\modules\projekte\models\Team[]
  * @var $meineAnzahl int
  * @var $ausschreibbar humhub\modules\space\models\Space[]
+ * @var $leitbar nexus\modules\projekte\models\Team[] Teams, die der Mensch leitet (Knopf "Aufgabe hinzufuegen")
  */
 
 use humhub\helpers\Html;
@@ -25,19 +26,32 @@ use nexus\modules\projekte\services\Uebersetzen;
         <h1 class="nx-mg-titel"><?= Html::encode(Texte::t('mg_titel')) ?></h1>
         <p class="nx-mg-einleitung"><?= Html::encode(Texte::t('mg_einleitung')) ?></p>
 
-        <?php if ($ausschreibbar !== []) : ?>
-            <form class="nx-mg-neu" method="get" data-nx-mg-neu>
+        <?php if ($ausschreibbar !== [] || $leitbar !== []) : ?>
+            <div class="nx-mg-neu">
                 <span>✏️ <?= Html::encode(Texte::t('mg_team_neu_hilfe')) ?></span>
-                <span class="nx-mg-neu-zeile">
-                    <label for="nx-mg-neu-kreis"><?= Html::encode(Texte::t('mg_team_neu')) ?> <?= Html::encode(Texte::t('mg_team_neu_in')) ?></label>
-                    <select id="nx-mg-neu-kreis" class="form-control form-control-sm" data-nx-mg-neu-kreis>
-                        <?php foreach ($ausschreibbar as $kreis) : ?>
-                            <option value="<?= Html::encode($kreis->createUrl('/nexus-projekte/team/formular')) ?>"><?= Html::encode($kreis->name) ?></option>
-                        <?php endforeach; ?>
-                    </select>
-                    <button type="submit" class="btn btn-light btn-sm"><i class="fa fa-plus"></i> <?= Html::encode(Texte::t('mg_team_neu')) ?></button>
-                </span>
-            </form>
+                <?php if ($leitbar !== []) : ?>
+                    <form class="nx-mg-neu-zeile" method="get" data-nx-mg-neu>
+                        <label for="nx-mg-neu-aufgabe"><?= Html::encode(Texte::t('mg_aufgabe_neu_fuer')) ?></label>
+                        <select id="nx-mg-neu-aufgabe" class="form-control form-control-sm" data-nx-mg-neu-kreis>
+                            <?php foreach ($leitbar as $t) : ?>
+                                <option value="<?= Html::encode($t->url('formular', ['neueAufgabe' => 1]) . '#nx-neue-aufgabe') ?>"><?= Html::encode(Uebersetzen::team($t, 'titel') . ' – ' . ($t->kreis->name ?? '')) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                        <button type="submit" class="btn btn-primary btn-sm"><i class="fa fa-plus"></i> <?= Html::encode(Texte::t('mg_aufgabe_neu')) ?></button>
+                    </form>
+                <?php endif; ?>
+                <?php if ($ausschreibbar !== []) : ?>
+                    <form class="nx-mg-neu-zeile" method="get" data-nx-mg-neu>
+                        <label for="nx-mg-neu-kreis"><?= Html::encode(Texte::t('mg_team_neu')) ?> <?= Html::encode(Texte::t('mg_team_neu_in')) ?></label>
+                        <select id="nx-mg-neu-kreis" class="form-control form-control-sm" data-nx-mg-neu-kreis>
+                            <?php foreach ($ausschreibbar as $kreis) : ?>
+                                <option value="<?= Html::encode($kreis->createUrl('/nexus-projekte/team/formular')) ?>"><?= Html::encode($kreis->name) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                        <button type="submit" class="btn btn-light btn-sm"><i class="fa fa-plus"></i> <?= Html::encode(Texte::t('mg_team_neu')) ?></button>
+                    </form>
+                <?php endif; ?>
+            </div>
         <?php endif; ?>
 
         <section class="nx-mg-gaben" aria-labelledby="nx-mg-gaben-titel">

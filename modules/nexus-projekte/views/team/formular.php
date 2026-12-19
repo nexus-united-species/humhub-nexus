@@ -61,9 +61,12 @@ for ($i = 0; $i < $leer && count($zeilen) < TeamAufgabe::MAX; $i++) {
             <h2 class="nx-pj-abschnitt"><?= Html::encode(Texte::t('team_aufgaben')) ?></h2>
             <p class="nx-pj-leise"><?= Html::encode(Texte::t('team_aufgaben_hilfe')) ?></p>
             <p class="nx-pj-leise"><?= Html::encode(Texte::t('mg_formular_hilfe')) ?></p>
-            <?php foreach ($zeilen as $i => $z) : ?>
-                <?php $typen = array_values((array)($z['archetypen'] ?? [])); ?>
-                <div class="nx-mg-aufgabe-block">
+            <?php $ersteLeere = null;
+            foreach ($zeilen as $i => $z) : ?>
+                <?php $typen = array_values((array)($z['archetypen'] ?? []));
+                $istErsteLeere = $ersteLeere === null && (int)($z['id'] ?? 0) === 0 && trim((string)($z['titel'] ?? '')) === '';
+                if ($istErsteLeere) { $ersteLeere = $i; } ?>
+                <div class="nx-mg-aufgabe-block<?= $istErsteLeere ? ' nx-mg-neue-aufgabe' : '' ?>"<?= $istErsteLeere ? ' id="nx-neue-aufgabe"' : '' ?>>
                 <div class="nx-pj-team-zeile">
                     <input type="hidden" name="aufgaben[<?= $i ?>][id]" value="<?= (int)($z['id'] ?? 0) ?>">
                     <input class="form-control nx-pj-team-titel" name="aufgaben[<?= $i ?>][titel]" maxlength="190" value="<?= Html::encode((string)($z['titel'] ?? '')) ?>"
@@ -108,3 +111,16 @@ for ($i = 0; $i < $leer && count($zeilen) < TeamAufgabe::MAX; $i++) {
         <?php endif; ?>
     </div>
 </div>
+<?php
+// Von "Aufgabe hinzufuegen" (Mitgestalten): zur ersten leeren Zeile, Titel-Feld bereit zum Tippen
+if (Yii::$app->request->get('neueAufgabe') && !Yii::$app->request->isPost) {
+    $this->registerJs(<<<'JS'
+(function () {
+    var block = document.getElementById('nx-neue-aufgabe');
+    if (!block) { return; }
+    block.scrollIntoView({ block: 'center' });
+    var feld = block.querySelector('.nx-pj-team-titel');
+    if (feld) { feld.focus({ preventScroll: true }); }
+})();
+JS);
+}

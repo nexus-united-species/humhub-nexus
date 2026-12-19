@@ -51,7 +51,9 @@ class TexteMitgestalten
             'mg_bearbeiten' => 'Bearbeiten',
             'mg_team_neu' => 'Neues Team ausschreiben',
             'mg_team_neu_in' => 'im Kreis',
-            'mg_team_neu_hilfe' => 'Aufgaben ändern oder neu dazuschreiben: auf der Karte auf ✏️ „Bearbeiten“. Ein ganz neues Team legst du hier an.',
+            'mg_team_neu_hilfe' => 'Neue Aufgabe: Team wählen und auf „Aufgabe hinzufügen“ klicken. Ändern geht mit ✏️ auf der Karte. Ein ganz neues Team legst du unten an.',
+            'mg_aufgabe_neu_fuer' => 'Neue Aufgabe für das Team',
+            'mg_aufgabe_neu' => 'Aufgabe hinzufügen',
         ],
         'en' => [
             'mg_menue' => 'Co-create',
@@ -96,7 +98,9 @@ class TexteMitgestalten
             'mg_bearbeiten' => 'Edit',
             'mg_team_neu' => 'Set up a new team',
             'mg_team_neu_in' => 'in circle',
-            'mg_team_neu_hilfe' => 'To change tasks or add new ones: click ✏️ “Edit” on the card. You set up a completely new team here.',
+            'mg_team_neu_hilfe' => 'New task: choose the team and click “Add task”. To change one, click ✏️ on the card. You set up a completely new team below.',
+            'mg_aufgabe_neu_fuer' => 'New task for the team',
+            'mg_aufgabe_neu' => 'Add task',
         ],
         'es' => [
             'mg_menue' => 'Cocrear',
@@ -141,7 +145,9 @@ class TexteMitgestalten
             'mg_bearbeiten' => 'Editar',
             'mg_team_neu' => 'Crear un equipo nuevo',
             'mg_team_neu_in' => 'en el círculo',
-            'mg_team_neu_hilfe' => 'Para cambiar tareas o añadir nuevas: pulsa ✏️ «Editar» en la tarjeta. Aquí creas un equipo completamente nuevo.',
+            'mg_team_neu_hilfe' => 'Nueva tarea: elige el equipo y pulsa «Añadir tarea». Para cambiarla, pulsa ✏️ en la tarjeta. Un equipo completamente nuevo lo creas abajo.',
+            'mg_aufgabe_neu_fuer' => 'Nueva tarea para el equipo',
+            'mg_aufgabe_neu' => 'Añadir tarea',
         ],
         'ru' => [
             'mg_menue' => 'Участвовать',
@@ -186,7 +192,9 @@ class TexteMitgestalten
             'mg_bearbeiten' => 'Изменить',
             'mg_team_neu' => 'Создать новую команду',
             'mg_team_neu_in' => 'в круге',
-            'mg_team_neu_hilfe' => 'Изменить задачи или добавить новые: нажмите ✏️ «Изменить» на карточке. Совсем новую команду создают здесь.',
+            'mg_team_neu_hilfe' => 'Новая задача: выберите команду и нажмите «Добавить задачу». Изменить можно через ✏️ на карточке. Совсем новую команду создают ниже.',
+            'mg_aufgabe_neu_fuer' => 'Новая задача для команды',
+            'mg_aufgabe_neu' => 'Добавить задачу',
         ],
         'fr' => [
             'mg_menue' => 'Co-créer',
@@ -231,7 +239,9 @@ class TexteMitgestalten
             'mg_bearbeiten' => 'Modifier',
             'mg_team_neu' => 'Créer une nouvelle équipe',
             'mg_team_neu_in' => 'dans le cercle',
-            'mg_team_neu_hilfe' => 'Pour modifier des tâches ou en ajouter : clique sur ✏️ « Modifier » sur la carte. Une toute nouvelle équipe se crée ici.',
+            'mg_team_neu_hilfe' => 'Nouvelle tâche : choisis l’équipe et clique sur « Ajouter une tâche ». Pour modifier, clique sur ✏️ sur la carte. Une toute nouvelle équipe se crée plus bas.',
+            'mg_aufgabe_neu_fuer' => 'Nouvelle tâche pour l’équipe',
+            'mg_aufgabe_neu' => 'Ajouter une tâche',
         ],
         'nl' => [
             'mg_menue' => 'Meedoen',
@@ -276,7 +286,9 @@ class TexteMitgestalten
             'mg_bearbeiten' => 'Bewerken',
             'mg_team_neu' => 'Nieuw team opzetten',
             'mg_team_neu_in' => 'in de kring',
-            'mg_team_neu_hilfe' => 'Taken wijzigen of toevoegen: klik op de kaart op ✏️ ‘Bewerken’. Een helemaal nieuw team zet je hier op.',
+            'mg_team_neu_hilfe' => 'Nieuwe taak: kies het team en klik op ‘Taak toevoegen’. Wijzigen gaat met ✏️ op de kaart. Een helemaal nieuw team zet je hieronder op.',
+            'mg_aufgabe_neu_fuer' => 'Nieuwe taak voor het team',
+            'mg_aufgabe_neu' => 'Taak toevoegen',
         ],
         'el' => [
             'mg_menue' => 'Συνδημιουργία',
@@ -321,7 +333,9 @@ class TexteMitgestalten
             'mg_bearbeiten' => 'Επεξεργασία',
             'mg_team_neu' => 'Δημιουργία νέας ομάδας',
             'mg_team_neu_in' => 'στον κύκλο',
-            'mg_team_neu_hilfe' => 'Για αλλαγή ή προσθήκη εργασιών: πάτα ✏️ «Επεξεργασία» στην κάρτα. Μια εντελώς νέα ομάδα τη δημιουργείς εδώ.',
+            'mg_team_neu_hilfe' => 'Νέα εργασία: διάλεξε την ομάδα και πάτα «Προσθήκη εργασίας». Για αλλαγή, πάτα ✏️ στην κάρτα. Μια εντελώς νέα ομάδα τη δημιουργείς παρακάτω.',
+            'mg_aufgabe_neu_fuer' => 'Νέα εργασία για την ομάδα',
+            'mg_aufgabe_neu' => 'Προσθήκη εργασίας',
         ],
     ];
 }
