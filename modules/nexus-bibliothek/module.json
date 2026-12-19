@@ -3,6 +3,6 @@
     "name": "N.E.X.U.S. Bibliothek",
     "description": "Macht die Linkliste eines Kreises als eigene Seite oben in der Navigation fuer alle Angemeldeten lesbar -- ohne dem Kreis beitreten zu muessen. Gepflegt wird weiter im Kreis.",
     "keywords": ["nexus", "bibliothek", "linkliste", "links"],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "humhub": { "minVersion": "1.18" }
 }

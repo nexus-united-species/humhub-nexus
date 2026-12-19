@@ -27,6 +27,8 @@ class Texte
             'll_fehler' => 'Konnte nicht geladen werden. Bitte noch einmal antippen.',
             'll_links' => '{n} Links',
             'll_ein_link' => '1 Link',
+            'll_allgemein' => 'Allgemein',
+            'll_rubriken' => '{n} Rubriken',
         ],
         'en' => [
             'menue' => 'Posts & comments',
@@ -47,6 +49,8 @@ class Texte
             'll_fehler' => 'Could not be loaded. Please tap again.',
             'll_links' => '{n} links',
             'll_ein_link' => '1 link',
+            'll_allgemein' => 'General',
+            'll_rubriken' => '{n} sections',
         ],
         'es' => [
             'menue' => 'Publicaciones y comentarios',
@@ -67,6 +71,8 @@ class Texte
             'll_fehler' => 'No se pudo cargar. Vuelve a tocar, por favor.',
             'll_links' => '{n} enlaces',
             'll_ein_link' => '1 enlace',
+            'll_allgemein' => 'General',
+            'll_rubriken' => '{n} secciones',
         ],
         'ru' => [
             'menue' => 'Публикации и комментарии',
@@ -87,6 +93,8 @@ class Texte
             'll_fehler' => 'Не удалось загрузить. Нажми ещё раз.',
             'll_links' => 'Ссылок: {n}',
             'll_ein_link' => '1 ссылка',
+            'll_allgemein' => 'Общее',
+            'll_rubriken' => 'Разделов: {n}',
         ],
         'fr' => [
             'menue' => 'Publications et commentaires',
@@ -107,6 +115,8 @@ class Texte
             'll_fehler' => 'Impossible de charger. Touche à nouveau, s’il te plaît.',
             'll_links' => '{n} liens',
             'll_ein_link' => '1 lien',
+            'll_allgemein' => 'Général',
+            'll_rubriken' => '{n} rubriques',
         ],
         'nl' => [
             'menue' => 'Berichten & reacties',
@@ -127,6 +137,8 @@ class Texte
             'll_fehler' => 'Kon niet worden geladen. Tik nog een keer.',
             'll_links' => '{n} links',
             'll_ein_link' => '1 link',
+            'll_allgemein' => 'Algemeen',
+            'll_rubriken' => '{n} rubrieken',
         ],
         'el' => [
             'menue' => 'Αναρτήσεις & σχόλια',
@@ -147,6 +159,8 @@ class Texte
             'll_fehler' => 'Δεν ήταν δυνατή η φόρτωση. Πάτησε ξανά.',
             'll_links' => '{n} σύνδεσμοι',
             'll_ein_link' => '1 σύνδεσμος',
+            'll_allgemein' => 'Γενικά',
+            'll_rubriken' => '{n} ενότητες',
         ],
     ];
 

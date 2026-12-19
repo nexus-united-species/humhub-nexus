@@ -214,7 +214,9 @@
     }
 
     function laden(inhalt, l) {
-        if (inhalt.getAttribute('data-nx-ll-geladen') === '1' || inhalt.getAttribute('data-nx-ll-laeuft') === '1') {
+        // Hauptthema: die Unterrubriken stehen schon da, es gibt nichts zu laden
+        if (!inhalt.hasAttribute('data-nx-ll-url') || inhalt.getAttribute('data-nx-ll-geladen') === '1'
+            || inhalt.getAttribute('data-nx-ll-laeuft') === '1') {
             return Promise.resolve();
         }
         inhalt.setAttribute('data-nx-ll-laeuft', '1');
@@ -232,9 +234,17 @@
         }).then(function () { inhalt.removeAttribute('data-nx-ll-laeuft'); });
     }
 
+    // Nur der eigene Inhalt -- ein Hauptthema enthaelt die Inhalte seiner Unterrubriken
+    function eigenerInhalt(kat) {
+        for (var i = 0; i < kat.children.length; i++) {
+            if (kat.children[i].classList.contains('nx-ll-inhalt')) { return kat.children[i]; }
+        }
+        return null;
+    }
+
     function setzen(kopf, offen, merken) {
         var kat = kopf.closest('.nx-ll-kategorie');
-        var inhalt = kat.querySelector('.nx-ll-inhalt');
+        var inhalt = eigenerInhalt(kat);
         var l = liste(kopf);
         kopf.setAttribute('aria-expanded', offen ? 'true' : 'false');
         kat.classList.toggle('nx-ll-offen', offen);
@@ -246,7 +256,7 @@
     document.addEventListener('click', function (e) {
         var kopf = e.target.closest ? e.target.closest('.nx-ll-kopf') : null;
         if (kopf) {
-            var inhalt = kopf.closest('.nx-ll-kategorie').querySelector('.nx-ll-inhalt');
+            var inhalt = eigenerInhalt(kopf.closest('.nx-ll-kategorie'));
             // Nach einem Ladefehler oeffnet erneutes Antippen nicht nur, sondern laedt neu
             setzen(kopf, kopf.getAttribute('aria-expanded') !== 'true' || inhalt.querySelector('.nx-ll-fehler') !== null, true);
             return;
@@ -269,8 +279,9 @@
             var ids = [];
             try { ids = JSON.parse(sessionStorage.getItem(schluessel(l)) || '[]'); } catch (e) { ids = []; }
             ids.forEach(function (id) {
-                var k = l.querySelector('.nx-ll-kategorie[data-id="' + String(id).replace(/[^0-9]/g, '') + '"] .nx-ll-kopf');
-                if (k) { setzen(k, true, false); }
+                var k = l.querySelector('.nx-ll-kategorie[data-id="' + String(id).replace(/[^a-z0-9]/g, '') + '"] .nx-ll-kopf');
+                // Unterrubrik eines zugeklappten Hauptthemas nicht unsichtbar nachladen
+                if (k && !k.closest('.nx-ll-inhalt[hidden]')) { setzen(k, true, false); }
             });
         });
     }

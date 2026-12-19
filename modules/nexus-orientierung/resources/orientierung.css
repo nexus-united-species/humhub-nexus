@@ -43,4 +43,9 @@
 .nx-ll .panel-linklist-category .panel-heading { padding-bottom: .35rem; }
 .nx-ll-hinweis { margin: 0; color: var(--bs-secondary-color, #6c757d); }
 .nx-ll-fehler { color: var(--bs-danger, #b02a37); }
+/* Hauptthema mit Unterrubriken */
+.nx-ll .nx-ll-gruppe > .panel-heading .nx-ll-name { font-size: 1.08em; }
+.nx-ll .nx-ll-unter { padding: .25rem 0 .25rem 1.1rem; border-left: 3px solid rgba(212, 175, 55, .45); margin-left: .5rem; }
+.nx-ll .nx-ll-unter > .panel-linklist-category { margin-bottom: .35rem; box-shadow: none; }
+.nx-ll .nx-ll-unter > .panel-linklist-category .nx-ll-kopf { font-weight: 500; min-height: 40px; }
 @media (prefers-reduced-motion: reduce) { .nx-ll-pfeil { transition: none; } }

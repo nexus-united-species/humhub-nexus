@@ -8,6 +8,7 @@
 use humhub\modules\content\components\ContentContainerActiveRecord;
 use humhub\modules\linklist\models\Category;
 use humhub\widgets\bootstrap\Button;
+use nexus\modules\orientierung\services\Rubriken;
 use nexus\modules\orientierung\services\Texte;
 use yii\helpers\Html;
 
@@ -31,50 +32,34 @@ humhub\modules\linklist\assets\Assets::register($this);
         </div>
 
         <div class="linklist-categories">
-            <?php foreach ($categories as $category) :
-                $n = $anzahl[$category->id] ?? 0;
-                $inhaltId = 'nx-ll-inhalt-' . $category->id; ?>
-                <div id="linklist-category_<?= $category->id ?>"
-                     class="panel panel-default panel-linklist-category nx-ll-kategorie" data-id="<?= $category->id ?>">
+            <?php foreach (Rubriken::gruppieren($categories) as $eintrag) :
+                if ($eintrag['art'] === 'einzeln') {
+                    $k = $eintrag['kategorie'];
+                    echo $this->render('@nexus-orientierung/views/linkliste/_kategorie', ['contentContainer' => $contentContainer,
+                        'category' => $k, 'name' => (string)$k->title, 'n' => $anzahl[$k->id] ?? 0, 'accessLevel' => $accessLevel]);
+                    continue;
+                }
+                $summe = array_sum(array_map(fn($e) => $anzahl[$e['kategorie']->id] ?? 0, $eintrag['eintraege']));
+                $gruppeId = 'nx-ll-inhalt-' . $eintrag['schluessel']; ?>
+                <div class="panel panel-default panel-linklist-category nx-ll-kategorie nx-ll-gruppe" data-id="<?= Html::encode($eintrag['schluessel']) ?>">
                     <div class="panel-heading">
                         <div class="heading">
-                            <button type="button" class="linklist-category-title nx-ll-kopf" aria-expanded="false"
-                                    aria-controls="<?= $inhaltId ?>">
+                            <button type="button" class="linklist-category-title nx-ll-kopf" aria-expanded="false" aria-controls="<?= $gruppeId ?>">
                                 <span class="nx-ll-pfeil" aria-hidden="true"></span>
-                                <span class="nx-ll-name"><?= Html::encode($category->title) ?></span>
-                                <span class="nx-ll-zahl"><?= Html::encode(Texte::t($n === 1 ? 'll_ein_link' : 'll_links', ['{n}' => $n])) ?></span>
+                                <span class="nx-ll-name"><?= Html::encode($eintrag['titel']) ?></span>
+                                <span class="nx-ll-zahl"><?= Html::encode(Texte::t('ll_rubriken', ['{n}' => count($eintrag['eintraege'])]) . ' · ' . Texte::t($summe === 1 ? 'll_ein_link' : 'll_links', ['{n}' => $summe])) ?></span>
                             </button>
-                            <?php if ($accessLevel != 0) : ?>
-                                <div class="linklist-edit-controls linklist-editable">
-                                    <?php if ($accessLevel == 2) : ?>
-                                        <?= Button::danger()
-                                            ->link($contentContainer->createUrl('/linklist/linklist/delete-category', ['category_id' => $category->id]))
-                                            ->icon('trash-o')
-                                            ->tooltip(Yii::t('LinklistModule.base', 'Delete category'))
-                                            ->action('linklist.removeCategory')
-                                            ->confirm(
-                                                Yii::t('LinklistModule.base', '<strong>Confirm</strong> category deleting'),
-                                                Yii::t('LinklistModule.base', 'Do you really want to delete this category? All connected links will be lost!'),
-                                            )
-                                            ->cssClass('deleteButton')
-                                            ->sm() ?>
-                                        <?= Button::primary()->icon('pencil')->sm()
-                                            ->tooltip(Yii::t('LinklistModule.base', 'Edit Category'))
-                                            ->link($contentContainer->createUrl('/linklist/linklist/edit-category', ['category_id' => $category->id])) ?>
-                                    <?php endif; ?>
-                                    <?= Button::accent(Yii::t('LinklistModule.base', 'Add link'))
-                                        ->link($contentContainer->createUrl('/linklist/linklist/edit-link', ['link_id' => -1, 'category_id' => $category->id]))
-                                        ->icon('plus')
-                                        ->sm() ?>
-                                </div>
-                            <?php endif; ?>
                         </div>
-                        <?php if (!empty($category->description)) : ?>
-                            <div class="linklist-category-description nx-ll-beschreibung"><?= Html::encode($category->description) ?></div>
+                        <?php if ($eintrag['beschreibung'] !== '') : ?>
+                            <div class="linklist-category-description nx-ll-beschreibung"><?= Html::encode($eintrag['beschreibung']) ?></div>
                         <?php endif; ?>
                     </div>
-                    <div class="panel-body nx-ll-inhalt" id="<?= $inhaltId ?>" hidden
-                         data-nx-ll-url="<?= Html::encode($contentContainer->createUrl('/linklist/linklist/kategorie', ['category_id' => $category->id])) ?>"></div>
+                    <div class="panel-body nx-ll-inhalt nx-ll-unter" id="<?= $gruppeId ?>" hidden>
+                        <?php foreach ($eintrag['eintraege'] as $e) {
+                            echo $this->render('@nexus-orientierung/views/linkliste/_kategorie', ['contentContainer' => $contentContainer,
+                                'category' => $e['kategorie'], 'name' => $e['name'], 'n' => $anzahl[$e['kategorie']->id] ?? 0, 'accessLevel' => $accessLevel]);
+                        } ?>
+                    </div>
                 </div>
             <?php endforeach; ?>
         </div>
